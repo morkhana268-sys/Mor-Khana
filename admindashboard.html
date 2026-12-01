@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOR KHANA - Admin Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", sans-serif; }
+    html, body {
+      width: 100%; max-width: 100vw; overflow-x: hidden;
+      background: #eef2f6; color: #1e293b;
+    }
+
+    .app-shell { display: flex; min-height: 100vh; width: 100%; }
+
+    .overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.45); z-index: 90;
+    }
+    .overlay.show { display: block; }
+
+    /* Left Green Sidebar */
+    .sidebar {
+      width: 220px;
+      background: linear-gradient(180deg, #0b7a28 0%, #07581d 65%, #043e14 100%);
+      color: #fff; position: fixed; top: 0; left: 0; bottom: 0;
+      z-index: 100; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.25s ease; overflow-y: auto;
+    }
+    .sidebar.collapsed { transform: translateX(-100%); }
+
+    .brand-box {
+      padding: 14px 10px 10px; text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.14); position: relative;
+    }
+    .close-side {
+      display: none; position: absolute; right: 8px; top: 8px;
+      background: rgba(255,255,255,0.2); color: #fff; border: none;
+      width: 24px; height: 24px; border-radius: 6px; font-weight: bold; cursor: pointer;
+    }
+    .logo-pill {
+      display: inline-block; background: #facc15; color: #14532d;
+      font-weight: 900; font-size: 15px; padding: 5px 10px; border-radius: 8px;
+    }
+    .brand-sub { font-size: 11px; color: #fef08a; margin-top: 5px; font-weight: 600; }
+
+    .nav-list { list-style: none; padding: 8px; }
+    .nav-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 10px; margin-bottom: 3px; border-radius: 7px;
+      font-size: 12px; color: #ecfdf5; cursor: pointer;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.12); }
+    .nav-item.active { background: #16a34a; color: #fff; font-weight: 700; }
+    .count-dot {
+      background: #ef4444; color: #fff; font-size: 10px; font-weight: 800;
+      padding: 1px 6px; border-radius: 999px;
+    }
+
+    .sidebar-footer {
+      padding: 10px 8px; text-align: center;
+      background: rgba(132, 204, 22, 0.32);
+      border-top: 1px solid rgba(255,255,255,0.14);
+    }
+    .sidebar-footer p { font-size: 11.5px; font-weight: 700; }
+    .sidebar-footer span { font-size: 11px; color: #fef08a; font-weight: 600; }
+
+    /* Content Area */
+    .content {
+      flex: 1; width: 100%; max-width: 100vw;
+      margin-left: 220px; padding: 10px; overflow-x: hidden;
+      transition: margin-left 0.25s ease;
+    }
+    .content.expanded { margin-left: 0; }
+
+    .top-bar {
+      background: #fff; padding: 8px 10px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .top-bar-left { display: flex; align-items: center; gap: 8px; }
+    .menu-toggle {
+      background: #15803d; color: #fff; border: none; border-radius: 6px;
+      padding: 5px 9px; font-size: 14px; font-weight: bold; cursor: pointer;
+    }
+    .page-heading { font-size: 14px; font-weight: 800; color: #15803d; }
+    .page-heading span { color: #334155; font-weight: 600; font-size: 12px; }
+    .live-clock {
+      font-size: 11px; font-weight: 700; color: #14532d;
+      background: #dcfce7; padding: 4px 8px; border-radius: 6px;
+    }
+
+    .view-sec { display: none; }
+    .view-sec.active { display: block; }
+
+    .zero-strip {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px;
+    }
+    @media (min-width: 760px) { .zero-strip { grid-template-columns: repeat(4, 1fr); } }
+    .z-card {
+      background: #fff; border-radius: 8px; padding: 10px;
+      border-left: 4px solid #16a34a; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .z-card small { font-size: 11px; color: #64748b; font-weight: 700; }
+    .z-card h2 { font-size: 18px; color: #0f172a; margin-top: 2px; }
+
+    .top-grid {
+      display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px;
+    }
+    @media (min-width: 760px) { .top-grid { grid-template-columns: 1.45fr 1fr; } }
+
+    .box-card {
+      background: #fff; border-radius: 8px; overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 10px;
+    }
+    .box-head {
+      background: #15803d; color: #fff; padding: 7px 10px;
+      font-size: 12.5px; font-weight: 700; display: flex;
+      justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .range-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+    .range-btn {
+      background: rgba(255,255,255,0.18); color: #fff; border: none;
+      padding: 2px 7px; border-radius: 5px; font-size: 10px; font-weight: 700; cursor: pointer;
+    }
+    .range-btn.active { background: #facc15; color: #14532d; }
+
+    .box-body { padding: 10px; }
+
+    .bars-wrap {
+      height: 105px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 6px;
+      padding: 10px 8px 6px; display: flex; align-items: flex-end; justify-content: space-around; gap: 6px;
+    }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+    .bar-fill { width: 100%; max-width: 22px; background: #16a34a; border-radius: 4px 4px 0 0; height: 0%; }
+    .bar-lbl { font-size: 10px; color: #475569; margin-top: 4px; font-weight: 600; }
+
+    .promo-banner {
+      background: linear-gradient(125deg, #0b7a28 0%, #15803d 55%, #65a30d 100%);
+      color: #fff; border-radius: 8px; padding: 14px 12px; height: 100%;
+      display: flex; flex-direction: column; justify-content: center; gap: 6px;
+    }
+    .promo-tag {
+      background: #facc15; color: #14532d; font-size: 10px; font-weight: 900;
+      padding: 2px 8px; border-radius: 6px; width: fit-content;
+    }
+    .promo-banner h3 { font-size: 15px; line-height: 1.25; }
+    .promo-banner p { font-size: 11px; color: #fef08a; line-height: 1.35; }
+    .promo-cta {
+      background: #facc15; color: #14532d; border: none; border-radius: 6px;
+      padding: 6px 10px; font-size: 11px; font-weight: 800; width: fit-content; cursor: pointer;
+    }
+
+    .tbl-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; display: block; }
+    table { width: 100%; border-collapse: collapse; min-width: 500px; font-size: 11.5px; }
+    th, td { padding: 7px 6px; border-bottom: 1px solid #f1f5f9; text-align: left; white-space: nowrap; }
+    th { background: #f8fafc; color: #475569; }
+
+    .st-badge { padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; background: #fef3c7; color: #92400e; }
+    .st-badge.Delivered, .st-badge.Paid { background: #dcfce7; color: #15803d; }
+    .st-badge.Rejected, .st-badge.Pending { background: #fee2e2; color: #b91c1c; }
+
+    .donut-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .donut-ring {
+      width: 78px; height: 78px; border-radius: 50%;
+      background: conic-gradient(#e2e8f0 0% 100%);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .donut-hole {
+      width: 54px; height: 54px; border-radius: 50%; background: #fff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; color: #0f172a;
+    }
+    .donut-hole small { font-size: 8.5px; color: #64748b; }
+    .legend-list { font-size: 11px; line-height: 1.65; color: #334155; }
+
+    .quick-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px;
+    }
+    @media (min-width: 760px) { .quick-grid { grid-template-columns: repeat(4, 1fr); } }
+    .q-tile {
+      border-radius: 8px; padding: 10px 8px; text-align: center; cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .qt1 { background: #dcfce7; color: #14532d; }
+    .qt2 { background: #fef9c3; color: #713f12; }
+    .qt3 { background: #dbeafe; color: #1e3a8a; }
+    .qt4 { background: #f3e8ff; color: #4c1d95; }
+    .q-tile strong { display: block; font-size: 12px; margin-top: 3px; }
+    .q-tile span { font-size: 10px; }
+
+    label { display: block; font-size: 11.5px; font-weight: 700; margin-bottom: 3px; color: #334155; }
+    input, select {
+      width: 100%; padding: 8px 9px; border: 1px solid #cbd5e1;
+      border-radius: 7px; font-size: 12.5px; margin-bottom: 8px; background: #fff;
+    }
+    .btn-save {
+      background: #16a34a; color: #fff; border: none; padding: 8px 12px;
+      border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-pay {
+      background: #0f766e; color: #fff; border: none; padding: 5px 8px;
+      border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; margin-right: 4px;
+    }
+    .btn-del {
+      background: #fee2e2; color: #b91c1c; border: none; padding: 5px 8px;
+      border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .empty-msg { font-size: 12px; color: #64748b; padding: 6px 0; }
+    .item-row {
+      display: flex; gap: 9px; align-items: center; border: 1px solid #e2e8f0;
+      border-radius: 8px; padding: 8px; margin-bottom: 7px; background: #fafafa;
+    }
+    .item-row img { width: 52px; height: 52px; border-radius: 7px; object-fit: cover; flex-shrink: 0; }
+
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.mobile-open { transform: translateX(0); }
+      .close-side { display: block; }
+      .content { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="brand-box">
+          <button class="close-side" onclick="closeMenu()">✕</button>
+          <div class="logo-pill">MOR KHANA</div>
+          <div class="brand-sub">छत्तीसगढ़िया स्वाद...</div>
+        </div>
+        <ul class="nav-list">
+          <li class="nav-item active" onclick="switchView('dashboard', this)">🏠 Dashboard</li>
+          <li class="nav-item" onclick="switchView('orders', this)"><span>📋 Orders</span><span class="count-dot" id="ord-badge">0</span></li>
+          <li class="nav-item" onclick="switchView('restaurants', this)">🏪 Restaurants</li>
+          <li class="nav-item" onclick="switchView('menu', this)">🍲 Food Menu</li>
+          <li class="nav-item" onclick="switchView('riders', this)">🛵 Delivery Boys</li>
+          <li class="nav-item" onclick="switchView('payments', this)"><span>💳 Payments</span><span class="count-dot" id="pay-badge">0</span></li>
+          <li class="nav-item" onclick="switchView('offers', this)">💚 Offers & Coupons</li>
+        </ul>
+      </div>
+      <div class="sidebar-footer">
+        <p>Mor Chhattisgarh</p>
+        <span>Mor Swad</span>
+      </div>
+    </aside>
+
+    <main class="content" id="content">
+      <div class="top-bar">
+        <div class="top-bar-left">
+          <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+          <div class="page-heading">MOR KHANA <span id="view-sub">| Admin Dashboard</span></div>
+        </div>
+        <div class="live-clock" id="live-datetime">--</div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <section id="sec-dashboard" class="view-sec active">
+        <div class="zero-strip">
+          <div class="z-card"><small>Total Orders</small><h2 id="z-orders">0</h2></div>
+          <div class="z-card"><small>Total Revenue</small><h2 id="z-rev">₹0</h2></div>
+          <div class="z-card"><small>Total Payouts</small><h2 id="z-pay">₹0</h2></div>
+          <div class="z-card"><small>Menu / Shops</small><h2 id="z-menu">0 / 0</h2></div>
+        </div>
+
+        <div class="top-grid">
+          <div class="box-card" style="margin-bottom:0;">
+            <div class="box-head">
+              <span>📈 Sales Overview</span>
+              <div class="range-pills">
+                <button class="range-btn active" onclick="setRange(this)">7 Days</button>
+                <button class="range-btn" onclick="setRange(this)">30 Days</button>
+                <button class="range-btn" onclick="setRange(this)">6 Months</button>
+              </div>
+            </div>
+            <div class="box-body">
+              <div class="bars-wrap" id="sales-bars"></div>
+            </div>
+          </div>
+
+          <div class="promo-banner">
+            <span class="promo-tag">MOR KHANA</span>
+            <h3>छत्तीसगढ़िया स्वाद अब हर घर तक...</h3>
+            <p>Local thali, nashta aur ghar jaisa swad ab ek click mein.</p>
+            <button class="promo-cta" onclick="jumpTo('payments', 5)">💳 Payments Manage Karein</button>
+          </div>
+        </div>
+
+        <div class="box-card" style="margin-top:10px;">
+          <div class="box-head">
+            <span>🛒 Recent Orders (← Left-Right Slide Karein →)</span>
+            <span style="font-size:11px;color:#fef08a;" id="rev-tag">Revenue: ₹0</span>
+          </div>
+          <div class="box-body">
+            <div class="tbl-scroll">
+              <table>
+                <thead>
+                  <tr><th>Order ID</th><th>Customer</th><th>Amount</th><th>Status</th><th>Update</th></tr>
+                </thead>
+                <tbody id="recent-ord-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="box-card">
+          <div class="box-head"><span>🚚 Delivery Status</span></div>
+          <div class="box-body">
+            <div class="donut-row">
+              <div class="donut-ring">
+                <div class="donut-hole">0%<small>On Time</small></div>
+              </div>
+              <div class="legend-list">
+                <div>🟢 On Delivery 0%</div>
+                <div>🟠 Picked Up 0%</div>
+                <div>🔵 Preparing 0%</div>
+                <div>⚪ Pending 0%</div>
+              </div>
+            </div>
+
+            <div class="quick-grid">
+              <div class="q-tile qt1" onclick="jumpTo('menu', 3)">🍲<strong>Food Menu</strong><span>Add / Update Items</span></div>
+              <div class="q-tile qt2" onclick="jumpTo('payments', 5)">💳<strong>Payments</strong><span>Shop / Rider / Other</span></div>
+              <div class="q-tile qt3" onclick="jumpTo('restaurants', 2)">🏪<strong>Restaurants</strong><span>Shops & Areas</span></div>
+              <div class="q-tile qt4" onclick="jumpTo('riders', 4)">🛵<strong>Delivery Boys</strong><span>Active Captains</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ORDERS -->
+      <section id="sec-orders" class="view-sec">
+        <div class="box-card">
+          <div class="box-head"><span>📋 All Orders & Live Tracking (← Slide →)</span></div>
+          <div class="box-body">
+            <div class="tbl-scroll">
+              <table>
+                <thead>
+                  <tr><th>ID</th><th>Customer</th><th>Shop & Dish</th><th>Rider / Location</th><th>Amount</th><th>Status</th><th>Change</th></tr>
+                </thead>
+                <tbody id="all-ord-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOD MENU -->
+      <section id="sec-menu" class="view-sec">
+        <div class="box-card">
+          <div class="box-head"><span>🍲 Naya Food Item (Restaurant + Price + Photo)</span></div>
+          <div class="box-body">
+            <label>Restaurant ka Naam</label>
+            <input id="in-shop" placeholder="Jaise: Chhattisgarhi Thali Center" />
+            <label>Dish ka Naam</label>
+            <input id="in-dish" placeholder="Jaise: Chhattisgarhi Chila" />
+            <label>Price (₹)</label>
+            <input id="in-price" type="number" placeholder="Jaise: 60" />
+            <label>Food Photo</label>
+            <input id="in-photo" type="file" accept="image/*" onchange="onPhotoPick(this)" />
+            <button class="btn-save" onclick="addMenuItem()">+ Dish Save Karein</button>
+          </div>
+        </div>
+        <div class="box-card">
+          <div class="box-head"><span>📋 Saved Menu Items</span></div>
+          <div class="box-body" id="menu-rows"></div>
+        </div>
+      </section>
+
+      <!-- RESTAURANTS -->
+      <section id="sec-restaurants" class="view-sec">
+        <div class="box-card">
+          <div class="box-head"><span>🏪 Restaurant / Dukan Add Karein</span></div>
+          <div class="box-body">
+            <label>Dukan ka Naam</label>
+            <input id="sh-name" placeholder="Jaise: Desi Dhaba" />
+            <label>Area / Location</label>
+            <input id="sh-area" placeholder="Jaise: Kosabadi" />
+            <button class="btn-save" onclick="addShopItem()">+ Shop Save Karein</button>
+          </div>
+        </div>
+        <div class="box-card">
+          <div class="box-head"><span>Restaurants List</span></div>
+          <div class="box-body" id="shop-rows"></div>
+        </div>
+      </section>
+
+      <!-- DELIVERY BOYS -->
+      <section id="sec-riders" class="view-sec">
+        <div class="box-card">
+          <div class="box-head"><span>🛵 Delivery Boy / Captain Add Karein</span></div>
+          <div class="box-body">
+            <label>Captain ka Naam</label>
+            <input id="rd-name" placeholder="Jaise: Raju Sahu" />
+            <label>Mobile Number</label>
+            <input id="rd-phone" placeholder="Jaise: 9826100000" />
+            <button class="btn-save" onclick="addRiderItem()">+ Captain Add Karein</button>
+          </div>
+        </div>
+        <div class="box-card">
+          <div class="box-head"><span>Delivery Boys List</span></div>
+          <div class="box-body" id="rider-rows"></div>
+        </div>
+      </section>
+
+      <!-- PAYMENTS (RESTAURANT + DELIVERY PARTNER + OTHER) -->
+      <section id="sec-payments" class="view-sec">
+        <div class="zero-strip">
+          <div class="z-card"><small>Total Payments</small><h2 id="p-tot">₹0</h2></div>
+          <div class="z-card"><small>Restaurant</small><h2 id="p-shop">₹0</h2></div>
+          <div class="z-card"><small>Delivery Partner</small><h2 id="p-rider">₹0</h2></div>
+          <div class="z-card"><small>Other / Kuch Ka</small><h2 id="p-other">₹0</h2></div>
+        </div>
+
+        <div class="box-card">
+          <div class="box-head"><span>💳 Naya Payment Record Jodein</span></div>
+          <div class="box-body">
+            <label>Payment Kis Ka Hai?</label>
+            <select id="pay-type">
+              <option value="Restaurant">Restaurant</option>
+              <option value="Delivery Partner">Delivery Partner</option>
+              <option value="Other">Kuch Ka / Other Payment</option>
+            </select>
+
+            <label>Naam / Kis Kaam Ka Payment Hai</label>
+            <input id="pay-name" placeholder="Jaise: Desi Dhaba / Raju Rider / Petrol & Packaging" />
+
+            <label>Amount (₹)</label>
+            <input id="pay-amt" type="number" placeholder="Jaise: 500" />
+
+            <label>Payment Mode / Note</label>
+            <input id="pay-note" placeholder="Jaise: UPI / Cash / Weekly Payout" />
+
+            <button class="btn-save" onclick="addPaymentItem()">+ Payment Save Karein</button>
+          </div>
+        </div>
+
+        <div class="box-card">
+          <div class="box-head"><span>📋 Payment Ledger (← Slide →)</span></div>
+          <div class="box-body">
+            <div class="tbl-scroll">
+              <table>
+                <thead>
+                  <tr><th>Category</th><th>Name / Details</th><th>Amount</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody id="pay-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OFFERS -->
+      <section id="sec-offers" class="view-sec">
+        <div class="box-card">
+          <div class="box-head"><span>💚 Offers & Coupons Add Karein</span></div>
+          <div class="box-body">
+            <label>Coupon Code</label>
+            <input id="of-code" placeholder="Jaise: MORCG20" />
+            <label>Offer Detail</label>
+            <input id="of-desc" placeholder="Jaise: ₹149 se upar Free Delivery" />
+            <button class="btn-save" onclick="addOfferItem()">+ Offer Save Karein</button>
+          </div>
+        </div>
+        <div class="box-card">
+          <div class="box-head"><span>Active Coupons</span></div>
+          <div class="box-body" id="offer-rows"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const defImg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='80' height='80' fill='%23dcfce7'/><text x='50%' y='53%' dominant-baseline='middle' text-anchor='middle' fill='%2315803d' font-size='10' font-weight='bold'>Mor Khana</text></svg>";
+    let pickedImg = defImg;
+
+    // Fresh / zero initial state
+    let db = JSON.parse(localStorage.getItem("mk_admin_empty_v1")) || {
+      orders: [],
+      menu: [],
+      shops: [],
+      riders: [],
+      payments: [],
+      offers: []
+    };
+    if (!Array.isArray(db.payments)) db.payments = [];
+
+    function updateClock() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("en-IN", {
+        weekday: "short", day: "2-digit", month: "short", year: "numeric"
+      });
+      const timeStr = now.toLocaleTimeString("en-IN", {
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
+      });
+      document.getElementById("live-datetime").innerText = `${dateStr} • ${timeStr}`;
+    }
+
+    function saveData() {
+      localStorage.setItem("mk_admin_empty_v1", JSON.stringify(db));
+      renderUI();
+    }
+
+    function toggleMenu() {
+      const sb = document.getElementById("sidebar");
+      const ov = document.getElementById("overlay");
+      const ct = document.getElementById("content");
+      if (window.innerWidth <= 768) {
+        sb.classList.toggle("mobile-open");
+        ov.classList.toggle("show");
+      } else {
+        sb.classList.toggle("collapsed");
+        ct.classList.toggle("expanded");
+      }
+    }
+
+    function closeMenu() {
+      document.getElementById("sidebar").classList.remove("mobile-open");
+      document.getElementById("overlay").classList.remove("show");
+    }
+
+    function switchView(name, el) {
+      document.querySelectorAll(".view-sec").forEach(s => s.classList.remove("active"));
+      document.getElementById("sec-" + name).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(i => i.classList.remove("active"));
+      if (el) el.classList.add("active");
+      const map = {
+        dashboard: "| Admin Dashboard",
+        orders: "| Orders",
+        restaurants: "| Restaurants",
+        menu: "| Food Menu",
+        riders: "| Delivery Boys",
+        payments: "| Payments",
+        offers: "| Offers & Coupons"
+      };
+      document.getElementById("view-sub").innerText = map[name] || "";
+      closeMenu();
+    }
+
+    function jumpTo(name, idx) {
+      const items = document.querySelectorAll(".nav-item");
+      switchView(name, items[idx]);
+    }
+
+    function setRange(btn) {
+      document.querySelectorAll(".range-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      drawZeroBars();
+    }
+
+    function drawZeroBars() {
+      const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+      const hasOrders = db.orders.length > 0;
+      document.getElementById("sales-bars").innerHTML = days.map(d => {
+        const h = hasOrders ? 35 : 0;
+        return `<div class="bar-col"><div class="bar-fill" style="height:${h}%;"></div><div class="bar-lbl">${d}</div></div>`;
+      }).join("");
+    }
+
+    function changeStatus(i, val) {
+      db.orders[i].status = val;
+      saveData();
+    }
+
+    function onPhotoPick(inp) {
+      const f = inp.files && inp.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = e => { pickedImg = e.target.result; };
+      r.readAsDataURL(f);
+    }
+
+    function addMenuItem() {
+      const shop = document.getElementById("in-shop").value.trim();
+      const dish = document.getElementById("in-dish").value.trim();
+      const price = Number(document.getElementById("in-price").value);
+      if (!shop || !dish || !price) return alert("Restaurant, Dish aur Price bharein!");
+      db.menu.unshift({ id: Date.now(), shop, dish, price, photo: pickedImg });
+      document.getElementById("in-shop").value = "";
+      document.getElementById("in-dish").value = "";
+      document.getElementById("in-price").value = "";
+      document.getElementById("in-photo").value = "";
+      pickedImg = defImg;
+      saveData();
+    }
+
+    function delMenuItem(id) {
+      db.menu = db.menu.filter(m => m.id !== id);
+      saveData();
+    }
+
+    function addShopItem() {
+      const name = document.getElementById("sh-name").value.trim();
+      const area = document.getElementById("sh-area").value.trim();
+      if (!name || !area) return alert("Dukan ka naam aur area bharein!");
+      db.shops.unshift({ name, area });
+      document.getElementById("sh-name").value = "";
+      document.getElementById("sh-area").value = "";
+      saveData();
+    }
+
+    function delShopItem(i) { db.shops.splice(i, 1); saveData(); }
+
+    function addRiderItem() {
+      const name = document.getElementById("rd-name").value.trim();
+      const phone = document.getElementById("rd-phone").value.trim();
+      if (!name || !phone) return alert("Captain ka naam aur number bharein!");
+      db.riders.unshift({ name, phone });
+      document.getElementById("rd-name").value = "";
+      document.getElementById("rd-phone").value = "";
+      saveData();
+    }
+
+    function delRiderItem(i) { db.riders.splice(i, 1); saveData(); }
+
+    function addPaymentItem() {
+      const type = document.getElementById("pay-type").value;
+      const name = document.getElementById("pay-name").value.trim();
+      const amount = Number(document.getElementById("pay-amt").value);
+      const note = document.getElementById("pay-note").value.trim();
+      if (!name || !amount) return alert("Naam/Details aur Amount bharein!");
+
+      db.payments.unshift({
+        id: "PAY" + Math.floor(1000 + Math.random() * 9000),
+        type,
+        name,
+        amount,
+        note,
+        status: "Pending",
+        time: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true })
+      });
+
+      document.getElementById("pay-name").value = "";
+      document.getElementById("pay-amt").value = "";
+      document.getElementById("pay-note").value = "";
+      saveData();
+    }
+
+    function markPaid(i) {
+      if (!db.payments[i]) return;
+      db.payments[i].status = "Paid";
+      saveData();
+    }
+
+    function delPaymentItem(i) {
+      db.payments.splice(i, 1);
+      saveData();
+    }
+
+    function addOfferItem() {
+      const code = document.getElementById("of-code").value.trim().toUpperCase();
+      const desc = document.getElementById("of-desc").value.trim();
+      if (!code || !desc) return alert("Coupon code aur detail bharein!");
+      db.offers.unshift({ code, desc });
+      document.getElementById("of-code").value = "";
+      document.getElementById("of-desc").value = "";
+      saveData();
+    }
+
+    function delOfferItem(i) { db.offers.splice(i, 1); saveData(); }
+
+    function statusSelect(i, st) {
+      return `<select style="width:auto;margin:0;padding:3px 6px;font-size:11px;" onchange="changeStatus(${i}, this.value)">
+        <option ${st==="Pending"?"selected":""}>Pending</option>
+        <option ${st==="Accepted"?"selected":""}>Accepted</option>
+        <option ${st==="Preparing"?"selected":""}>Preparing</option>
+        <option ${st==="Out for Delivery"?"selected":""}>Out for Delivery</option>
+        <option ${st==="Delivered"?"selected":""}>Delivered</option>
+        <option ${st==="Rejected"?"selected":""}>Rejected</option>
+      </select>`;
+    }
+
+    function renderUI() {
+      const totalRev = db.orders.reduce((s, o) => s + Number(o.amount), 0);
+      const sumBy = (cat) => db.payments
+        .filter(p => p.type === cat)
+        .reduce((s, p) => s + Number(p.amount), 0);
+
+      const shopPay = sumBy("Restaurant");
+      const riderPay = sumBy("Delivery Partner");
+      const otherPay = sumBy("Other");
+      const totalPay = shopPay + riderPay + otherPay;
+
+      document.getElementById("z-orders").innerText = db.orders.length;
+      document.getElementById("z-rev").innerText = "₹" + totalRev.toLocaleString("en-IN");
+      document.getElementById("z-pay").innerText = "₹" + totalPay.toLocaleString("en-IN");
+      document.getElementById("z-menu").innerText = `${db.menu.length} / ${db.shops.length}`;
+      document.getElementById("rev-tag").innerText = "Revenue: ₹" + totalRev.toLocaleString("en-IN");
+      document.getElementById("ord-badge").innerText = db.orders.length;
+      document.getElementById("pay-badge").innerText = db.payments.length;
+
+      document.getElementById("p-tot").innerText = "₹" + totalPay.toLocaleString("en-IN");
+      document.getElementById("p-shop").innerText = "₹" + shopPay.toLocaleString("en-IN");
+      document.getElementById("p-rider").innerText = "₹" + riderPay.toLocaleString("en-IN");
+      document.getElementById("p-other").innerText = "₹" + otherPay.toLocaleString("en-IN");
+
+      document.getElementById("recent-ord-rows").innerHTML = db.orders.length
+        ? db.orders.slice(0, 5).map((o, i) => `
+          <tr>
+            <td><strong>${o.id}</strong></td>
+            <td>${o.customer}</td>
+            <td><strong>₹${o.amount}</strong></td>
+            <td><span class="st-badge ${o.status}">${o.status}</span></td>
+            <td>${statusSelect(i, o.status)}</td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="5" style="text-align:center;color:#64748b;">0 Orders — Abhi koi order nahi hai</td></tr>`;
+
+      document.getElementById("all-ord-rows").innerHTML = db.orders.length
+        ? db.orders.map((o, i) => `
+          <tr>
+            <td><strong>${o.id}</strong></td>
+            <td>${o.customer}</td>
+            <td>${o.shop} — ${o.dish}</td>
+            <td>${o.rider || "-"} | ${o.location || "-"}</td>
+            <td><strong>₹${o.amount}</strong></td>
+            <td><span class="st-badge ${o.status}">${o.status}</span></td>
+            <td>${statusSelect(i, o.status)}</td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="7" style="text-align:center;color:#64748b;">0 Orders</td></tr>`;
+
+      document.getElementById("pay-rows").innerHTML = db.payments.length
+        ? db.payments.map((p, i) => `
+          <tr>
+            <td><strong>${p.type}</strong></td>
+            <td>${p.name}${p.note ? " (" + p.note + ")" : ""}</td>
+            <td><strong>₹${Number(p.amount).toLocaleString("en-IN")}</strong></td>
+            <td><span class="st-badge ${p.status}">${p.status}</span></td>
+            <td>
+              ${p.status !== "Paid" ? `<button class="btn-pay" onclick="markPaid(${i})">Paid</button>` : ""}
+              <button class="btn-del" onclick="delPaymentItem(${i})">Delete</button>
+            </td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="5" style="text-align:center;color:#64748b;">0 Payments — Khali hai</td></tr>`;
+
+      document.getElementById("menu-rows").innerHTML = db.menu.length
+        ? db.menu.map(m => `
+          <div class="item-row">
+            <img src="${m.photo || defImg}" />
+            <div style="flex:1;">
+              <div style="font-size:11px;color:#15803d;font-weight:700;">🏪 ${m.shop}</div>
+              <strong style="font-size:13px;">${m.dish}</strong>
+              <div style="font-weight:800;font-size:12.5px;">₹${m.price}</div>
+            </div>
+            <button class="btn-del" onclick="delMenuItem(${m.id})">Delete</button>
+          </div>
+        `).join("")
+        : `<p class="empty-msg">0 Menu Items — Khali hai</p>`;
+
+      document.getElementById("shop-rows").innerHTML = db.shops.length
+        ? db.shops.map((s, i) => `
+          <div class="item-row" style="justify-content:space-between;">
+            <div><strong>🏪 ${s.name}</strong><div style="font-size:11.5px;color:#64748b;">📍 ${s.area}</div></div>
+            <button class="btn-del" onclick="delShopItem(${i})">Delete</button>
+          </div>
+        `).join("")
+        : `<p class="empty-msg">0 Restaurants — Khali hai</p>`;
+
+      document.getElementById("rider-rows").innerHTML = db.riders.length
+        ? db.riders.map((r, i) => `
+          <div class="item-row" style="justify-content:space-between;">
+            <div><strong>🛵 ${r.name}</strong><div style="font-size:11.5px;color:#64748b;">📱 ${r.phone}</div></div>
+            <button class="btn-del" onclick="delRiderItem(${i})">Delete</button>
+          </div>
+        `).join("")
+        : `<p class="empty-msg">0 Delivery Boys — Khali hai</p>`;
+
+      document.getElementById("offer-rows").innerHTML = db.offers.length
+        ? db.offers.map((o, i) => `
+          <div class="item-row" style="justify-content:space-between;">
+            <div><strong>🎟️ ${o.code}</strong><div style="font-size:11.5px;color:#64748b;">${o.desc}</div></div>
+            <button class="btn-del" onclick="delOfferItem(${i})">Delete</button>
+          </div>
+        `).join("")
+        : `<p class="empty-msg">0 Offers — Khali hai</p>`;
+
+      drawZeroBars();
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+    renderUI();
+  </script>
+</body>
+</html>
