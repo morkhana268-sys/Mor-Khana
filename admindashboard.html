@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOR KHANA - Admin Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", sans-serif; }
+    html, body {
+      width: 100%; max-width: 100vw; overflow-x: hidden;
+      background: #eef2f6; color: #1e293b;
+    }
+
+    .app-shell { display: flex; min-height: 100vh; width: 100%; }
+
+    .overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.45); z-index: 190;
+    }
+    .overlay.show { display: block; }
+
+    /* Left Green Sidebar */
+    .sidebar {
+      width: 225px;
+      background: linear-gradient(180deg, #0b7a28 0%, #07581d 65%, #043e14 100%);
+      color: #fff; position: fixed; top: 0; left: 0; bottom: 0;
+      z-index: 200; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.22s ease; overflow-y: auto;
+    }
+    .sidebar.collapsed { transform: translateX(-100%); }
+
+    .brand-box {
+      padding: 14px 10px 10px; text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.14); position: relative;
+    }
+    .close-side {
+      display: none; position: absolute; right: 8px; top: 8px;
+      background: rgba(255,255,255,0.22); color: #fff; border: none;
+      width: 26px; height: 26px; border-radius: 6px; font-weight: bold; cursor: pointer;
+    }
+    .logo-pill {
+      display: inline-block; background: #facc15; color: #14532d;
+      font-weight: 900; font-size: 15px; padding: 5px 10px; border-radius: 8px;
+    }
+    .brand-sub { font-size: 11px; color: #fef08a; margin-top: 5px; font-weight: 600; }
+
+    .nav-list { list-style: none; padding: 8px; }
+    .nav-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 10px; margin-bottom: 4px; border-radius: 7px;
+      font-size: 12px; color: #ecfdf5; cursor: pointer; user-select: none;
+      touch-action: manipulation;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.12); }
+    .nav-item.active { background: #16a34a; color: #fff; font-weight: 700; }
+    .count-dot {
+      background: #ef4444; color: #fff; font-size: 10px; font-weight: 800;
+      padding: 1px 6px; border-radius: 999px;
+    }
+
+    .sidebar-footer {
+      padding: 10px 8px; text-align: center;
+      background: rgba(132, 204, 22, 0.32);
+      border-top: 1px solid rgba(255,255,255,0.14);
+    }
+    .sidebar-footer p { font-size: 11.5px; font-weight: 700; }
+    .sidebar-footer span { font-size: 11px; color: #fef08a; font-weight: 600; }
+
+    /* Content Area */
+    .content {
+      flex: 1; width: 100%; max-width: 100vw;
+      margin-left: 225px; padding: 10px; overflow-x: hidden;
+      transition: margin-left 0.22s ease;
+    }
+    .content.expanded { margin-left: 0; }
+
+    .top-bar {
+      background: #fff; padding: 8px 10px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .top-bar-left { display: flex; align-items: center; gap: 8px; }
+    .menu-toggle {
+      background: #15803d; color: #fff; border: none; border-radius: 6px;
+      padding: 6px 10px; font-size: 15px; font-weight: bold; cursor: pointer;
+      touch-action: manipulation;
+    }
+    .page-heading { font-size: 14px; font-weight: 800; color: #15803d; }
+    .page-heading span { color: #334155; font-weight: 600; font-size: 12px; }
+    .live-clock {
+      font-size: 11px; font-weight: 700; color: #14532d;
+      background: #dcfce7; padding: 4px 8px; border-radius: 6px;
+    }
+
+    .view-sec { display: none; }
+    .view-sec.active { display: block; }
+
+    .zero-strip {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px;
+    }
+    @media (min-width: 760px) { .zero-strip { grid-template-columns: repeat(4, 1fr); } }
+    .z-card {
+      background: #fff; border-radius: 8px; padding: 10px;
+      border-left: 4px solid #16a34a; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .z-card small { font-size: 11px; color: #64748b; font-weight: 700; }
+    .z-card h2 { font-size: 18px; color: #0f172a; margin-top: 2px; }
+
+    .top-grid {
+      display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px;
+    }
+    @media (min-width: 760px) { .top-grid { grid-template-columns: 1.45fr 1fr; } }
+
+    .box-card {
+      background: #fff; border-radius: 8px; overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 10px;
+    }
+    .box-head {
+      background: #15803d; color: #fff; padding: 7px 10px;
+      font-size: 12.5px; font-weight: 700; display: flex;
+      justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .range-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+    .range-btn {
+      background: rgba(255,255,255,0.18); color: #fff; border: none;
+      padding: 2px 7px; border-radius: 5px; font-size: 10px; font-weight: 700; cursor: pointer;
+    }
+    .range-btn.active { background: #facc15; color: #14532d; }
+
+    .box-body { padding: 10px; }
+
+    .bars-wrap {
+      height: 105px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 6px;
+      padding: 10px 8px 6px; display: flex; align-items: flex-end; justify-content: space-around; gap: 6px;
+    }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+    .bar-fill { width: 100%; max-width: 22px; background: #16a34a; border-radius: 4px 4px 0 0; height: 0%; }
+    .bar-lbl { font-size: 10px; color: #475569; margin-top: 4px; font-weight: 600; }
+
+    .promo-banner {
+      background: linear-gradient(125deg, #0b7a28 0%, #15803d 55%, #65a30d 100%);
+      color: #fff; border-radius: 8px; padding: 14px 12px; height: 100%;
+      display: flex; flex-direction: column; justify-content: center; gap: 6px;
+    }
+    .promo-tag {
+      background: #facc15; color: #14532d; font-size: 10px; font-weight: 900;
+      padding: 2px 8px; border-radius: 6px; width: fit-content;
+    }
+    .promo-banner h3 { font-size: 15px; line-height: 1.25; }
+    .promo-banner p { font-size: 11px; color: #fef08a; line-height: 1.35; }
+    .promo-cta {
+      background: #facc15; color: #14532d; border: none; border-radius: 6px;
+      padding: 6px 10px; font-size: 11px; font-weight: 800; width: fit-content; cursor: pointer;
+    }
+
+    .tbl-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; display: block; }
+    table { width: 100%; border-collapse: collapse; min-width: 500px; font-size: 11.5px; }
+    th, td { padding: 7px 6px; border-bottom: 1px solid #f1f5f9; text-align: left; white-space: nowrap; }
+    th { background: #f8fafc; color: #475569; }
+
+    .st-badge { padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; background: #fef3c7; color: #92400e; }
+    .st-badge.Delivered, .st-badge.Paid, .st-badge.Verified { background: #dcfce7; color: #15803d; }
+    .st-badge.Rejected, .st-badge.Pending { background: #fee2e2; color: #b91c1c; }
+
+    .donut-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .donut-ring {
+      width: 78px; height: 78px; border-radius: 50%;
+      background: conic-gradient(#e2e8f0 0% 100%);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .donut-hole {
+      width: 54px; height: 54px; border-radius: 50%; background: #fff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; color: #0f172a;
+    }
+    .donut-hole small { font-size: 8.5px; color: #64748b; }
+    .legend-list { font-size: 11px; line-height: 1.65; color: #334155; }
+
+    .quick-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px;
+    }
+    @media (min-width: 760px) { .quick-grid { grid-template-columns: repeat(4, 1fr); } }
+    .q-tile {
+      border-radius: 8px; padding: 10px 8px; text-align: center; cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .qt1 { background: #dcfce7; color: #14532d; }
+    .qt2 { background: #fef9c3; color: #713f12; }
+    .qt3 { background: #dbeafe; color: #1e3a8a; }
+    .qt4 { background: #f3e8ff; color: #4c1d95; }
+    .q-tile strong { display: block; font-size: 12px; margin-top: 3px; }
+    .q-tile span { font-size: 10px; }
+
+    .form-2col { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 720px) { .form-2col { grid-template-columns: 1fr 1fr; } }
+
+    label { display: block; font-size: 11.5px; font-weight: 700; margin-bottom: 3px; color: #334155; }
+    input, select, textarea {
+      width: 100%; padding: 8px 9px; border: 1px solid #cbd5e1;
+      border-radius: 7px; font-size: 12.5px; margin-bottom: 8px; background: #fff;
+    }
+    textarea { min-height: 62px; resize: vertical; }
+
+    .doc-checklist {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+      padding: 8px 10px; margin-bottom: 8px;
+    }
+    .doc-opt {
+      display: flex; align-items: center; gap: 7px; font-size: 12px;
+      font-weight: 600; color: #1e293b; margin-bottom: 5px; cursor: pointer;
+    }
+    .doc-opt input[type="checkbox"] { width: auto; margin: 0; }
+
+    .btn-save {
+      background: #16a34a; color: #fff; border: none; padding: 8px 12px;
+      border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-pay {
+      background: #0f766e; color: #fff; border: none; padding: 5px 8px;
+      border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; margin-right: 4px;
+    }
+    .btn-del {
+      background: #fee2e2; color: #b91c1c; border: none; padding: 5px 8px;
+      border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .empty-msg { font-size: 12px; color: #64748b; padding: 6px 0; }
+    .item-row {
+      display: flex; gap: 9px; align-items: flex-start; justify-content: space-between;
+      border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px; margin-bottom: 7px; background: #fafafa;
+    }
+    .item-row img { width: 52px; height: 52px; border-radius: 7px; object-fit: cover; flex-shrink: 0; }
+    .doc-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+    .doc-chip {
+      font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: #dcfce7; color: #14532d;
+    }
+
+    .bio-grid { display: grid; grid-template-columns: 1fr; gap: 7px; font-size: 12px; }
+    @media (min-width: 720px) { .bio-grid { grid-template-columns: 1fr 1fr; } }
+    .bio-cell {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 7px; padding: 8px 10px;
+    }
+    .bio-cell small { display: block; font-size: 10.5px; color: #64748b; font-weight: 700; }
+    .bio-cell strong { color: #0f172a; word-break: break-word; }
+
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.mobile-open { transform: translateX(0); }
+      .close-side { display: block; }
+      .content { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay" id="overlay"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="brand-box">
+          <button class="close-side" id="close-side-btn" type="button">✕</button>
+          <div class="logo-pill">MOR KHANA</div>
+          <div class="brand-sub">छत्तीसगढ़िया स्वाद...</div>
+        </div>
+        <ul class="nav-list" id="nav-list">
+          <li class="nav-item active" data-view="dashboard">🏠 Dashboard</li>
+          <li class="nav-item" data-view="orders"><span>📋 Orders</span><span class="count-dot" id="ord-badge">0</span></li>
+          <li class="nav-item" data-view="restaurants">🏪 Restaurants</li>
+          <li class="nav-item" data-view="menu">🍲 Food Menu</li>
+          <li class="nav-item" data-view="riders"><span>🛵 Riders & Docs</span><span class="count-dot" id="rid-badge">0</span></li>
+          <li class="nav-item" data-view="payments"><span>💳 Payments</span><span class="count-dot" id="pay-badge">0</span></li>
+          <li class="nav-item" data-view="offers">💚 Offers & Coupons</li>
+          <li class="nav-item" data-view="profile">👤 Admin Bio & Profile</li>
+        </ul>
+      </div>
+      <div class="sidebar-footer">
+        <p>Mor Chhattisgarh</p>
+        <span>Mor Swad</span>
+      </div>
+    </aside>
+
+    <main class="content" id="content">
+      <div class="top-bar">
+        <div class="top-bar-left">
+          <button class="menu-toggle" id="menu-toggle-btn" type="button">☰</button>
+          <div class="page-heading">MOR KHANA <span id="view-sub">| Admin Dashboard</span></div>
+        </div>
+        <div class="live-clock" id="live-datetime">--</div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <section id="sec-dashboard" class="view-sec active">
+        <div class="zero-strip">
+          <div class="z-card"><small>Total Orders</small><h2 id="z-orders">0</h2></div>
+          <div class="z-card"><small>Total Revenue</small><h2 id="z-rev">₹0</h2></div>
+          <div class="z-card"><small>Total Payouts</small><h2 id="z-pay">₹0</h2></div>
+          <div class="z-card"><small>Riders / Menu</small><h2 id="z-menu">0 / 0</h2></div>
+        </div>
+
+        <div class="top-grid">
+          <div class="box-card" style="margin-bottom:0;">
+            <div class="box-head">
+              <span>📈 Sales Overview</span>
+              <div class="range-pills">
+                <button class="range-btn active" type="button" onclick="setRange(this)">7 Days</button>
+                <button class="range-btn" type="button" onclick="setRange(this)">30 Days</button>
+                <button class="range-btn" type="button" onclick="setRange(this)">6 Months</button>
+              </div>
+            </div>
+            <div class="box-body">
+              <div class="bars-wrap" id="sales-bars"></div>
+            </div>
+          </div>
+
+          <div class="promo-banner">
+            <span class="promo-tag">MOR KHANA</span>
+            <h3>छत्तीसगढ़िया स्वाद अब हर घर तक...</h3>
+            <p>Local thali, nashta aur ghar jaisa swad ab ek click mein.</p>
+            <button class="promo-cta" type="button" onclick="openSection('profile')">👤 Admin Bio & Profile</button>
+          </div>
+        </div>
+
+        <div class="box-card" style="margin-top:10px;">
+          <div class="box-head">
+            <span>🛒 Recent Orders (← Left-Right Slide Karein →)</span>
+            <span style="font-size:11px;color:#fef08a;" id="rev-tag">Revenue: ₹0</span>
+          </div>
+          <div class="box-body">
+            <div class="tbl-scroll">
+              <table>
+                <thead>
+                  <tr><th>Order ID</th><th>Customer</th><th>Amount</th><th>Status</th><th>Update</th></tr>
+                </thead>
+                <tbody id="recent-ord-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="box-card">
+          <div class="box-head"><span>🚚 Delivery Status</span></div>
+          <div class="box-body">
+            <div class="donut-row">
+              <div class="donut-ring">
+                <div class="donut-hole">0%<small>On Time</small></div>
+              </div>
+              <div class="legend-list">
+                <div>🟢 On Delivery 0%</div>
+                <div>🟠 Picked Up 0%</div>
+                <div>🔵 Preparing 0%</div>
+                <div>⚪ Pending 0%</div>
+              </div>
+            </div>
+
+            <div class="quick-grid">
+              <div class="q-tile qt1" onclick="openSection('menu')">🍲<strong>Food Menu</strong><span>Add / Update Items</span></div>
+              <div class="q-tile qt2" onclick="openSection('payments')">💳<strong>Payments</strong><span>Shop / Rider / Other</span></div>
+              <div class="q-tile qt3" onclick="openSection('riders')">🛵<strong>Riders & Docs</strong><span>Joining File List</span></div>
+              <div class="q-tile qt4" onclick="openSection('profile')">👤<strong>Admin Bio</strong><span>IDs, GST & Contact</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ORDERS -->
+      <section id="sec-orders" class="view-sec">
+        <div class="box-card">
+          <div class="box-head"><span>📋 All Orders & Live Tracking (← Slide →)</span></div>
+          <div class="box-body">
+            <div class="tbl-scroll">
+              <table>
+                <thead>
+                  <tr><th>ID</th><th>Customer</th><th>Shop & Dish</th><th>Rider / Location</th><th>Amount</th><th>Status</th><th>Change</th></tr>
+                </thead>
+                <tbody id="all-ord-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOD MENU -->
+      <section id="sec-menu" class="view-sec">
+        <div class="box-card">
+          <div class="box-head"><span>🍲 Naya Food Item (Restaurant + Price + Photo)</span></div>
+          <div class="box-body">
+            <label>Restaurant ka Naam</label>
+            <input id="in-shop" placeholder="Jaise: Chhattisgarhi Thali Center" />
+            <label>Dish ka Naam</label>
+            <input id="in-dish" placeholder="Jaise: Chhattisgarhi Chila" />
+            <label>Price (₹)</label>
+            <input id="in-price" type="number" placeholder="Jaise: 60" />
+            <label>Food Photo</label>
+            <input id="in-photo" type="file" accept="image/*" onchange="onPhotoPick(this)" />
+            <button class="btn-save" type="button" onclick="addMenuItem()">+ Dish Save Karein</button>
+          </div>
+        </div>
+        <div class="box-card">
+          <div class="box-head"><span>📋 Saved Menu Items</span></div>
+          <div class="box-body" id="menu-rows"></div>
+        </div>
+      </section>
+
+      <!-- RESTAURANTS -->
+      <section id="sec-restaurants" class="view-sec">
+        <div class="box-card">
+          <div class="box-head"><span>🏪 Restaurant / Dukan Add Karein</span></div>
+          <div class="box-body">
+            <label>Dukan ka Naam</label>
+            <input id="sh-name" placeholder="Jaise: Desi Dhaba" />
+            <label>Area / Location</label>
+            <input id="sh-area" placeholder="Jaise: Kosabadi" />
+            <button class="btn-save" type="button" onclick="addShopItem()">+ Shop Save Karein</button>
+          </div>
+        </div>
+        <div class="box-card">
+          <div class="box-head"><span>Restaurants List</span></div>
+          <div class="box-body" id="shop-rows"></div>
+        </div>
+      </section>
+
+      <!-- RIDERS & JOINING DOCUMENTS FILE LIST -->
+      <section id="sec-riders" class="view-sec">
+        <div class="box-card">
+          <div class="box-head"><span>🛵 MOR KHANA Rider Joining & Document File List</span></div>
+          <div class="box-body">
+            <label>Rider / Captain ka Naam</label>
+            <input id="rd-name" placeholder="Jaise: Raju Sahu" />
+
+            <label>Mobile Number</label>
+            <input id="rd-phone" placeholder="Jaise: 9826100000" />
+
+            <label>Joining Documents File List (Tick Karein)</label>
+            <div class="doc-checklist">
+              <label class="doc-opt"><input type="checkbox" class="rd-doc" value="Aadhaar Card" /> Aadhaar Card</label>
+              <label class="doc-opt"><input type="checkbox" class="rd-doc" value="Driving Licence" /> Driving Licence</label>
+              <label class="doc-opt"><input type="checkbox" class="rd-doc" value="Vehicle RC" /> Vehicle RC</label>
+              <label class="doc-opt"><input type="checkbox" class="rd-doc" value="Bank Passbook / UPI" /> Bank Passbook / UPI</label>
+              <label class="doc-opt"><input type="checkbox" class="rd-doc" value="PAN Card / Photo" /> PAN Card / Photo</label>
+            </div>
+
+            <label>Extra File / Document Name (Optional)</label>
+            <input id="rd-extra" placeholder="Jaise: Police Verification / Bike Insurance" />
+
+            <button class="btn-save" type="button" onclick="addRiderItem()">+ Rider & Document List Save Karein</button>
+          </div>
+        </div>
+
+        <div class="box-card">
+          <div class="box-head"><span>📄 Riders Joining Documents File List</span></div>
+          <div class="box-body" id="rider-rows"></div>
+        </div>
+      </section>
+
+      <!-- PAYMENTS -->
+      <section id="sec-payments" class="view-sec">
+        <div class="zero-strip">
+          <div class="z-card"><small>Total Payments</small><h2 id="p-tot">₹0</h2></div>
+          <div class="z-card"><small>Restaurant</small><h2 id="p-shop">₹0</h2></div>
+          <div class="z-card"><small>Delivery Partner</small><h2 id="p-rider">₹0</h2></div>
+          <div class="z-card"><small>Other / Kuch Ka</small><h2 id="p-other">₹0</h2></div>
+        </div>
+
+        <div class="box-card">
+          <div class="box-head"><span>💳 Naya Payment Record Jodein</span></div>
+          <div class="box-body">
+            <label>Payment Kis Ka Hai?</label>
+            <select id="pay-type">
+              <option value="Restaurant">Restaurant</option>
+              <option value="Delivery Partner">Delivery Partner</option>
+              <option value="Other">Kuch Ka / Other Payment</option>
+            </select>
+
+            <label>Naam / Kis Kaam Ka Payment Hai</label>
+            <input id="pay-name" placeholder="Jaise: Desi Dhaba / Raju Rider / Petrol & Packaging" />
+
+            <label>Amount (₹)</label>
+            <input id="pay-amt" type="number" placeholder="Jaise: 500" />
+
+            <label>Payment Mode / Note</label>
+            <input id="pay-note" placeholder="Jaise: UPI / Cash / Weekly Payout" />
+
+            <button class="btn-save" type="button" onclick="addPaymentItem()">+ Payment Save Karein</button>
+          </div>
+        </div>
+
+        <div class="box-card">
+          <div class="box-head"><span>📋 Payment Ledger (← Slide →)</span></div>
+          <div class="box-body">
+            <div class="tbl-scroll">
+              <table>
+                <thead>
+                  <tr><th>Category</th><th>Name / Details</th><th>Amount</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody id="pay-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OFFERS -->
+      <section id="sec-offers" class="view-sec">
+        <div class="box-card">
+          <div class="box-head"><span>💚 Offers & Coupons Add Karein</span></div>
+          <div class="box-body">
+            <label>Coupon Code</label>
+            <input id="of-code" placeholder="Jaise: MORCG20" />
+            <label>Offer Detail</label>
+            <input id="of-desc" placeholder="Jaise: ₹149 se upar Free Delivery" />
+            <button class="btn-save" type="button" onclick="addOfferItem()">+ Offer Save Karein</button>
+          </div>
+        </div>
+        <div class="box-card">
+          <div class="box-head"><span>Active Coupons</span></div>
+          <div class="box-body" id="offer-rows"></div>
+        </div>
+      </section>
+
+      <!-- ADMIN BIO & PROFILE -->
+      <section id="sec-profile" class="view-sec">
+        <div class="box-card">
+          <div class="box-head"><span>👤 Admin Bio Data & Profile Form</span></div>
+          <div class="box-body">
+            <div class="form-2col">
+              <div>
+                <label>Owner Name</label>
+                <input id="bio-owner" placeholder="Owner ka poora naam likhein" />
+              </div>
+              <div>
+                <label>Gov ID (Govt Registration / ID)</label>
+                <input id="bio-gov" placeholder="Gov ID / Registration number" />
+              </div>
+              <div>
+                <label>Food License (FSSAI Number)</label>
+                <input id="bio-fssai" placeholder="14-digit FSSAI License number" />
+              </div>
+              <div>
+                <label>GST Number</label>
+                <input id="bio-gst" placeholder="15-character GSTIN" />
+              </div>
+              <div>
+                <label>PAN Card Number</label>
+                <input id="bio-pan" placeholder="10-character PAN number" />
+              </div>
+              <div>
+                <label>Aadhaar Card Number</label>
+                <input id="bio-aadhaar" placeholder="12-digit Aadhaar number" />
+              </div>
+              <div>
+                <label>Platform Launch Date</label>
+                <input id="bio-launch" type="date" />
+              </div>
+              <div>
+                <label>Website Link</label>
+                <input id="bio-web" type="url" placeholder="https://morkhana268-sys.github.io/Mor-Khana/" />
+              </div>
+              <div>
+                <label>Email ID</label>
+                <input id="bio-email" type="email" placeholder="Email ID likhein" />
+              </div>
+              <div>
+                <label>Mobile Number</label>
+                <input id="bio-mobile" type="tel" placeholder="10-digit mobile number" />
+              </div>
+            </div>
+
+            <label>Shop / Office Address</label>
+            <textarea id="bio-addr" placeholder="Dukan / Office ka poora pata likhein"></textarea>
+
+            <button class="btn-save" type="button" onclick="saveBioProfile()">💾 Save Bio Data</button>
+          </div>
+        </div>
+
+        <div class="box-card">
+          <div class="box-head"><span>📄 Saved Admin Bio Summary</span></div>
+          <div class="box-body">
+            <div class="bio-grid" id="bio-summary"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const defImg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='80' height='80' fill='%23dcfce7'/><text x='50%' y='53%' dominant-baseline='middle' text-anchor='middle' fill='%2315803d' font-size='10' font-weight='bold'>Mor Khana</text></svg>";
+    let pickedImg = defImg;
+
+    let db = JSON.parse(localStorage.getItem("mk_admin_empty_v1")) || {
+      orders: [],
+      menu: [],
+      shops: [],
+      riders: [],
+      payments: [],
+      offers: [],
+      profile: {
+        owner: "",
+        govId: "",
+        foodLicense: "",
+        gst: "",
+        pan: "",
+        aadhaar: "",
+        shopAddress: "",
+        launchDate: "",
+        websiteLink: "https://morkhana268-sys.github.io/Mor-Khana/",
+        email: "",
+        mobile: ""
+      }
+    };
+    if (!Array.isArray(db.payments)) db.payments = [];
+    if (!db.profile) {
+      db.profile = {
+        owner: "",
+        govId: "",
+        foodLicense: "",
+        gst: "",
+        pan: "",
+        aadhaar: "",
+        shopAddress: "",
+        launchDate: "",
+        websiteLink: "
