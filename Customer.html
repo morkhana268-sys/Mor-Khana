@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOR KHANA - Customer App</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", sans-serif; }
+    body { background: #eef2f6; color: #1e293b; padding-bottom: 90px; }
+
+    header {
+      background: linear-gradient(90deg, #0b7a28, #15803d);
+      color: #fff; padding: 13px 15px; position: sticky; top: 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    header h1 { font-size: 17px; }
+    header small { color: #fef08a; font-weight: 600; font-size: 11px; }
+    .nav-btn {
+      background: #facc15; color: #14532d; text-decoration: none;
+      padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+    }
+
+    .wrap { max-width: 740px; margin: 12px auto; padding: 0 12px; }
+    .card {
+      background: #fff; border-radius: 12px; padding: 14px;
+      margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    }
+    .card h2 { font-size: 15.5px; color: #15803d; margin-bottom: 10px; }
+
+    label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    input {
+      width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 13px; margin-bottom: 9px;
+    }
+    .btn {
+      background: #16a34a; color: #fff; border: none; padding: 10px 14px;
+      border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; width: 100%;
+    }
+    .btn-sm { width: auto; padding: 7px 12px; font-size: 12px; }
+
+    .chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+    .chip {
+      background: #fff; border: 1px solid #cbd5e1; padding: 6px 12px;
+      border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
+    .chip.active { background: #16a34a; color: #fff; border-color: #16a34a; }
+
+    .dish-box {
+      display: flex; gap: 11px; align-items: center; background: #fff;
+      border-radius: 11px; padding: 10px; margin-bottom: 9px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .dish-box img { width: 72px; height: 72px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: #e2e8f0; }
+    .dish-info { flex: 1; }
+    .shop-lbl { font-size: 11.5px; color: #15803d; font-weight: 700; }
+    .dish-lbl { font-size: 14px; font-weight: 800; }
+    .price-lbl { font-size: 13.5px; font-weight: 800; margin-top: 2px; }
+
+    .empty-box {
+      background: #fff; border-radius: 12px; padding: 16px;
+      text-align: center; color: #64748b; font-size: 13px; margin-bottom: 12px;
+    }
+
+    .cart-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #14532d; color: #fff;
+      padding: 12px 14px; display: none; justify-content: space-between; align-items: center; z-index: 30;
+    }
+    .badge {
+      display: inline-block; padding: 3px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; background: #fef3c7; color: #92400e;
+    }
+    .badge.Delivered { background: #dcfce7; color: #166534; }
+    .badge.Rejected { background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>🍛 MOR KHANA</h1>
+      <small id="cust-clock">छत्तीसगढ़िया स्वाद • Customer App</small>
+    </div>
+    <a class="nav-btn" href="admin.html">🛡️ Admin</a>
+  </header>
+
+  <div class="wrap">
+    <!-- OTP Login -->
+    <div class="card" id="login-sec">
+      <h2>📱 Mobile Number & OTP Login</h2>
+      <label>10-Digit Mobile Number</label>
+      <input id="ph-in" type="tel" maxlength="10" placeholder="Apna 10-digit number likhein" />
+      <button class="btn" onclick="sendOtp()">OTP Bhejein</button>
+
+      <div id="otp-sec" style="display:none;margin-top:10px;">
+        <p style="background:#fef9c3;padding:7px;border-radius:6px;font-size:12px;font-weight:700;margin-bottom:8px;">
+          Demo OTP: <span id="otp-show"></span>
+        </p>
+        <input id="otp-in" type="number" placeholder="4-Digit OTP likhein" />
+        <button class="btn" onclick="verifyOtp()">Verify & Menu Kholein</button>
+      </div>
+    </div>
+
+    <!-- Menu & Orders -->
+    <div id="app-sec" style="display:none;">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <strong id="user-ph">📱 Logged In</strong>
+          <div style="font-size:11.5px;color:#64748b;">Admin Food Menu se khana chunein</div>
+        </div>
+        <button class="btn btn-sm" style="background:#fee2e2;color:#b91c1c;" onclick="logout()">Logout</button>
+      </div>
+
+      <div class="chips" id="shop-chips"></div>
+      <div id="menu-cards"></div>
+
+      <div class="card" id="addr-card" style="display:none;">
+        <h2>📍 Delivery Address</h2>
+        <input id="addr-in" placeholder="Ghar / Mohalla / Landmark Address likhein" />
+        <button class="btn" onclick="submitOrder()">Order Confirm Karein</button>
+      </div>
+
+      <div class="card">
+        <h2>📦 Mere Orders & Live Status</h2>
+        <div id="my-orders"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cart-bar" id="cart-bar">
+    <div><strong id="c-cnt">0 Items</strong> • <span id="c-amt">₹0</span></div>
+    <button class="btn btn-sm" style="background:#facc15;color:#14532d;" onclick="openAddr()">Address Bharein →</button>
+  </div>
+
+  <script>
+    const fallbackImg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90'><rect width='90' height='90' fill='%23dcfce7'/><text x='50%' y='53%' dominant-baseline='middle' text-anchor='middle' fill='%2315803d' font-size='11' font-weight='bold'>Mor Khana</text></svg>";
+
+    function getDB() {
+      return JSON.parse(localStorage.getItem("mk_admin_empty_v1")) || {
+        orders: [], menu: [], shops: [], riders: [], offers: []
+      };
+    }
+
+    function saveDB(db) {
+      localStorage.setItem("mk_admin_empty_v1", JSON.stringify(db));
+    }
+
+    function updateCustClock() {
+      const now = new Date();
+      const d = now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+      const t = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
+      document.getElementById("cust-clock").innerText = `${d} • ${t}`;
+    }
+
+    let phone = localStorage.getItem("mk_cust_phone") || "";
+    let otpCode = "";
+    let activeShop = "ALL";
+    let cart = [];
+
+    function sendOtp() {
+      const p = document.getElementById("ph-in").value.trim();
+      if (p.length < 10) return alert("10-digit mobile number likhein!");
+      otpCode = String(Math.floor(1000 + Math.random() * 9000));
+      document.getElementById("otp-show").innerText = otpCode;
+      document.getElementById("otp-sec").style.display = "block";
+    }
+
+    function verifyOtp() {
+      if (document.getElementById("otp-in").value.trim() !== otpCode) return alert("OTP galat hai!");
+      phone = document.getElementById("ph-in").value.trim();
+      localStorage.setItem("mk_cust_phone", phone);
+      init();
+    }
+
+    function logout() {
+      localStorage.removeItem("mk_cust_phone");
+      phone = "";
+      cart = [];
+      init();
+    }
+
+    function addCart(id) {
+      const db = getDB();
+      const item = db.menu.find(m => m.id === id);
+      if (item) { cart.push(item); renderCart(); }
+    }
+
+    function renderCart() {
+      const bar = document.getElementById("cart-bar");
+      if (!cart.length) { bar.style.display = "none"; return; }
+      const tot = cart.reduce((s, i) => s + Number(i.price), 0);
+      document.getElementById("c-cnt").innerText = cart.length + " Item(s)";
+      document.getElementById("c-amt").innerText = "₹" + tot;
+      bar.style.display = "flex";
+    }
+
+    function openAddr() {
+      document.getElementById("addr-card").style.display = "block";
+      document.getElementById("addr-card").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function submitOrder() {
+      const addr = document.getElementById("addr-in").value.trim();
+      if (!addr) return alert("Address likhein!");
+      const db = getDB();
+      const tot = cart.reduce((s, i) => s + Number(i.price), 0);
+      db.orders.unshift({
+        id: "#MK" + Math.floor(1000 + Math.random() * 9000),
+        customer: phone + " (" + addr + ")",
+        phone: phone,
+        address: addr,
+        shop: [...new Set(cart.map(c => c.shop))].join(", "),
+        dish: cart.map(c => c.dish).join(", "),
+        amount: tot,
+        status: "Pending",
+        rider: "Waiting...",
+        location: "Customer Address: " + addr
+      });
+      saveDB(db);
+      cart = [];
+      document.getElementById("addr-in").value = "";
+      document.getElementById("addr-card").style.display = "none";
+      renderCart();
+      renderOrders();
+      alert("Order Confirm Ho Gaya!");
+    }
+
+    function setShop(s) { activeShop = s; renderMenu(); }
+
+    function renderMenu() {
+      const db = getDB();
+      if (!db.menu.length) {
+        document.getElementById("shop-chips").innerHTML = "";
+        document.getElementById("menu-cards").innerHTML = `<div class="empty-box">0 Menu Items — Pehle Admin Panel ke Food Menu mein dish + photo add karein.</div>`;
+        return;
+      }
+
+      const shops = ["ALL", ...new Set(db.menu.map(m => m.shop))];
+      document.getElementById("shop-chips").innerHTML = shops.map(s => `
+        <button class="chip ${activeShop === s ? 'active' : ''}" onclick="setShop('${s.replace(/'/g, "\\'")}')">
+          ${s === "ALL" ? "Sabhi Restaurants" : "🏪 " + s}
+        </button>
+      `).join("");
+
+      const list = activeShop === "ALL" ? db.menu : db.menu.filter(m => m.shop === activeShop);
+      document.getElementById("menu-cards").innerHTML = list.map(m => `
+        <div class="dish-box">
+          <img src="${m.photo || fallbackImg}" />
+          <div class="dish-info">
+            <div class="shop-lbl">🏪 ${m.shop}</div>
+            <div class="dish-lbl">${m.dish}</div>
+            <div class="price-lbl">₹${m.price}</div>
+          </div>
+          <button class="btn btn-sm" onclick="addCart(${m.id})">+ ADD</button>
+        </div>
+      `).join("");
+    }
+
+    function renderOrders() {
+      const db = getDB();
+      const mine = db.orders.filter(o => (o.phone === phone) || (o.customer && o.customer.startsWith(phone)));
+      document.getElementById("my-orders").innerHTML = mine.length ? mine.map(o => `
+        <div style="border:1px solid #e2e8f0;padding:9px;border-radius:8px;margin-bottom:8px;font-size:12.5px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
+            <strong>${o.id} • ₹${o.amount}</strong>
+            <span class="badge ${o.status === 'Delivered' ? 'Delivered' : (o.status === 'Rejected' ? 'Rejected' : '')}">${o.status}</span>
+          </div>
+          <div>🍽️ ${o.dish} (🏪 ${o.shop})</div>
+          <div style="color:#475569;">🛵 Rider: ${o.rider || "Waiting..."} | 📍 ${o.location || o.address || ""}</div>
+        </div>
+      `).join("") : "<p style='font-size:12px;color:#64748b;'>0 Orders — Abhi koi order nahi kiya hai.</p>";
+    }
+
+    function init() {
+      if (!phone) {
+        document.getElementById("login-sec").style.display = "block";
+        document.getElementById("app-sec").style.display = "none";
+      } else {
+        document.getElementById("login-sec").style.display = "none";
+        document.getElementById("app-sec").style.display = "block";
+        document.getElementById("user-ph").innerText = "📱 " + phone;
+        renderMenu();
+        renderOrders();
+      }
+    }
+
+    updateCustClock();
+    setInterval(updateCustClock, 60000);
+    init();
+  </script>
+</body>
+</html>
