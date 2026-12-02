@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOR KHANA - Chhattisgarh Local Food Platform</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", sans-serif; }
+    body { background: #eef2f6; color: #1e293b; padding: 14px; padding-bottom: 40px; }
+
+    /* Pre-Index Gov ID / Licence + Password Gate */
+    .gate-wrap {
+      min-height: calc(100vh - 28px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 8px;
+    }
+    .gate-card {
+      width: 100%; max-width: 410px;
+      background: #fff; border-radius: 14px; padding: 18px 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+      border-top: 5px solid #15803d;
+    }
+    .gate-pill {
+      display: inline-block; background: #facc15; color: #14532d;
+      font-size: 11px; font-weight: 900; padding: 3px 10px; border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .gate-card h2 { font-size: 19px; color: #14532d; margin-bottom: 4px; }
+    .gate-card p { font-size: 12px; color: #475569; margin-bottom: 12px; line-height: 1.4; }
+    .gate-msg {
+      font-size: 12px; font-weight: 700; padding: 8px 10px; border-radius: 8px;
+      margin-bottom: 10px; display: none;
+    }
+    .gate-msg.err { display: block; background: #fee2e2; color: #b91c1c; }
+    .gate-msg.ok { display: block; background: #dcfce7; color: #14532d; }
+
+    label { display: block; font-size: 11.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
+    input {
+      width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 13px; margin-bottom: 10px; background: #fff;
+    }
+    .btn-unlock {
+      width: 100%; background: #16a34a; color: #fff; border: none;
+      padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-reset-gate {
+      width: 100%; background: #e2e8f0; color: #1e293b; border: none;
+      padding: 8px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; margin-top: 8px;
+    }
+
+    /* Main Portal (Hidden until unlocked) */
+    #main-portal { display: none; }
+    #main-portal.show { display: block; }
+
+    .hero {
+      background: linear-gradient(120deg, #0b7a28, #15803d, #4d7c0f);
+      color: #fff; padding: 20px 16px; border-radius: 14px; margin-bottom: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.14);
+    }
+    .hero-top {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 8px;
+    }
+    .tag {
+      background: #facc15; color: #14532d; font-size: 11px; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .clock-pill {
+      background: rgba(255,255,255,0.16); color: #fef08a; font-size: 11.5px;
+      font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    }
+    .lock-btn {
+      background: #fee2e2; color: #b91c1c; border: none;
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      cursor: pointer;
+    }
+    .hero h1 { font-size: 22px; margin-bottom: 4px; }
+    .hero p { font-size: 13px; color: #fef08a; }
+
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px;
+    }
+    @media (min-width: 720px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat-card {
+      background: #fff; padding: 12px; border-radius: 10px;
+      border-left: 4px solid #16a34a; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .stat-card small { font-size: 11.5px; color: #64748b; font-weight: 700; }
+    .stat-card h2 { font-size: 19px; margin-top: 3px; color: #0f172a; }
+
+    .portal-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 720px) { .portal-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .card {
+      background: #fff; padding: 16px; border-radius: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .card h3 { color: #15803d; font-size: 16px; margin-bottom: 5px; }
+    .card p { font-size: 12.5px; color: #475569; line-height: 1.45; }
+
+    a.btn {
+      display: block; text-align: center; text-decoration: none;
+      background: #16a34a; color: #fff; padding: 10px; border-radius: 8px;
+      font-weight: 700; font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PRE-INDEX LOGIN GATE -->
+  <div class="gate-wrap" id="gate-wrap">
+    <div class="gate-card">
+      <span class="gate-pill">🔐 MOR KHANA SECURITY</span>
+      <h2 id="gate-title">Gov ID / Licence Login</h2>
+      <p id="gate-sub">Index open karne se pehle Gov ID / Licence Number aur Password se login karein.</p>
+
+      <div class="gate-msg" id="gate-msg"></div>
+
+      <label>Gov ID / Licence Number</label>
+      <input id="gate-gov-id" placeholder="Gov ID ya Licence number likhein" autocomplete="username" />
+
+      <label>Password</label>
+      <input id="gate-pass" type="password" placeholder="Password likhein" autocomplete="current-password" />
+
+      <button class="btn-unlock" type="button" id="gate-submit-btn" onclick="handleGateAuth()">
+        🔓 Login &amp; Open Index
+      </button>
+
+      <button class="btn-reset-gate" type="button" onclick="resetGateAuth()">
+        🔄 Gov ID / Licence &amp; Password Reset Karein
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN INDEX PORTAL -->
+  <div id="main-portal">
+    <section class="hero">
+      <div class="hero-top">
+        <span class="tag">MOR CHHATTISGARH • MOR SWAD</span>
+        <div class="hero-actions">
+          <span class="clock-pill" id="home-clock">--</span>
+          <button class="lock-btn" type="button" onclick="lockIndexGate()">🔒 Lock</button>
+        </div>
+      </div>
+      <h1>🍛 MOR KHANA</h1>
+      <p>छत्तीसगढ़िया स्वाद अब हर घर तक...</p>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card"><small>Total Orders</small><h2 id="h-ord">0</h2></div>
+      <div class="stat-card"><small>Revenue</small><h2 id="h-rev">₹0</h2></div>
+      <div class="stat-card"><small>Menu Items</small><h2 id="h-menu">0</h2></div>
+      <div class="stat-card"><small>Restaurants</small><h2 id="h-shop">0</h2></div>
+    </section>
+
+    <section class="portal-grid">
+      <div class="card">
+        <div>
+          <h3>📱 Customer App</h3>
+          <p>Mobile OTP se login karein, restaurant photo menu dekhein aur order karein.</p>
+        </div>
+        <a class="btn" href="customer.html">Customer App Kholein →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3 style="color:#0f766e;">🏪 Restaurant Panel</h3>
+          <p>Restaurant orders dekhein, accept/reject karein aur cooking status update karein.</p>
+        </div>
+        <a class="btn" style="background:#0f766e;" href="partner.html?mode=restaurant">Restaurant Panel Kholein →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3 style="color:#2563eb;">🛵 Rider Panel</h3>
+          <p>Delivery orders accept karein, live location track karein aur order deliver karein.</p>
+        </div>
+        <a class="btn" style="background:#2563eb;" href="rider.html">Rider Panel Kholein →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3 style="color:#1e293b;">🛡️ Admin Dashboard</h3>
+          <p>Food menu photo ke saath add karein, restaurants, riders, payments aur bio manage karein.</p>
+        </div>
+        <a class="btn" style="background:#1e293b;" href="admindashboard.html">Admin Panel Kholein →</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const INDEX_AUTH_KEY = "mk_index_gov_auth_v1";
+    const INDEX_SESS_KEY = "mk_index_gov_unlocked_v1";
+
+    function showGateMsg(text, type) {
+      const el = document.getElementById("gate-msg");
+      el.innerText = text;
+      el.className = "gate-msg " + type;
+    }
+
+    function getGateAuth() {
+      return JSON.parse(localStorage.getItem(INDEX_AUTH_KEY)) || {
+        govLicense: "",
+        password: ""
+      };
+    }
+
+    function saveGateAuth(data) {
+      localStorage.setItem(INDEX_AUTH_KEY, JSON.stringify(data));
+    }
+
+    function syncGateUI() {
+      const auth = getGateAuth();
+      const hasCreds = Boolean(auth.govLicense && auth.password);
+      document.getElementById("gate-title").innerText = hasCreds
+        ? "Gov ID / Licence Login"
+        : "Gov ID / Licence Setup";
+      document.getElementById("gate-sub").innerText = hasCreds
+        ? "Index open karne se pehle apna Gov ID / Licence Number aur Password daalein."
+        : "Pehli baar apna Gov ID / Licence Number aur Password set karke index open karein.";
+      document.getElementById("gate-submit-btn").innerText = hasCreds
+        ? "🔓 Login & Open Index"
+        : "💾 Save & Open Index";
+    }
+
+    function showPortalContent() {
+      sessionStorage.setItem(INDEX_SESS_KEY, "1");
+      document.getElementById("gate-wrap").style.display = "none";
+      document.getElementById("main-portal").classList.add("show");
+      renderPortalStats();
+    }
+
+    function lockIndexGate() {
+      sessionStorage.removeItem(INDEX_SESS_KEY);
+      document.getElementById("main-portal").classList.remove("show");
+      document.getElementById("gate-wrap").style.display = "flex";
+      document.getElementById("gate-pass").value = "";
+      syncGateUI();
+      showGateMsg("Index lock ho gaya hai.", "ok");
+    }
+
+    function handleGateAuth() {
+      const idVal = document.getElementById("gate-gov-id").value.trim();
+      const passVal = document.getElementById("gate-pass").value;
+
+      if (!idVal || !passVal) {
+        return showGateMsg("Gov ID / Licence Number aur Password dono bharein!", "err");
+      }
+
+      const auth = getGateAuth();
+      if (!auth.govLicense || !auth.password) {
+        saveGateAuth({ govLicense: idVal, password: passVal });
+        showGateMsg("Gov ID / Licence aur Password save ho gaya!", "ok");
+        showPortalContent();
+        return;
+      }
+
+      if (idVal === auth.govLicense && passVal === auth.password) {
+        showGateMsg("Login safal hua!", "ok");
+        showPortalContent();
+      } else {
+        showGateMsg("Galat Gov ID / Licence Number ya Password!", "err");
+      }
+    }
+
+    function resetGateAuth() {
+      if (!confirm("Kya aap Gov ID / Licence Number aur Password reset karna chahte hain?")) return;
+      localStorage.removeItem(INDEX_AUTH_KEY);
+      sessionStorage.removeItem(INDEX_SESS_KEY);
+      document.getElementById("gate-gov-id").value = "";
+      document.getElementById("gate-pass").value = "";
+      syncGateUI();
+      showGateMsg("Reset ho gaya. Naya Gov ID / Licence aur Password set karein.", "ok");
+    }
+
+    function updateHomeClock() {
+      const now = new Date();
+      const d = now.toLocaleDateString("en-IN", {
+        weekday: "short", day: "2-digit", month: "short", year: "numeric"
+      });
+      const t = now.toLocaleTimeString("en-IN", {
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
+      });
+      document.getElementById("home-clock").innerText = `${d} • ${t}`;
+    }
+
+    function renderPortalStats() {
+      const db = JSON.parse(localStorage.getItem("mk_admin_empty_v1")) || {
+        orders: [], menu: [], shops: []
+      };
+      const rev = (db.orders || []).reduce((s, o) => s + Number(o.amount || 0), 0);
+      document.getElementById("h-ord").innerText = (db.orders || []).length;
+      document.getElementById("h-rev").innerText = "₹" + rev.toLocaleString("en-IN");
+      document.getElementById("h-menu").innerText = (db.menu || []).length;
+      document.getElementById("h-shop").innerText = (db.shops || []).length;
+    }
+
+    syncGateUI();
+    updateHomeClock();
+    setInterval(updateHomeClock, 1000);
+
+    if (sessionStorage.getItem(INDEX_SESS_KEY) === "1") {
+      showPortalContent();
+    }
+  </script>
+</body>
+</html>
