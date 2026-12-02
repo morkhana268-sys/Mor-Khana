@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOR KHANA - Restaurant Panel Management</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+    body { background: #eef2f6; color: #0f172a; padding-bottom: 78px; }
+
+    /* Top Header */
+    .hdr {
+      background: linear-gradient(120deg, #0b7a28, #15803d);
+      color: #fff; padding: 12px; position: sticky; top: 0; z-index: 30;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.14);
+    }
+    .hdr-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hdr-left { display: flex; align-items: center; gap: 8px; }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1;
+      padding: 6px 10px; border-radius: 7px; font-size: 12px; font-weight: 800;
+      text-decoration: none; cursor: pointer;
+    }
+    .hdr-title h1 { font-size: 15px; line-height: 1.2; }
+    .hdr-title p { font-size: 11px; color: #dcfce7; }
+    .hdr-actions { display: flex; gap: 6px; align-items: center; }
+    .top-btn {
+      background: rgba(255,255,255,0.2); color: #fff; border: none;
+      padding: 6px 9px; border-radius: 7px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+    }
+    .status-strip {
+      margin-top: 8px; background: rgba(255,255,255,0.14); border-radius: 8px;
+      padding: 6px 9px; font-size: 11.5px; display: flex; justify-content: space-between;
+      align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+
+    .wrap { max-width: 980px; margin: 0 auto; padding: 12px; }
+    .card {
+      background: #fff; border-radius: 12px; padding: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06); margin-bottom: 12px;
+      border: 1px solid #e2e8f0;
+    }
+    .sec-h {
+      font-size: 14.5px; font-weight: 800; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+
+    /* KPI Stats */
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 680px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+    .kpi {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #16a34a;
+      border-radius: 9px; padding: 9px;
+    }
+    .kpi small { display: block; font-size: 11px; color: #475569; font-weight: 700; }
+    .kpi strong { font-size: 17px; color: #0f172a; }
+
+    /* Sub-tabs inside Dashboard / More */
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
+    .chip {
+      background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1;
+      padding: 6px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+    }
+    .chip.active { background: #15803d; color: #fff; border-color: #15803d; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 680px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+    .box {
+      border: 1px solid #e2e8f0; background: #f8fafc;
+      border-radius: 10px; padding: 10px; margin-bottom: 8px;
+    }
+    .food-row { display: flex; gap: 10px; align-items: flex-start; }
+    .thumb {
+      width: 68px; height: 68px; border-radius: 8px; object-fit: cover;
+      border: 1px solid #cbd5e1; flex-shrink: 0; background: #dcfce7;
+    }
+    .meta { font-size: 12px; color: #475569; line-height: 1.45; margin-top: 3px; }
+    .price { font-size: 13.5px; font-weight: 800; color: #15803d; margin-top: 4px; }
+
+    .pill {
+      display: inline-block; font-size: 10px; font-weight: 800;
+      padding: 2px 7px; border-radius: 999px; margin-right: 4px;
+    }
+    .p-green { background: #dcfce7; color: #166534; }
+    .p-red { background: #fee2e2; color: #991b1b; }
+    .p-amber { background: #fef3c7; color: #92400e; }
+    .p-blue { background: #dbeafe; color: #1e40af; }
+
+    label { display: block; font-size: 11.5px; font-weight: 700; margin-bottom: 3px; color: #334155; }
+    input, select, textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 12.5px; margin-bottom: 8px; background: #fff;
+    }
+    textarea { min-height: 62px; resize: vertical; }
+
+    .btn {
+      border: none; padding: 7px 10px; border-radius: 7px;
+      font-size: 11.5px; font-weight: 700; cursor: pointer; margin-right: 4px; margin-top: 4px;
+    }
+    .b-green { background: #16a34a; color: #fff; }
+    .b-red { background: #dc2626; color: #fff; }
+    .b-blue { background: #2563eb; color: #fff; }
+    .b-amber { background: #d97706; color: #fff; }
+    .b-gray { background: #e2e8f0; color: #0f172a; }
+
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+    table.tbl th, table.tbl td { border-bottom: 1px solid #e2e8f0; padding: 7px 5px; text-align: left; }
+    table.tbl td:last-child, table.tbl th:last-child { text-align: right; }
+
+    .rule-note {
+      background: #fefce8; border: 1px solid #fde047; color: #854d0e;
+      padding: 8px 10px; border-radius: 8px; font-size: 11.5px; margin-bottom: 10px;
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.55);
+      display: none; align-items: center; justify-content: center; padding: 12px; z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: #fff; border-radius: 12px; padding: 14px;
+      width: 100%; max-width: 480px; max-height: 85vh; overflow-y: auto;
+    }
+
+    /* Bottom 5-Button Mobile Bar */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 1px solid #cbd5e1; display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 2px; z-index: 40; box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+    }
+    .nav-item {
+      background: none; border: none; color: #475569; font-size: 10.5px;
+      font-weight: 700; cursor: pointer; display: flex; flex-direction: column;
+      align-items: center; gap: 2px; position: relative;
+    }
+    .nav-item span.ico { font-size: 16px; }
+    .nav-item.active { color: #15803d; }
+    .badge {
+      position: absolute; top: 0; right: 16%; background: #dc2626; color: #fff;
+      font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 999px;
+    }
+    .empty { text-align: center; color: #64748b; font-size: 12.5px; padding: 14px 8px; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER WITH < BACK BUTTON -->
+  <header class="hdr">
+    <div class="hdr-top">
+      <div class="hdr-left">
+        <a href="index.html" id="mk-back-btn" class="back-btn">&lt; Back</a>
+        <div class="hdr-title">
+          <h1 id="hdr-shop-name">MOR KHANA Restaurant</h1>
+          <p id="hdr-shop-sub">Partner & Restaurant Management</p>
+        </div>
+      </div>
+      <div class="hdr-actions">
+        <button type="button" class="top-btn" onclick="openNotifModal()">🔔 (<span id="notif-cnt">0</span>)</button>
+        <a class="top-btn" href="admindashboard.html">🛡️ Admin</a>
+      </div>
+    </div>
+    <div class="status-strip">
+      <span id="hdr-live-status">🟢 Open Restaurant • Approval: Pending Admin</span>
+      <button type="button" class="top-btn" style="padding:3px 8px;font-size:11px;" onclick="toggleShopQuickStatus()">Open/Close बदलें</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- LOGIN GATE (IF NOT LOGGED IN) -->
+    <section id="login-card" class="card" style="display:none;">
+      <div class="sec-h"><span>🏪 Restaurant Login Setup</span></div>
+      <div class="rule-note">
+        ⚠️ नियम: रेस्टोरेंट बिना Admin Approval के Customer App में लाइव नहीं होगा। लॉगिन के बाद अपनी प्रोफाइल और मेन्यू सेट करें।
+      </div>
+      <label>Gov ID / Food Licence (FSSAI) Number</label>
+      <input id="lg-fssai" placeholder="FSSAI Number दर्ज करें" />
+      <label>Restaurant Name</label>
+      <input id="lg-name" placeholder="उदा. Mor CG Bhojan Kendra" />
+      <label>Password</label>
+      <input id="lg-pass" type="password" placeholder="Password दर्ज करें" />
+      <button type="button" class="btn b-green" style="width:100%;padding:10px;" onclick="doPartnerLogin()">🔓 Restaurant Login / Save</button>
+    </section>
+
+    <!-- MAIN PANEL CONTENT -->
+    <div id="panel-body">
+
+      <!-- 1. DASHBOARD TAB -->
+      <section id="tab-dashboard">
+        <div class="card">
+          <div class="sec-h">
+            <span>🏠 Restaurant Dashboard</span>
+            <span class="pill p-green" id="dash-open-pill">🟢 Open</span>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi"><small>Total Orders</small><strong id="k-total-ord">0</strong></div>
+            <div class="kpi"><small>Today's Orders</small><strong id="k-today-ord">0</strong></div>
+            <div class="kpi" style="border-left-color:#d97706;"><small>Pending Orders</small><strong id="k-pend-ord">0</strong></div>
+            <div class="kpi"><small>Completed Orders</small><strong id="k-comp-ord">0</strong></div>
+            <div class="kpi"><small>Today's Sales</small><strong id="k-today-sale">₹0</strong></div>
+            <div class="kpi"><small>Total Revenue</small><strong id="k-tot-rev">₹0</strong></div>
+            <div class="kpi" style="border-left-color:#dc2626;"><small>Cancelled Orders</small><strong id="k-canc-ord">0</strong></div>
+            <div class="kpi" style="border-left-color:#2563eb;"><small>Average Rating</small><strong id="k-avg-rate">4.8 ⭐</strong></div>
+          </div>
+        </div>
+
+        <!-- EXTRA MODULES QUICK SWITCHER INSIDE DASHBOARD -->
+        <div class="card">
+          <div class="sec-h"><span>⚡ Restaurant Operations & Tools</span></div>
+          <div class="chips">
+            <button type="button" class="chip active" id="sub-btn-kitchen" onclick="switchSubTool('kitchen')">👨‍🍳 Kitchen (6)</button>
+            <button type="button" class="chip" id="sub-btn-delivery" onclick="switchSubTool('delivery')">🛵 Delivery (7)</button>
+            <button type="button" class="chip" id="sub-btn-offers" onclick="switchSubTool('offers')">🎁 Offers (9)</button>
+            <button type="button" class="chip" id="sub-btn-reviews" onclick="switchSubTool('reviews')">⭐ Reviews (10)</button>
+            <button type="button" class="chip" id="sub-btn-reports" onclick="switchSubTool('reports')">📊 Reports (11)</button>
+            <button type="button" class="chip" id="sub-btn-staff" onclick="switchSubTool('staff')">👨‍💼 Staff (12)</button>
+            <button type="button" class="chip" id="sub-btn-settings" onclick="switchSubTool('settings')">⚙️ Settings (14)</button>
+          </div>
+
+          <!-- 6. KITCHEN MANAGEMENT -->
+          <div id="sub-kitchen">
+            <div class="sec-h"><span>👨‍🍳 Kitchen Management</span></div>
+            <div id="kitchen-list"></div>
+          </div>
+
+          <!-- 7. DELIVERY MANAGEMENT -->
+          <div id="sub-delivery" style="display:none;">
+            <div class="sec-h"><span>🛵 Delivery & Rider Assignment</span></div>
+            <div id="delivery-list"></div>
+          </div>
+
+          <!-- 9. OFFERS & DISCOUNT MANAGEMENT -->
+          <div id="sub-offers" style="display:none;">
+            <div class="sec-h"><span>🎁 Offers & Discount Management</span></div>
+            <div class="rule-note">नया ऑफर बनाने के बाद Admin Approval से Customer App पर लाइव होगा।</div>
+            <div class="grid-2">
+              <div>
+                <label>Offer Type</label>
+                <select id="off-type">
+                  <option value="10% Discount">10% Discount</option>
+                  <option value="20% Discount">20% Discount</option>
+                  <option value="Buy 1 Get 1">Buy 1 Get 1</option>
+                  <option value="Special Thali Offer">Special Thali Offer</option>
+                  <option value="Festival Offer">Festival Offer</option>
+                  <option value="Minimum Order Offer">Minimum Order Offer</option>
+                </select>
+              </div>
+              <div>
+                <label>Coupon Code / Details</label>
+                <input id="off-code" placeholder="उदा. THALI20 (Min ₹150)" />
+              </div>
+            </div>
+            <button type="button" class="btn b-green" onclick="createRestaurantOffer()">+ Offer Submit Karein</button>
+            <div id="offers-list" style="margin-top:8px;"></div>
+          </div>
+
+          <!-- 10. REVIEWS & RATINGS -->
+          <div id="sub-reviews" style="display:none;">
+            <div class="sec-h"><span>⭐ Reviews, Ratings & Complaints</span></div>
+            <div id="reviews-list"></div>
+          </div>
+
+          <!-- 11. REPORTS & ANALYTICS -->
+          <div id="sub-reports" style="display:none;">
+            <div class="sec-h"><span>📊 Reports & Analytics</span></div>
+            <div id="reports-box"></div>
+          </div>
+
+          <!-- 12. STAFF MANAGEMENT -->
+          <div id="sub-staff" style="display:none;">
+            <div class="sec-h"><span>👨‍💼 Staff Management & Permissions</span></div>
+            <div class="grid-2">
+              <div>
+                <label>Staff Name</label>
+                <input id="stf-name" placeholder="कर्मचारी का नाम" />
+              </div>
+              <div>
+                <label>Role & Permission</label>
+                <select id="stf-role">
+                  <option value="Manager (Full Access)">Manager</option>
+                  <option value="Cashier (Billing & Payments)">Cashier</option>
+                  <option value="Kitchen Staff (Cooking Status)">Kitchen Staff</option>
+                  <option value="Order Manager (Accept/Dispatch)">Order Manager</option>
+                </select>
+              </div>
+              <div>
+                <label>Staff Mobile / Login ID</label>
+                <input id="stf-id" placeholder="मोबाइल नंबर / ID" />
+              </div>
+              <div>
+                <label>Staff PIN / Password</label>
+                <input id="stf-pin" placeholder="4-digit PIN" />
+              </div>
+            </div>
+            <button type="button" class="btn b-blue" onclick="addStaffMember()">+ Staff Add Karein</button>
+            <div id="staff-list" style="margin-top:8px;"></div>
+          </div>
+
+          <!-- 14. RESTAURANT SETTINGS -->
+          <div id="sub-settings" style="display:none;">
+            <div class="sec-h"><span>⚙️ Restaurant Settings & Payout Details</span></div>
+            <div class="grid-2">
+              <div><label>Bank Account Number & IFSC</label><input id="set-bank" placeholder="A/C No. & IFSC Code" /></div>
+              <div><label>UPI ID (PhonePe / GPay / Paytm)</label><input id="set-upi" placeholder="restaurant@upi" /></div>
+              <div><label>GST Number</label><input id="set-gst" placeholder="22AAAAA0000A1Z5" /></div>
+              <div><label>FSSAI License Details</label><input id="set-fssai" placeholder="14-digit FSSAI No." /></div>
+              <div><label>New Login Password</label><input id="set-pass" type="password" placeholder="नया पासवर्ड (optional)" /></div>
+            </div>
+            <button type="button" class="btn b-green" onclick="saveRestaurantSettings()">💾 Settings Save Karein</button>
+            <button type="button" class="btn b-red" onclick="doPartnerLogout()">🚪 Logout</button>
+            <div class="meta" style="margin-top:8px;">
+              📞 Contact Support: <strong>MOR KHANA Partner Helpdesk</strong> • 🔒 Privacy Policy: सभी ऑर्डर और पेमेंट रिकॉर्ड सुरक्षित और Admin मॉनिटरिंग में रहते हैं।
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ORDERS TAB -->
+      <section id="tab-orders" style="display:none;">
+        <div class="card">
+          <div class="sec-h">
+            <span>📦 Order Management</span>
+            <button type="button" class="btn b-blue" style="margin:0;" onclick="addDemoOrder()">+ Test Order</button>
+          </div>
+          <div class="chips">
+            <button type="button" class="chip active" id="of-all" onclick="setOrderFilter('all')">सभी</button>
+            <button type="button" class="chip" id="of-new" onclick="setOrderFilter('Pending')">New / Pending</button>
+            <button type="button" class="chip" id="of-prep" onclick="setOrderFilter('Preparing')">Preparing</button>
+            <button type="button" class="chip" id="of-ready" onclick="setOrderFilter('Ready')">Ready / Picked</button>
+          </div>
+          <div id="orders-list"></div>
+        </div>
+      </section>
+
+      <!-- 3. FOOD MENU MANAGEMENT TAB -->
+      <section id="tab-menu" style="display:none;">
+        <div class="card">
+          <div class="sec-h"><span id="menu-form-title">🍽️ Add New Food</span></div>
+          <div class="rule-note">
+            महत्वपूर्ण: यहाँ से जोड़ा गया खाना <strong>Admin Approval</strong> और नियमों के अनुसार Customer App में दिखाई देगा।
+          </div>
+          <input type="hidden" id="edit-food-id" />
+          <div class="grid-2">
+            <div><label>Food Name</label><input id="f-name" placeholder="उदा. देसी छत्तीसगढ़ी थाली" /></div>
+            <div><label>Food Price (₹)</label><input id="f-price" type="number" placeholder="120" /></div>
+            <div>
+              <label>Veg / Non-Veg</label>
+              <select id="f-diet"><option value="Veg">🟢 Veg</option><option value="Non-Veg">🔴 Non-Veg</option></select>
+            </div>
+            <div>
+              <label>Food Category</label>
+              <select id="f-cat">
+                <option value="छत्तीसगढ़ी देसी थाली">छत्तीसगढ़ी देसी थाली</option>
+                <option value="चावल">चावल</option>
+                <option value="दाल">दाल</option>
+                <option value="सब्जी">सब्जी</option>
+                <option value="नाश्ता">नाश्ता</option>
+                <option value="फास्ट फूड">फास्ट फूड</option>
+                <option value="मिठाई">मिठाई</option>
+                <option value="चाय एवं पेय पदार्थ">चाय एवं पेय पदार्थ</option>
+                <option value="नॉन-वेज">नॉन-वेज</option>
+              </select>
+            </div>
+            <div>
+              <label>Half / Full Plate</label>
+              <select id="f-plate">
+                <option value="Full Plate">Full Plate</option>
+                <option value="Half Plate">Half Plate</option>
+                <option value="Half & Full Both">Half & Full Both</option>
+              </select>
+            </div>
+            <div>
+              <label>Food Availability</label>
+              <select id="f-avail">
+                <option value="Available">✅ Available (In Stock)</option>
+                <option value="Out of Stock">❌ Out of Stock</option>
+              </select>
+            </div>
+          </div>
+          <label>Food Description</label>
+          <input id="f-desc" placeholder="खाने की खासियत और सामग्री..." />
+          <label>Upload Food Photo</label>
+          <input id="f-photo" type="file" accept="image/*" onchange="previewFoodFile(this)" />
+          <button type="button" class="btn b-green" onclick="saveFoodItem()">💾 Food Save Karein</button>
+          <button type="button" class="btn b-gray" onclick="resetFoodForm()">Clear</button>
+        </div>
+
+        <div class="card">
+          <div class="sec-h"><span>📋 Restaurant Food Menu List</span></div>
+          <div id="menu-list"></div>
+        </div>
+      </section>
+
+      <!-- 4. PAYMENT & EARNINGS TAB -->
+      <section id="tab-earnings" style="display:none;">
+        <div class="card">
+          <div class="sec-h"><span>💰 Payment & Earnings</span></div>
+          <div class="kpi-grid">
+            <div class="kpi"><small>Today's Earnings</small><strong id="e-today">₹0</strong></div>
+            <div class="kpi"><small>Weekly Earnings</small><strong id="e-week">₹0</strong></div>
+            <div class="kpi"><small>Monthly Earnings</small><strong id="e-month">₹0</strong></div>
+            <div class="kpi" style="border-left-color:#d97706;"><small>Pending Payments</small><strong id="e-pend">₹0</strong></div>
+          </div>
+
+          <table class="tbl" style="margin-top:10px;">
+            <thead><tr><th>विवरण</th><th>राशि</th></tr></thead>
+            <tbody id="earnings-breakdown"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="sec-h"><span>🧾 Payment & Settlement History</span></div>
+          <div id="payment-history-list"></div>
+        </div>
+      </section>
+
+      <!-- 5. PROFILE & OPEN/CLOSE TAB -->
+      <section id="tab-profile" style="display:none;">
+        <div class="card">
+          <div class="sec-h"><span>⏰ Restaurant Open / Close Management</span></div>
+          <div class="grid-2">
+            <div>
+              <label>Current Shop Mode</label>
+              <select id="p-mode">
+                <option value="Open Restaurant">🟢 Open Restaurant</option>
+                <option value="Close Restaurant">🔴 Close Restaurant</option>
+                <option value="Temporary Closed">⏸️ Temporary Closed</option>
+              </select>
+            </div>
+            <div>
+              <label>Weekly Off / Holiday Settings</label>
+              <input id="p-off" placeholder="उदा. Monday Off / Holi Holiday" />
+            </div>
+            <div><label>Automatic Opening Time</label><input id="p-open-time" type="time" value="09:00" /></div>
+            <div><label>Automatic Closing Time</label><input id="p-close-time" type="time" value="22:30" /></div>
+          </div>
+          <button type="button" class="btn b-green" onclick="saveProfileDetails()">⏰ Timing & Status Save Karein</button>
+        </div>
+
+        <div class="card">
+          <div class="sec-h"><span>🏪 Restaurant Profile Management</span></div>
+          <div class="grid-2">
+            <div><label>Restaurant Name</label><input id="p-rname" placeholder="Restaurant Name" /></div>
+            <div><label>Owner Name</label><input id="p-owner" placeholder="Owner Name" /></div>
+            <div><label>Mobile Number</label><input id="p-phone" placeholder="98XXXXXXXX" /></div>
+            <div><label>Email</label><input id="p-email" placeholder="owner@morkhana.in" /></div>
+            <div><label>FSSAI License Details</label><input id="p-fssai" placeholder="FSSAI Number" /></div>
+            <div>
+              <label>GPS Location</label>
+              <div style="display:flex;gap:6px;">
+                <input id="p-gps" style="margin:0;" placeholder="Korba, Chhattisgarh" />
+                <button type="button" class="btn b-blue" style="margin:0;" onclick="captureShopGPS()">📡 GPS</button>
+              </div>
+            </div>
+          </div>
+          <label>Restaurant Address</label>
+          <input id="p-addr" placeholder="Shop No., Chowk, Area, Korba" />
+          <label>Restaurant Description</label>
+          <textarea id="p-desc" placeholder="अपने रेस्टोरेंट और खास व्यंजनों के बारे में लिखें..."></textarea>
+          <div class="grid-2">
+            <div><label>Restaurant Logo</label><input type="file" accept="image/*" /></div>
+            <div><label>Restaurant Cover Photo</label><input type="file" accept="image/*" /></div>
+          </div>
+          <button type="button" class="btn b-green" onclick="saveProfileDetails()">💾 Restaurant Profile Save Karein</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- NOTIFICATIONS MODAL -->
+  <div class="modal-bg" id="notif-modal">
+    <div class="modal-box">
+      <div class="sec-h">
+        <span>🔔 Notifications</span>
+        <button type="button" class="btn b-gray" style="margin:0;" onclick="closeNotifModal()">✕</button>
+      </div>
+      <div id="notif-list"></div>
+    </div>
+  </div>
+
+  <!-- BOTTOM 5-BUTTON MOBILE DASHBOARD MENU -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-item active" id="nav-dashboard" onclick="switchMainTab('dashboard')"><span class="ico">🏠</span>Dashboard</button>
+    <button type="button" class="nav-item" id="nav-orders" onclick="switchMainTab('orders')"><span class="badge" id="ord-badge">0</span><span class="ico">📦</span>Orders</button>
+    <button type="button" class="nav-item" id="nav-menu" onclick="switchMainTab('menu')"><span class="ico">🍽️</span>Food Menu</button>
+    <button type="button" class="nav-item" id="nav-earnings" onclick="switchMainTab('earnings')"><span class="ico">💰</span>Earnings</button>
+    <button type="button" class="nav-item" id="nav-profile" onclick="switchMainTab('profile')"><span class="ico">👤</span>Profile</button>
+  </nav>
+
+  <script>
+    const PARTNER_KEY = "mk_restaurant_panel_v1";
+    const ADMIN_KEY = "mk_admin_empty_v1";
+    const SAMPLE_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='80' height='80' fill='%23dcfce7'/><text x='50%' y='52%' dominant-baseline='middle' text-anchor='middle' fill='%2315803d' font-size='10' font-weight='bold'>MOR KHANA</text></svg>";
+
+    let orderFilter = "all";
+    let uploadedFoodImg = "";
+
+    function getAdminDB() {
+      try {
+        const d = JSON.parse(localStorage.getItem(ADMIN_KEY)) || {};
+        if (!Array.isArray(d.orders)) d.orders = [];
+        if (!Array.isArray(d.menu)) d.menu = [];
+        return d;
+      } catch (e) {
+        return { orders: [], menu: [] };
+      }
+    }
+
+    function saveAdminDB(d) {
+      try { localStorage.setItem(ADMIN_KEY, JSON.stringify(d)); } catch (e) {}
+    }
+
+    function getState() {
+      try {
+        const s = JSON.parse(localStorage.getItem(PARTNER_KEY)) || {};
+        return {
+          loggedIn: s.loggedIn !== undefined ? s.loggedIn : true,
+          approvedByAdmin: Boolean(s.approvedByAdmin),
+          profile: Object.assign({
+            rname: "Mor CG Bhojan Kendra",
+            owner: "Shravan Kumar",
+            phone: "9826000000",
+            email: "partner@morkhana.in",
+            fssai: "7000962480",
+            pass: "12345",
+            gps: "Korba, Chhattisgarh",
+            addr: "Kosabadi Chowk, Korba",
+            desc: "शुद्ध देसी छत्तीसगढ़ी एवं पारंपरिक भोजन",
+            mode: "Open Restaurant",
+            off: "None",
+            openTime: "09:00",
+            closeTime: "22:30",
+            bank: "",
+            upi: "",
+            gst: ""
+          }, s.profile || {}),
+          menu: Array.isArray(s.menu) ? s.menu : [
+            { id: "M1", name: "देसी छत्तीसगढ़ी थाली", desc: "चावल, दाल, 2 सब्जी, रोटी, सलाद, चटनी", price: 120, diet: "Veg", cat: "छत्तीसगढ़ी देसी थाली", plate: "Full Plate", avail: "Available", status: "Approved", photo: SAMPLE_IMG, sales: 42 },
+            { id: "M2", name: "पोहा एवं चीला", desc: "ताज़ा देसी नाश्ता हरी चटनी के साथ", price: 60, diet: "Veg", cat: "नाश्ता", plate: "Half & Full Both", avail: "Available", status: "Pending Admin Approval", photo: SAMPLE_IMG, sales: 18 }
+          ],
+          orders: Array.isArray(s.orders) ? s.orders : [
+            { id: "MK1021", customer: "Rahul Verma", phone: "9826112233", address: "Niharika, Korba", items: "देसी छत्तीसगढ़ी थाली x2, मसाला चाय x1", qty: 3, amount: 260, pay: "UPI (Paid)", status: "Pending", prepTime: "20 min", note: "कम तीखा, एक्स्ट्रा प्याज", rider: "", riderPhone: "", riderLoc: "Waiting at Restaurant" }
+          ],
+          offers: Array.isArray(s.offers) ? s.offers : [
+            { id: "OF1", type: "Special Thali Offer", code: "THALI20", approval: "Approved" }
+          ],
+          reviews: Array.isArray(s.reviews) ? s.reviews : [
+            { id: "RV1", customer: "Anita Sahu", rating: 5, dish: "देसी छत्तीसगढ़ी थाली", comment: "स्वाद बहुत अच्छा और गरम खाना मिला!", reply: "धन्यवाद! फिर से सेवा का मौका दें।" }
+          ],
+          staff: Array.isArray(s.staff) ? s.staff : [
+            { id: "ST1", name: "Manoj Patel", role: "Kitchen Staff (Cooking Status)", loginId: "9826554433", pin: "1122" }
+          ],
+          notifications: Array.isArray(s.notifications) ? s.notifications : [
+            { text: "New Order #MK1021 प्राप्त हुआ है।", time: "अभी" }
+          ]
+        };
+      } catch (e) {
+        return { loggedIn: true, approvedByAdmin: false, profile: {}, menu: [], orders: [], offers: [], reviews: [], staff: [], notifications: [] };
+      }
+    }
+
+    function saveState(s) {
+      try { localStorage.setItem(PARTNER_KEY, JSON.stringify(s)); } catch (e) {}
+      syncWithAdmin(s);
+      renderAll();
+    }
+
+    function syncWithAdmin(s) {
+      const db = getAdminDB();
+      s.menu.forEach(m => {
+        const idx = db.menu.findIndex(x => String(x.id) === String(m.id));
+        const item = {
+          id: m.id,
+          shop: s.profile.rname,
+          dish: m.name,
+          price: Number(m.price || 0),
+          diet: m.diet,
+          category: m.cat,
+          desc: m.desc,
+          photo: m.photo || SAMPLE_IMG,
+          status: m.avail === "Out of Stock" ? "Out of Stock" : m.status
+        };
+        if (idx > -1) db.menu[idx] = Object.assign(db.menu[idx], item);
+        else db.menu.push(item);
+      });
+      saveAdminDB(db);
+    }
+
+    function pushNotif(s, text) {
+      s.notifications.unshift({
+        text,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+    }
+
+    function switchMainTab(tab) {
+      ["dashboard", "orders", "menu", "earnings", "profile"].forEach(t => {
+        document.getElementById("tab-" + t).style.display = (t === tab) ? "block" : "none";
+        document.getElementById("nav-" + t).classList.toggle("active", t === tab);
+      });
+      renderAll();
+    }
+
+    function switchSubTool(sub) {
+      ["kitchen", "delivery", "offers", "reviews", "reports", "staff", "settings"].forEach(k => {
+        document.getElementById("sub-" + k).style.display = (k === sub) ? "block" : "none";
+        document.getElementById("sub-btn-" + k).classList.toggle("active", k === sub);
+      });
+    }
+
+    function doPartnerLogin() {
+      const fssai = document.getElementById("lg-fssai").value.trim();
+      const rname = document.getElementById("lg-name").value.trim();
+      const pass = document.getElementById("lg-pass").value.trim();
+      if (!fssai || !pass) return alert("FSSAI Number aur Password dalein!");
+      const s = getState();
+      s.loggedIn = true;
+      s.profile.fssai = fssai;
+      if (rname) s.profile.rname = rname;
+      s.profile.pass = pass;
+      saveState(s);
+    }
+
+    function doPartnerLogout() {
+      const s = getState();
+      s.loggedIn = false;
+      saveState(s);
+    }
+
+    function toggleShopQuickStatus() {
+      const s = getState();
+      s.profile.mode = (s.profile.mode === "Open Restaurant") ? "Close Restaurant" : "Open Restaurant";
+      saveState(s);
+    }
+
+    function setOrderFilter(f) {
+      orderFilter = f;
+      ["all", "new", "prep", "ready"].forEach(k => document.getElementById("of-" + k).classList.remove("active"));
+      if (f === "all") document.getElementById("of-all").classList.add("active");
+      if (f === "Pending") document.getElementById("of-new").classList.add("active");
+      if (f === "Preparing") document.getElementById("of-prep").classList.add("active");
+      if (f === "Ready") document.getElementById("of-ready").classList.add("active");
+      renderOrders();
+    }
+
+    function updateOrderStatus(oid, newStatus) {
+      const s = getState();
+      const o = s.orders.find(x => x.id === oid);
+      if (!o) return;
+      o.status = newStatus;
+      if (newStatus === "Ready for Pickup" && !o.rider) {
+        o.rider = "Ramesh Sahu";
+        o.riderPhone = "9826000000";
+        o.riderLoc = "On the way to Restaurant";
+        pushNotif(s, `Rider ${o.rider} Order #${oid} ke liye assign hua.`);
+      } else if (newStatus === "Rider Picked Up") {
+        o.riderLoc = "Out for Customer Delivery";
+        pushNotif(s, `Order #${oid} Rider ne pick up kar liya.`);
+      } else if (newStatus === "Rejected") {
+        pushNotif(s, `Order #${oid} Reject kiya gaya.`);
+      }
+
+      const db = getAdminDB();
+      const ao = db.orders.find(x => x.id === oid);
+      if (ao) { ao.status = newStatus; ao.rider = o.rider; saveAdminDB(db); }
+      saveState(s);
+    }
+
+    function setPrepTime(oid, val) {
+      const s = getState();
+      const o = s.orders.find(x => x.id === oid);
+      if (o) { o.prepTime = val; saveState(s); }
+    }
+
+    function addDemoOrder() {
+      const s = getState();
+      const oid = "MK" + Math.floor(1000 + Math.random() * 9000);
+      s.orders.unshift({
+        id: oid, customer: "Suresh Dewangan", phone: "9826998877",
+        address: "Transport Nagar, Korba", items: "देसी छत्तीसगढ़ी थाली x1",
+        qty: 1, amount: 145, pay: "Cash on Delivery (COD)", status: "Pending",
+        prepTime: "15 min", note: "एक्स्ट्रा सलाद", rider: "", riderPhone: "", riderLoc: "Pending"
+      });
+      pushNotif(s, `New Order #${oid} aaya hai!`);
+      saveState(s);
+    }
+
+    function previewFoodFile(inp) {
+      const file = inp.files && inp.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { uploadedFoodImg = reader.result; };
+      reader.readAsDataURL(file);
+    }
+
+    function saveFoodItem() {
+      const name = document.getElementById("f-name").value.trim();
+      const price = Number(document.getElementById("f-price").value || 0);
+      if (!name || price <= 0) return alert("Food Name aur sahi Price dalein!");
+
+      const editId = document.getElementById("edit-food-id").value;
+      const s = getState();
+      const itemData = {
+        name,
+        price,
+        diet: document.getElementById("f-diet").value,
+        cat: document.getElementById("f-cat").value,
+        plate: document.getElementById("f-plate").value,
+        avail: document.getElementById("f-avail").value,
+        desc: document.getElementById("f-desc").value.trim(),
+        status: "Pending Admin Approval"
+      };
+
+      if (editId) {
+        const idx = s.menu.findIndex(x => x.id === editId);
+        if (idx > -1) {
+          s.menu[idx] = Object.assign(s.menu[idx], itemData, uploadedFoodImg ? { photo: uploadedFoodImg } : {});
+        }
+      } else {
+        s.menu.unshift(Object.assign({
+          id: "M" + Date.now(),
+          photo: uploadedFoodImg || SAMPLE_IMG,
+          sales: 0
+        }, itemData));
+      }
+      resetFoodForm();
+      saveState(s);
+    }
+
+    function editFoodItem(fid) {
+      const s = getState();
+      const m = s.menu.find(x => x.id === fid);
+      if (!m) return;
+      document.getElementById("edit-food-id").value = m.id;
+      document.getElementById("menu-form-title").innerText = "✏️ Edit Food Item";
+      document.getElementById("f-name").value = m.name;
+      document.getElementById("f-price").value = m.price;
+      document.getElementById("f-diet").value = m.diet;
+      document.getElementById("f-cat").value = m.cat;
+      document.getElementById("f-plate").value = m.plate;
+      document.getElementById("f-avail").value = m.avail;
+      document.getElementById("f-desc").value = m.desc || "";
+      uploadedFoodImg = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleFoodStock(fid) {
+      const s = getState();
+      const m = s.menu.find(x => x.id === fid);
+      if (m) {
+        m.avail = (m.avail === "Available") ? "Out of Stock" : "Available";
+        saveState(s);
+      }
+    }
+
+    function deleteFoodItem(fid) {
+      const s = getState();
+      s.menu = s.menu.filter(x => x.id !== fid);
+      saveState(s);
+    }
+
+    function resetFoodForm() {
+      document.getElementById("edit-food-id").value = "";
+      document.getElementById("menu-form-title").innerText = "🍽️ Add New Food";
+      document.getElementById("f-name").value = "";
+      document.getElementById("f-price").value = "";
+      document.getElementById("f-desc").value = "";
+      document.getElementById("f-photo").value = "";
+      uploadedFoodImg = "";
+    }
+
+    function createRestaurantOffer() {
+      const type = document.getElementById("off-type").value;
+      const code = document.getElementById("off-code").value.trim();
+      if (!code) return alert("Offer code ya details likhein!");
+      const s = getState();
+      s.offers.unshift({ id: "OF" + Date.now(), type, code, approval: "Pending Admin Approval" });
+      document.getElementById("off-code").value = "";
+      saveState(s);
+    }
+
+    function replyToReview(rid) {
+      const inp = document.getElementById("rep-" + rid);
+      const txt = inp ? inp.value.trim() : "";
+      if (!txt) return;
+      const s = getState();
+      const r = s.reviews.find(x => x.id === rid);
+      if (r) { r.reply = txt; saveState(s); }
+    }
+
+    function addStaffMember() {
+      const name = document.getElementById("stf-name").value.trim();
+      const role = document.getElementById("stf-role").value;
+      const loginId = document.getElementById("stf-id").value.trim();
+      const pin = document.getElementById("stf-pin").value.trim();
+      if (!name || !loginId) return alert("Staff Name aur Login ID dalein!");
+      const s = getState();
+      s.staff.unshift({ id: "ST" + Date.now(), name, role, loginId, pin: pin || "0000" });
+      document.getElementById("stf-name").value = "";
+      document.getElementById("stf-id").value = "";
+      document.getElementById("stf-pin").value = "";
+      saveState(s);
+    }
+
+    function saveProfileDetails() {
+      const s = getState();
+      s.profile.mode = document.getElementById("p-mode").value;
+      s.profile.off = document.getElementById("p-off").value.trim();
+      s.profile.openTime = document.getElementById("p-open-time").value;
+      s.profile.closeTime = document.getElementById("p-close-time").value;
+      s.profile.rname = document.getElementById("p-rname").value.trim() || s.profile.rname;
+      s.profile.owner = document.getElementById("p-owner").value.trim();
+      s.profile.phone = document.getElementById("p-phone").value.trim();
+      s.profile.email = document.getElementById("p-email").value.trim();
+      s.profile.fssai = document.getElementById("p-fssai").value.trim();
+      s.profile.gps = document.getElementById("p-gps").value.trim();
+      s.profile.addr = document.getElementById("p-addr").value.trim();
+      s.profile.desc = document.getElementById("p-desc").value.trim();
+      saveState(s);
+      alert("Restaurant Profile & Timing Save ho gaya!");
+    }
+
+    function captureShopGPS() {
+      const el = document.getElementById("p-gps");
+      if (!navigator.geolocation) { el.value = "Korba, Chhattisgarh"; return; }
+      navigator.geolocation.getCurrentPosition(
+        pos => { el.value = `GPS (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}) - Korba`; },
+        () => { el.value = "Kosabadi, Korba, Chhattisgarh"; }
+      );
+    }
+
+    function saveRestaurantSettings() {
+      const s = getState();
+      s.profile.bank = document.getElementById("set-bank").value.trim();
+      s.profile.upi = document.getElementById("set-upi").value.trim();
+      s.profile.gst = document.getElementById("set-gst").value.trim();
+      s.profile.fssai = document.getElementById("set-fssai").value.trim() || s.profile.fssai;
+      const np = document.getElementById("set-pass").value.trim();
+      if (np) s.profile.pass = np;
+      saveState(s);
+      alert("Settings Save ho gayi!");
+    }
+
+    function openNotifModal() {
+      const s = getState();
+      document.getElementById("notif-list").innerHTML = s.notifications.length
+        ? s.notifications.map(n => `<div class="meta" style="padding:6px 0;border-bottom:1px solid #e2e8f0;">🔔 <strong>${n.text}</strong> <small>(${n.time})</small></div>`).join("")
+        : `<div class="empty">Koi notification nahi.</div>`;
+      document.getElementById("notif-modal").classList.add("open");
+    }
+
+    function closeNotifModal() { document.getElementById("notif-modal").classList.remove("open"); }
+
+    function renderOrders() {
+      const s = getState();
+      const db = getAdminDB();
+      // Merge any new orders from Customer App
+      (db.orders || []).forEach(ao => {
+        if (!s.orders.some(x => x.id === ao.id)) {
+          s.orders.unshift({
+            id: ao.id, customer: ao.customer || "Customer", phone: ao.phone || "-",
+            address: ao.address || "-", items: `${ao.dish} x${ao.qty || 1}`,
+            qty: ao.qty || 1, amount: Number(ao.amount || 0), pay: "Online / COD",
+            status: ao.status || "Pending", prepTime: "20 min", note: "-",
+            rider: ao.rider || "", riderPhone: "9826000000", riderLoc: ao.location || "Pending"
+          });
+        }
+      });
+
+      const list = s.orders.filter(o => {
+        if (orderFilter === "all") return true;
+        if (orderFilter === "Pending") return o.status === "Pending";
+        if (orderFilter === "Preparing") return o.status === "Accepted" || o.status === "Preparing";
+        if (orderFilter === "Ready") return o.status === "Ready for Pickup" || o.status === "Rider Picked Up";
+        return true;
+      });
+
+      document.getElementById("orders-list").innerHTML = list.length ? list.map(o => `
+        <div class="box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <strong>#${o.id} • ₹${o.amount}</strong>
+            <span class="pill ${o.status === 'Rejected' ? 'p-red' : 'p-green'}">${o.status}</span>
+          </div>
+          <div class="meta">
+            👤 <strong>${o.customer}</strong> • 📞 ${o.phone}<br/>
+            📍 ${o.address}<br/>
+            🍽️ Items: <strong>${o.items}</strong> (Qty: ${o.qty})<br/>
+            💳 Payment: <strong>${o.pay}</strong> • 📝 Note: ${o.note || "None"}
+          </div>
+          <div style="margin-top:6px;">
+            <button type="button" class="btn b-green" onclick="updateOrderStatus('${o.id}', 'Accepted')">🟢 Accept Order</button>
+            <button type="button" class="btn b-red" onclick="updateOrderStatus('${o.id}', 'Rejected')">🔴 Reject Order</button>
+            <button type="button" class="btn b-amber" onclick="updateOrderStatus('${o.id}', 'Preparing')">👨‍🍳 Preparing</button>
+            <button type="button" class="btn b-blue" onclick="updateOrderStatus('${o.id}', 'Ready for Pickup')">✅ Ready for Pickup</button>
+            <button type="button" class="btn b-gray" onclick="updateOrderStatus('${o.id}', 'Rider Picked Up')">🛵 Rider Picked Up</button>
+          </div>
+        </div>
+      `).join("") : `<div class="empty">Is filter mein koi order nahi hai.</div>`;
+    }
+
+    function renderAll() {
+      const s = getState();
+      document.getElementById("login-card").style.display = s.loggedIn ? "none" : "block";
+      document.getElementById("panel-body").style.display = s.loggedIn ? "block" : "none";
+
+      document.getElementById("hdr-shop-name").innerText = s.profile.rname || "MOR KHANA Restaurant";
+      document.getElementById("hdr-live-status").innerText = `${s.profile.mode} (${s.profile.openTime}-${s.profile.closeTime}) • ${s.approvedByAdmin ? "✅ Admin Approved Live" : "⏳ Pending Admin Approval"}`;
+      document.getElementById("dash-open-pill").innerText = s.profile.mode;
+      document.getElementById("notif-cnt").innerText = String(s.notifications.length);
+
+      const activeOrders = s.orders.filter(o => o.status !== "Rejected");
+      const pendingOrders = s.orders.filter(o => o.status === "Pending" || o.status === "Accepted" || o.status === "Preparing");
+      const completedOrders = s.orders.filter(o => o.status === "Rider Picked Up" || o.status === "Delivered");
+      const cancelledOrders = s.orders.filter(o => o.status === "Rejected");
+      const totalSales = activeOrders.reduce((sum, o) => sum + Number(o.amount || 0), 0);
+
+      document.getElementById("ord-badge").innerText = String(pendingOrders.length);
+      document.getElementById("k-total-ord").innerText = String(s.orders.length);
+      document.getElementById("k-today-ord").innerText = String(s.orders.length);
+      document.getElementById("k-pend-ord").innerText = String(pendingOrders.length);
+      document.getElementById("k-comp-ord").innerText = String(completedOrders.length);
+      document.getElementById("k-today-sale").innerText = "₹" + totalSales;
+      document.getElementById("k-tot-rev").innerText = "₹" + totalSales;
+      document.getElementById("k-canc-ord").innerText = String(cancelledOrders.length);
+
+      // Kitchen List (6)
+      document.getElementById("kitchen-list").innerHTML = pendingOrders.length ? pendingOrders.map(o => `
+        <div class="box">
+          <strong>#${o.id} — ${o.items}</strong> <span class="pill p-amber">${o.status}</span>
+          <div class="meta">📝 Special Instructions: <strong>${o.note || "None"}</strong> • ⏱️ Cooking Time: <strong>${o.prepTime}</strong></div>
+          <button type="button" class="btn b-amber" onclick="setPrepTime('${o.id}', '15 min')">15m</button>
+          <button type="button" class="btn b-amber" onclick="setPrepTime('${o.id}', '25 min')">25m</button>
+          <button type="button" class="btn b-green" onclick="updateOrderStatus('${o.id}', 'Ready for Pickup')">✅ Food Ready</button>
+        </div>
+      `).join("") : `<div class="empty">Kitchen mein abhi koi pending order nahi hai.</div>`;
+
+      // Delivery List (7)
+      document.getElementById("delivery-list").innerHTML = activeOrders.length ? activeOrders.map(o => `
+        <div class="box">
+          <strong>#${o.id}</strong> • Status: <strong>${o.status}</strong>
+          <div class="meta">
+            🛵 Rider: <strong>${o.rider || "Assign pending"}</strong> (${o.riderPhone || "-"})<br/>
+            📍 Rider Location: <strong>${o.riderLoc}</strong>
+          </div>
+        </div>
+      `).join("") : `<div class="empty">Koi active delivery nahi hai.</div>`;
+
+      // Offers List (9)
+      document.getElementById("offers-list").innerHTML = s.offers.map(of => `
+        <div class="box">
+          <strong>${of.type}</strong> — <code>${of.code}</code>
+          <span class="pill ${of.approval === 'Approved' ? 'p-green' : 'p-amber'}">${of.approval}</span>
+        </div>
+      `).join("");
+
+      // Reviews List (10)
+      document.getElementById("reviews-list").innerHTML = s.reviews.map(r => `
+        <div class="box">
+          <strong>${r.customer}</strong> • ${"⭐".repeat(r.rating)} (${r.dish})
+          <div class="meta">"${r.comment}"</div>
+          ${r.reply ? `<div class="meta" style="color:#15803d;"><strong>Owner Reply:</strong> ${r.reply}</div>` : `
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <input id="rep-${r.id}" style="margin:0;" placeholder="Reply likhein..." />
+              <button type="button" class="btn b-blue" style="margin:0;" onclick="replyToReview('${r.id}')">Reply</button>
+            </div>
+          `}
+        </div>
+      `).join("");
+
+      // Reports (11)
+      const sortedMenu = s.menu.slice().sort((a, b) => Number(b.sales || 0) - Number(a.sales || 0));
+      const bestDish = sortedMenu[0] ? sortedMenu[0].name : "-";
+      const lowDish = sortedMenu[sortedMenu.length - 1] ? sortedMenu[sortedMenu.length - 1].name : "-";
+      document.getElementById("reports-box").innerHTML = `
+        <div class="meta">
+          📅 Daily Sales: <strong>₹${totalSales}</strong> • 📆 Weekly Sales: <strong>₹${totalSales}</strong> • 🗓️ Monthly Sales: <strong>₹${totalSales}</strong><br/>
+          🏆 Best Selling Food: <strong>${bestDish}</strong> • 📉 Low Selling Food: <strong>${lowDish}</strong><br/>
+          📦 Total Orders: <strong>${s.orders.length}</strong> • ❌ Cancelled: <strong>${cancelledOrders.length}</strong>
+        </div>
+      `;
+
+      // Staff (12)
+      document.getElementById("staff-list").innerHTML = s.staff.map(st => `
+        <div class="box"><strong>${st.name}</strong> (${st.role})<div class="meta">ID: ${st.loginId} • PIN: ${st.pin}</div></div>
+      `).join("");
+
+      // Orders Tab
+      renderOrders();
+
+      // Menu List (3)
+      document.getElementById("menu-list").innerHTML = s.menu.length ? s.menu.map(m => `
+        <div class="box food-row">
+          <img class="thumb" src="${m.photo || SAMPLE_IMG}" alt="${m.name}" />
+          <div style="flex:1;">
+            <strong>${m.name}</strong>
+            <div>
+              <span class="pill ${m.diet === 'Non-Veg' ? 'p-red' : 'p-green'}">${m.diet}</span>
+              <span class="pill ${m.avail === 'Available' ? 'p-green' : 'p-red'}">${m.avail}</span>
+              <span class="pill p-amber">${m.status}</span>
+            </div>
+            <div class="meta">${m.cat} • ${m.plate}<br/>${m.desc || ""}</div>
+            <div class="price">₹${m.price}</div>
+            <button type="button" class="btn b-blue" onclick="editFoodItem('${m.id}')">✏️ Edit</button>
+            <button type="button" class="btn b-amber" onclick="toggleFoodStock('${m.id}')">Stock Toggle</button>
+            <button type="button" class="btn b-red" onclick="deleteFoodItem('${m.id}')">🗑️ Delete</button>
+          </div>
+        </div>
+      `).join("") : `<div class="empty">Abhi koi food item nahi joda gaya hai.</div>`;
+
+      // Earnings Tab (8)
+      const comm = Math.round(totalSales * 0.10);
+      const netEarn = Math.max(0, totalSales - comm);
+      document.getElementById("e-today").innerText = "₹" + netEarn;
+      document.getElementById("e-week").innerText = "₹" + netEarn;
+      document.getElementById("e-month").innerText = "₹" + netEarn;
+      document.getElementById("e-pend").innerText = "₹" + netEarn;
+      document.getElementById("earnings-breakdown").innerHTML = `
+        <tr><td>Total Food Sales</td><td>₹${totalSales}</td></tr>
+        <tr><td>MOR KHANA Commission (10%)</td><td>-₹${comm}</td></tr>
+        <tr><td>Other Adjustments</td><td>₹0</td></tr>
+        <tr><th>Restaurant Earnings</th><th>₹${netEarn}</th></tr>
+      `;
+      document.getElementById("payment-history-list").innerHTML = completedOrders.length
+        ? completedOrders.map(o => `<div class="box">Order <strong>#${o.id}</strong> • ₹${o.amount} (${o.pay}) — <span class="pill p-green">Settled</span></div>`).join("")
+        : `<div class="empty">Abhi koi settlement history nahi hai.</div>`;
+
+      // Fill Profile & Settings Inputs
+      document.getElementById("p-mode").value = s.profile.mode;
+      document.getElementById("p-off").value = s.profile.off || "";
+      document.getElementById("p-open-time").value = s.profile.openTime || "09:00";
+      document.getElementById("p-close-time").value = s.profile.closeTime || "22:30";
+      document.getElementById("p-rname").value = s.profile.rname || "";
+      document.getElementById("p-owner").value = s.profile.owner || "";
+      document.getElementById("p-phone").value = s.profile.phone || "";
+      document.getElementById("p-email").value = s.profile.email || "";
+      document.getElementById("p-fssai").value = s.profile.fssai || "";
+      document.getElementById("p-gps").value = s.profile.gps || "";
+      document.getElementById("p-addr").value = s.profile.addr || "";
+      document.getElementById("p-desc").value = s.profile.desc || "";
+
+      document.getElementById("set-bank").value = s.profile.bank || "";
+      document.getElementById("set-upi").value = s.profile.upi || "";
+      document.getElementById("set-gst").value = s.profile.gst || "";
+      document.getElementById("set-fssai").value = s.profile.fssai || "";
+    }
+
+    document.getElementById("mk-back-btn").addEventListener("click", function (e) {
+      if (window.history.length > 1 && document.referrer && document.referrer.startsWith(window.location.origin)) {
+        e.preventDefault();
+        window.history.back();
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
