@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#137a43">
+<title>MOR KHANA | Restaurant Partner</title>
+<style>
+:root{--green:#137a43;--green2:#0b5e32;--mint:#e9f7ee;--bg:#f4f7f5;--ink:#17251c;--muted:#718078;--line:#e5ece7;--white:#fff;--orange:#f59e0b;--red:#dc5353;--shadow:0 8px 28px rgba(20,65,40,.08)}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;font-weight:700}.app{display:flex;min-height:100vh}.sidebar{width:250px;background:#103c27;color:#fff;padding:22px 15px;position:fixed;inset:0 auto 0 0;overflow:auto;z-index:5}.brand{font-size:23px;font-weight:900;letter-spacing:.5px;padding:6px 10px 22px}.brand small{display:block;font-size:11px;color:#b8d9c4;font-weight:500;letter-spacing:1.6px;margin-top:4px}.navlabel{font-size:10px;color:#9fc6ad;padding:16px 12px 7px;letter-spacing:1.4px}.nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;color:#dcece1;padding:12px;border-radius:10px;margin:2px 0}.nav button.active,.nav button:hover{background:#216342;color:white}.nav .ico{width:22px;text-align:center}.sidefoot{margin:28px 10px 10px;color:#b8d9c4;font-size:12px;line-height:1.5}.main{margin-left:250px;width:calc(100% - 250px);padding:22px 28px 50px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px}.topbar h1{font-size:25px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:5px}.topright{display:flex;align-items:center;gap:10px}.pill{background:#e4f5e9;color:var(--green2);padding:9px 12px;border-radius:30px;font-size:12px;font-weight:700}.avatar{width:38px;height:38px;background:#d6efdf;border-radius:50%;display:grid;place-items:center;color:var(--green);font-weight:900}.hamb{display:none;background:#e7f3eb;color:var(--green)}.backbtn{background:#e7f3eb;color:var(--green2);min-width:42px;padding:9px 12px}.logoutbtn{background:#fff0f0;color:#b43c3c;padding:9px 12px;font-size:12px}.page{display:none}.page.active{display:block}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}.stathead{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.statnum{font-size:27px;font-weight:800;margin:12px 0 5px}.trend{font-size:12px;color:var(--green)}.twocol{grid-template-columns:1.4fr 1fr}.sectiontitle{font-size:17px;font-weight:800;margin:0 0 15px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.btn{background:var(--green);color:white}.btn:hover{background:var(--green2)}.btnlight{background:var(--mint);color:var(--green2)}.btnred{background:#fff0f0;color:var(--red)}.btnsmall{padding:7px 10px;font-size:12px}.muted{color:var(--muted)}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick button{background:#f1f8f3;color:var(--green2);padding:16px 8px;line-height:1.5}.quick span{display:block;font-size:21px}.notice{padding:12px 14px;background:#fff8e7;border:1px solid #f7e5b4;border-radius:12px;color:#805d12;font-size:13px;margin-bottom:16px}.tablewrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:14px}table{border-collapse:collapse;width:100%;min-width:650px}th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}th{background:#f7faf8;color:#64746b;font-size:11px;text-transform:uppercase;letter-spacing:.5px}tr:last-child td{border-bottom:0}.badge{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700;background:#edf2ef;color:#53645a}.bgreen{background:#e5f6ea;color:#16733d}.borange{background:#fff3dc;color:#9b6800}.bred{background:#ffeded;color:#b43c3c}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 16px;flex-wrap:wrap}.search{padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:white;min-width:220px;outline-color:var(--green)}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.field label{display:block;font-size:12px;color:#526258;font-weight:700;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #dce6df;border-radius:10px;background:white;outline-color:var(--green)}.field textarea{min-height:80px;resize:vertical}.field.full{grid-column:1/-1}.formactions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}.menuitem{display:flex;gap:12px;align-items:center}.foodpic{width:48px;height:48px;border-radius:12px;background:#eaf5ed;display:grid;place-items:center;font-size:24px}.balance{font-size:32px;font-weight:900;color:var(--green2);margin:8px 0}.kitchenlist{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.kitchenbox{background:#f7faf8;border:1px solid var(--line);border-radius:13px;padding:14px}.kitchenbox h3{margin:0 0 12px;font-size:14px}.ordercard{background:white;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:9px;font-size:13px}.ordercard strong{display:block;margin-bottom:5px}.empty{text-align:center;padding:35px;color:var(--muted)}.toast{position:fixed;bottom:20px;right:20px;background:#173e2a;color:white;padding:12px 17px;border-radius:10px;box-shadow:var(--shadow);display:none;z-index:20}.modalback{display:none;position:fixed;inset:0;background:#07190f88;z-index:10;align-items:center;justify-content:center;padding:16px}.modalback.show{display:flex}.modal{background:white;border-radius:17px;padding:20px;width:min(520px,100%);max-height:90vh;overflow:auto}.modal h2{margin:0 0 16px}.close{float:right;background:#f1f4f2;color:#43544a}.footnote{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.5}.mobileonly{display:none}
+@media(max-width:950px){.stats{grid-template-columns:repeat(2,1fr)}.twocol{grid-template-columns:1fr}.kitchenlist{grid-template-columns:1fr}}
+@media(max-width:700px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin:0;width:100%;padding:16px}.hamb{display:block}.topbar h1{font-size:20px}.pill{display:none}.stats{gap:10px}.card{padding:14px}.statnum{font-size:23px}.quick{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.topbar{align-items:flex-start}.topright{gap:6px}.mobileonly{display:block}}
+
+#joinGate{position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,#eaf7ee,#f7fbf8);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.joinbox{width:min(760px,100%);background:#fff;border:1px solid #dcebe1;border-radius:20px;padding:22px;box-shadow:0 12px 40px #103c2718}
+.joinbrand{text-align:center;color:#137a43;font-size:25px;font-weight:900;margin-bottom:6px}.joinstep{display:none}.joinstep.active{display:block}.joinbox h2{margin:8px 0}.joinhint{color:#718078;font-size:13px;line-height:1.5}.joinbox .formgrid{margin-top:15px}.joinactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.joinprogress{height:7px;background:#e8f1eb;border-radius:20px;margin:15px 0;overflow:hidden}.joinprogress span{display:block;height:100%;width:33%;background:#137a43;transition:.2s}.joinbadge{display:inline-block;background:#e9f7ee;color:#0b5e32;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+@media(max-width:600px){.joinbox{padding:16px}.joinbox h2{font-size:20px}}
+</style>
+</head>
+<body>
+<div id="joinGate">
+ <div class="joinbox">
+  <div class="joinbrand">🌿 MOR KHANA</div><div style="text-align:center" class="joinhint">RESTAURANT PARTNER REGISTRATION</div>
+  <div class="joinprogress"><span id="joinBar"></span></div>
+  <section class="joinstep active" id="stepOtp">
+   <span class="joinbadge">STEP 1 OF 3</span><h2>Mobile OTP Login</h2><p class="joinhint">Restaurant partner banne ke liye apna mobile number enter karein. Is HTML preview mein OTP demo mode hai.</p>
+   <div class="field"><label>Mobile Number</label><input id="joinMobile" type="tel" maxlength="10" placeholder="10 digit mobile number"></div>
+   <button class="btn" onclick="sendDemoOtp()">Send OTP</button>
+   <div id="otpArea" style="display:none;margin-top:14px"><div class="field"><label>Enter OTP</label><input id="joinOtp" inputmode="numeric" maxlength="6" placeholder="6 digit OTP"></div><button class="btn" onclick="verifyDemoOtp()">Verify & Continue</button></div>
+   <p class="footnote">Demo OTP: <b>123456</b>. Asli SMS OTP ke liye Firebase Phone Authentication aur authorized setup zaroori hai.</p>
+  </section>
+  <section class="joinstep" id="stepBio">
+   <span class="joinbadge">STEP 2 OF 3</span><h2>Restaurant Joining Form</h2><p class="joinhint">Apne restaurant aur owner ki sahi jankari bharein.</p>
+   <form id="joinForm" onsubmit="event.preventDefault();goJoinDocs()">
+    <div class="formgrid">
+     <div class="field"><label>Restaurant Name *</label><input name="restaurant" required placeholder="Restaurant ka naam"></div>
+     <div class="field"><label>Owner Full Name *</label><input name="owner" required placeholder="Owner ka naam"></div>
+     <div class="field"><label>Registered Mobile</label><input name="mobile" id="bioMobile" readonly></div>
+     <div class="field"><label>Email</label><input name="email" type="email" placeholder="Email (optional)"></div>
+     <div class="field"><label>Restaurant Type *</label><select name="type" required><option value="">Select type</option><option>Veg</option><option>Non-Veg</option><option>Both Veg & Non-Veg</option><option>Dhaba</option><option>Hotel / Cafe</option><option>Home Kitchen</option></select></div>
+     <div class="field"><label>Food Category *</label><select name="category" required><option value="">Select category</option><option>Chhattisgarhi Food</option><option>North Indian</option><option>South Indian</option><option>Fast Food</option><option>Sweets & Bakery</option><option>Other</option></select></div>
+     <div class="field"><label>City *</label><input name="city" required placeholder="City / Town"></div>
+     <div class="field"><label>PIN Code *</label><input name="pin" required inputmode="numeric" maxlength="6" placeholder="PIN code"></div>
+     <div class="field"><label>Opening Time</label><input name="opening" type="time" value="09:00"></div>
+     <div class="field"><label>Closing Time</label><input name="closing" type="time" value="22:00"></div>
+     <div class="field full"><label>Complete Restaurant Address *</label><textarea name="address" required placeholder="House / shop no., street, landmark, area"></textarea></div>
+    </div>
+    <div class="joinactions"><button type="button" class="btnlight" onclick="joinStep('stepOtp',1)">Back</button><button class="btn">Continue to Documents →</button></div>
+   </form>
+  </section>
+  <section class="joinstep" id="stepDocs">
+   <span class="joinbadge">STEP 3 OF 3</span><h2>Documents & Final Submit</h2><p class="joinhint">Required documents ki details/upload select karein. Demo mein files sirf is browser session ke form tak simit hain; server par upload nahi hoti.</p>
+   <form id="docsForm" onsubmit="event.preventDefault();finishJoining()">
+    <div class="formgrid">
+     <div class="field"><label>PAN Number *</label><input name="pan" required placeholder="PAN number"></div>
+     <div class="field"><label>FSSAI License Number</label><input name="fssai" placeholder="If applicable"></div>
+     <div class="field"><label>Bank Account Holder *</label><input name="bankholder" required placeholder="Account holder name"></div>
+     <div class="field"><label>Bank Account Number *</label><input name="account" required inputmode="numeric" placeholder="Bank account number"></div>
+     <div class="field"><label>IFSC Code *</label><input name="ifsc" required placeholder="IFSC"></div>
+     <div class="field"><label>Restaurant Photo</label><input name="restphoto" type="file" accept="image/*"></div>
+     <div class="field"><label>PAN / Owner ID Photo</label><input name="idphoto" type="file" accept="image/*,.pdf"></div>
+     <div class="field"><label>FSSAI Document</label><input name="fssaifile" type="file" accept="image/*,.pdf"></div>
+     <div class="field full"><label>Bank Proof / Cancelled Cheque</label><input name="bankproof" type="file" accept="image/*,.pdf"></div>
+    </div>
+    <label style="display:flex;gap:9px;align-items:flex-start;font-size:12px;margin-top:12px"><input type="checkbox" id="joinConsent" required style="margin-top:2px"> Main confirm karta/karti hoon ki di gayi jankari sahi hai aur verification ke liye submit kar raha/rahi hoon.</label>
+    <div class="joinactions"><button type="button" class="btnlight" onclick="joinStep('stepBio',2)">Back</button><button class="btn">Submit Joining</button></div>
+   </form>
+  </section>
+  <section class="joinstep" id="stepDone">
+   <span class="joinbadge">JOINING SUBMITTED</span><h2>🎉 Registration Complete!</h2><p class="joinhint">Demo registration complete ho gaya. Aapka Restaurant Partner Home ab open ho raha hai. Production app mein admin verification ke baad hi live orders aur payouts enable honge.</p>
+   <button class="btn" onclick="openRestaurantHome()">Open Restaurant Home →</button>
+  </section>
+ </div>
+</div>
+
+<div class="app" id="restaurantApp" style="display:none">
+<aside class="sidebar" id="sidebar">
+ <div class="brand">🌿 MOR KHANA <small>RESTAURANT PARTNER PANEL</small></div>
+ <div class="navlabel">MAIN MENU</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span> Dashboard</button>
+  <button data-page="orders"><span class="ico">🧾</span> Order Management</button>
+  <button data-page="menu"><span class="ico">🍛</span> Food Menu</button>
+  <button data-page="kitchen"><span class="ico">👨‍🍳</span> Kitchen Display</button>
+  <button data-page="riders"><span class="ico">🛵</span> Rider Coordination</button>
+  <div class="navlabel">BUSINESS</div>
+  <button data-page="earnings"><span class="ico">💰</span> Earnings & Withdrawal</button>
+  <button data-page="offers"><span class="ico">🎁</span> Offers & Discounts</button>
+  <button data-page="reviews"><span class="ico">⭐</span> Reviews</button>
+  <button data-page="reports"><span class="ico">📊</span> Reports</button>
+  <div class="navlabel">MANAGEMENT</div>
+  <button data-page="staff"><span class="ico">👥</span> Staff Management</button>
+  <button data-page="notifications"><span class="ico">🔔</span> Notifications</button>
+  <button data-page="profile"><span class="ico">🏪</span> Restaurant Profile</button>
+  <button data-page="settings"><span class="ico">⚙️</span> Settings & Help</button>
+ </nav>
+ <div class="sidefoot">MOR KHANA<br>Restaurant Partner Live<br>Firebase Sync Active</div>
+</aside>
+
+<main class="main">
+ <header class="topbar">
+  <div style="display:flex;gap:10px;align-items:center"><button class="backbtn" type="button" onclick="goBackPage()" aria-label="Go back">←</button><button class="hamb" onclick="toggleSide()">☰</button><div><h1 id="pageTitle">Dashboard</h1><div class="sub" id="today"></div></div></div>
+  <div class="topright"><button id="onlineBtn" class="btn btnsmall" onclick="toggleRestaurantOnline()">🟢 ONLINE</button><label class="pill" style="display:flex;align-items:center;gap:6px"><input id="soundToggle" type="checkbox" checked onchange="setOrderSound(this.checked)"> 🔔 Order Sound</label><button class="btnlight btnsmall" onclick="testOrderSound()">🎵 Test</button><button class="btnlight btnsmall" onclick="showPage('notifications')">🔔 <span id="notifCount">3</span></button><button class="logoutbtn" type="button" onclick="logoutRestaurant()">↪ Logout</button><div class="avatar">MK</div></div>
+ </header>
+
+ <section class="page active" id="dashboard">
+  <div class="notice">🥁 नया ऑर्डर आने पर अलर्ट बजेगा। यह पैनल Firebase Realtime Database (<b>/morkhana/</b>) से जुड़ा है।</div>
+  <div class="grid stats">
+   <div class="card"><div class="stathead">Today's Orders <span>🧾</span></div><div class="statnum" id="statOrders">0</div><div class="trend">Live orders</div></div>
+   <div class="card"><div class="stathead">Today's Sales <span>💵</span></div><div class="statnum" id="statSales">₹0</div><div class="trend">Gross order value</div></div>
+   <div class="card"><div class="stathead">Pending Orders <span>⏳</span></div><div class="statnum" id="statPending">0</div><div class="trend">Needs attention</div></div>
+   <div class="card"><div class="stathead">Available Balance <span>🏦</span></div><div class="statnum" id="statBalance">₹8,450</div><div class="trend">Partner wallet balance</div></div>
+  </div>
+  <div class="grid twocol">
+   <div class="card"><div class="row"><h2 class="sectiontitle">Recent Orders</h2><button class="btnlight btnsmall" onclick="showPage('orders')">View All →</button></div><div id="recentOrders"></div></div>
+   <div class="card"><h2 class="sectiontitle">Quick Actions</h2><div class="quick">
+    <button onclick="openOrderModal()"><span>➕</span>New Test Order</button><button onclick="openFoodModal()"><span>🍲</span>Add Food</button><button onclick="showPage('earnings')"><span>💸</span>Withdraw</button><button onclick="showPage('menu')"><span>📋</span>Manage Menu</button><button onclick="showPage('riders')"><span>🛵</span>Riders</button><button onclick="showPage('reports')"><span>📈</span>Reports</button>
+   </div><div style="margin-top:18px;background:#f4faf6;border-radius:12px;padding:14px"><div class="row"><b>Restaurant Status</b><label><input type="checkbox" id="openToggle" checked onchange="toggleRestaurant()"> Open for Orders</label></div><div class="footnote">ऊपर ONLINE/OFFLINE बटन से भी ऑर्डर लेना तुरंत रोकें या शुरू करें।</div></div></div>
+  </div>
+ </section>
+
+ <section class="page" id="orders">
+  <div class="toolbar"><div><b>All Orders</b><div class="sub">Orders को accept, prepare और complete करें</div></div><div><input class="search" id="orderSearch" placeholder="Search order / customer..." oninput="renderOrders()"></div></div>
+  <div class="tablewrap"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Amount</th><th>Payment</th><th>Status</th><th>Action</th></tr></thead><tbody id="ordersBody"></tbody></table></div>
+ </section>
+
+ <section class="page" id="menu">
+  <div class="toolbar"><div><b>Food Menu Management</b><div class="sub">खाने की चीजें जोड़ें, बदलें और उपलब्धता नियंत्रित करें</div></div><button class="btn" onclick="openFoodModal()">＋ Add New Food</button></div>
+  <div class="toolbar"><input class="search" id="foodSearch" placeholder="Search food..." oninput="renderMenu()"><select class="search" id="foodFilter" onchange="renderMenu()"><option value="all">All Items</option><option value="yes">Available</option><option value="no">Unavailable</option></select></div>
+  <div class="tablewrap"><table><thead><tr><th>Food Item / Photo</th><th>Category</th><th>Half / Full Price</th><th>Availability</th><th>Actions</th></tr></thead><tbody id="menuBody"></tbody></table></div>
+ </section>
+
+ <section class="page" id="kitchen">
+  <div class="notice">Kitchen Display: accepted orders को तैयारी के हिसाब से manage करें।</div>
+  <div class="kitchenlist"><div class="kitchenbox"><h3>🟠 NEW / ACCEPTED</h3><div id="kNew"></div></div><div class="kitchenbox"><h3>👨‍🍳 PREPARING</h3><div id="kPrep"></div></div><div class="kitchenbox"><h3>✅ READY / COMPLETED</h3><div id="kReady"></div></div></div>
+ </section>
+
+ <section class="page" id="riders">
+  <div class="toolbar"><div><b>Rider Coordination</b><div class="sub">Orders के लिए rider assign करें</div></div><button class="btnlight" onclick="pullOrdersFromFirebase();toast('Riders & orders synced')">↻ Refresh</button></div>
+  <div class="grid stats"><div class="card"><div class="stathead">Available Riders</div><div class="statnum">4</div><div class="trend">Active pool</div></div><div class="card"><div class="stathead">On Delivery</div><div class="statnum">2</div></div><div class="card"><div class="stathead">Active Orders</div><div class="statnum" id="readyCount">0</div></div><div class="card"><div class="stathead">Delivered Today</div><div class="statnum">8</div></div></div>
+  <div class="tablewrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Pickup</th><th>Delivery Address</th><th>Assigned Rider</th><th>Action</th></tr></thead><tbody id="riderBody"></tbody></table></div>
+  <div class="card" style="margin-top:16px"><h2 class="sectiontitle">Available Riders</h2><p>🛵 Raju Sahu — Available &nbsp; | &nbsp; 🛵 Amit Verma — Available &nbsp; | &nbsp; 🛵 Deepak Netam — On Delivery &nbsp; | &nbsp; 🛵 Mohan Yadav — Available</p></div>
+ </section>
+
+ <section class="page" id="earnings">
+  <div class="notice">💡 Partner wallet और withdrawal records।</div>
+  <div class="grid stats"><div class="card"><div class="stathead">Available Balance</div><div class="balance" id="availableBalance">₹8,450</div><div class="muted">Withdraw request के लिए</div></div><div class="card"><div class="stathead">Pending Settlement</div><div class="balance">₹1,250</div><div class="muted">Settlement amount</div></div><div class="card"><div class="stathead">Total Withdrawn</div><div class="balance" id="totalWithdrawn">₹2,000</div><div class="muted">Recorded payouts</div></div><div class="card"><div class="stathead">Platform Commission</div><div class="balance">10%</div><div class="muted">Standard rate</div></div></div>
+  <div class="grid twocol"><div class="card"><h2 class="sectiontitle">Withdraw Money</h2><div class="field"><label>Withdraw Amount (₹)</label><input type="number" id="withdrawAmount" min="1" placeholder="जैसे 1000"></div><div class="field" style="margin-top:12px"><label>Payout Method</label><select id="payoutMethod"><option>Verified Bank Account •••• 1234</option><option>UPI ID •••• demo@upi</option></select></div><button class="btn" style="margin-top:14px" onclick="requestWithdraw()">Request Withdrawal</button></div>
+  <div class="card"><h2 class="sectiontitle">Bank / UPI Details</h2><p><b>Bank Account:</b> MOR KHANA Partner Bank</p><p><b>Account Number:</b> ••••••••1234</p><p><b>IFSC:</b> DEMO0001234</p><p><b>UPI:</b> ••••demo@upi</p><span class="badge bgreen">Verified</span></div></div>
+  <div class="toolbar"><b>Withdrawal History</b></div><div class="tablewrap"><table><thead><tr><th>Request ID</th><th>Date</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead><tbody id="withdrawBody"></tbody></table></div>
+ </section>
+
+ <section class="page" id="offers">
+  <div class="toolbar"><div><b>Offers & Discounts</b><div class="sub">Restaurant के promotional offers</div></div><button class="btn" onclick="openOfferModal()">＋ Create Offer</button></div>
+  <div class="tablewrap"><table><thead><tr><th>Offer</th><th>Code</th><th>Discount</th><th>Validity</th><th>Status</th><th>Action</th></tr></thead><tbody id="offersBody"></tbody></table></div>
+ </section>
+
+ <section class="page" id="reviews">
+  <div class="grid stats"><div class="card"><div class="stathead">Average Rating</div><div class="statnum">4.6 ⭐</div></div><div class="card"><div class="stathead">Total Reviews</div><div class="statnum">128</div></div><div class="card"><div class="stathead">5 Star</div><div class="statnum">86</div></div><div class="card"><div class="stathead">Needs Reply</div><div class="statnum">2</div></div></div>
+  <div class="card"><h2 class="sectiontitle">Customer Feedback</h2><div class="ordercard"><b>⭐️⭐️⭐️⭐️⭐️ — Priya</b><p>खाना बहुत स्वादिष्ट था और packing भी अच्छी थी।</p><button class="btnlight btnsmall" onclick="toast('Reply saved')">Reply</button></div><div class="ordercard"><b>⭐️⭐️⭐️⭐️ — Rahul</b><p>Delivery थोड़ी late थी, लेकिन खाना अच्छा था।</p><button class="btnlight btnsmall" onclick="toast('Reply saved')">Reply</button></div></div>
+ </section>
+
+ <section class="page" id="reports">
+  <div class="grid stats"><div class="card"><div class="stathead">Gross Sales (Month)</div><div class="statnum">₹1,24,500</div></div><div class="card"><div class="stathead">Completed Orders</div><div class="statnum">342</div></div><div class="card"><div class="stathead">Avg. Order Value</div><div class="statnum">₹364</div></div><div class="card"><div class="stathead">Cancelled Orders</div><div class="statnum">8</div></div></div>
+  <div class="card"><h2 class="sectiontitle">Sales Summary</h2><button class="btnlight" onclick="exportOrders()">⬇ Export Orders CSV</button></div>
+ </section>
+
+ <section class="page" id="staff">
+  <div class="toolbar"><div><b>Staff Management</b><div class="sub">Restaurant team और role</div></div><button class="btn" onclick="openStaffModal()">＋ Add Staff</button></div>
+  <div class="tablewrap"><table><thead><tr><th>Name</th><th>Role</th><th>Mobile</th><th>Status</th><th>Action</th></tr></thead><tbody id="staffBody"></tbody></table></div>
+ </section>
+
+ <section class="page" id="notifications">
+  <div class="card"><h2 class="sectiontitle">Notifications & Alerts</h2><div class="ordercard"><b>🧾 Live order sync active</b><p class="muted">Firebase Realtime Database connected</p><span class="badge bgreen">Active</span></div><button class="btnlight" onclick="document.getElementById('notifCount').textContent='0';toast('Notifications marked as read')">Mark all as read</button></div>
+ </section>
+
+ <section class="page" id="profile">
+  <div class="card"><h2 class="sectiontitle">Restaurant Profile</h2><div class="formgrid">
+   <div class="field"><label>Restaurant Name</label><input id="restName" value="Mor Khana Desi Rasoi"></div><div class="field"><label>Owner Name</label><input id="ownerName" value="Restaurant Owner"></div>
+   <div class="field"><label>Mobile Number</label><input id="restPhone" value="9876543210"></div><div class="field"><label>Email</label><input id="restEmail" value="restaurant@morkhana.in"></div>
+   <div class="field full"><label>Restaurant Address</label><textarea id="restAddress">Korba, Chhattisgarh</textarea></div>
+  </div><button class="btn" style="margin-top:14px" onclick="saveProfile()">Save Profile</button></div>
+ </section>
+
+ <section class="page" id="settings">
+  <div class="card"><h2 class="sectiontitle">Settings & Help</h2>
+  <div class="field"><label>Custom Order Alert Sound (MP3/WAV)</label><input type="file" accept="audio/*" onchange="uploadCustomSound(this)"></div>
+  <p class="footnote">Firebase DB: <b>https://mor-khana-e08a2-default-rtdb.firebaseio.com</b></p>
+  <button class="btnred" style="margin-top:10px" onclick="resetDemoData()">Reset Local Cache</button></div>
+ </section>
+</main>
+</div>
+
+<!-- Modals -->
+<div class="modalback" id="foodModal">
+ <div class="modal">
+  <button class="close" onclick="closeModal('foodModal')">✕</button>
+  <h2>Add / Edit Food Item</h2>
+  <form onsubmit="event.preventDefault();saveFoodItem()">
+   <input type="hidden" id="foodEditId">
+   <div class="formgrid">
+    <div class="field"><label>Food Name *</label><input id="fName" required></div>
+    <div class="field"><label>Category</label><select id="fCat"><option>Chhattisgarhi Food</option><option>North Indian</option><option>Fast Food</option><option>South Indian</option><option>Sweets & Bakery</option></select></div>
+    <div class="field"><label>Half Price (₹)</label><input id="fHalf" type="number" value="80"></div>
+    <div class="field"><label>Full Price (₹) *</label><input id="fFull" type="number" required value="150"></div>
+    <div class="field"><label>Icon / Emoji</label><input id="fIcon" value="🍛"></div>
+    <div class="field"><label>Available</label><select id="fAvail"><option value="yes">Yes</option><option value="no">No</option></select></div>
+   </div>
+   <div class="formactions"><button class="btn">Save Food</button></div>
+  </form>
+ </div>
+</div>
+
+<div class="modalback" id="orderModal">
+ <div class="modal">
+  <button class="close" onclick="closeModal('orderModal')">✕</button>
+  <h2>Create Test Order</h2>
+  <form onsubmit="event.preventDefault();createPartnerOrder()">
+   <div class="formgrid">
+    <div class="field"><label>Customer Name *</label><input id="oCust" required value="Amit Sharma"></div>
+    <div class="field"><label>Phone</label><input id="oPhone" value="9876543210"></div>
+    <div class="field full"><label>Items *</label><input id="oItems" required value="1x Paneer Masala, 2x Butter Roti"></div>
+    <div class="field"><label>Amount (₹) *</label><input id="oAmt" type="number" required value="260"></div>
+    <div class="field"><label>Payment</label><select id="oPay"><option>UPI Paid</option><option>COD</option></select></div>
+    <div class="field full"><label>Address</label><input id="oAddr" value="Kosabadi, Korba"></div>
+   </div>
+   <div class="formactions"><button class="btn">Push Live Order</button></div>
+  </form>
+ </div>
+</div>
+
+<div class="modalback" id="offerModal">
+ <div class="modal">
+  <button class="close" onclick="closeModal('offerModal')">✕</button>
+  <h2>Create Offer</h2>
+  <form onsubmit="event.preventDefault();saveOffer()">
+   <div class="formgrid">
+    <div class="field"><label>Offer Title *</label><input id="ofTitle" required placeholder="Weekend Special"></div>
+    <div class="field"><label>Promo Code *</label><input id="ofCode" required placeholder="MORKHANA20"></div>
+    <div class="field"><label>Discount *</label><input id="ofDisc" required placeholder="20% OFF"></div>
+    <div class="field"><label>Validity</label><input id="ofValid" value="31 Dec 2026"></div>
+   </div>
+   <div class="formactions"><button class="btn">Save Offer</button></div>
+  </form>
+ </div>
+</div>
+
+<div class="modalback" id="staffModal">
+ <div class="modal">
+  <button class="close" onclick="closeModal('staffModal')">✕</button>
+  <h2>Add Staff</h2>
+  <form onsubmit="event.preventDefault();saveStaff()">
+   <div class="formgrid">
+    <div class="field"><label>Name *</label><input id="stName" required></div>
+    <div class="field"><label>Role *</label><select id="stRole"><option>Head Chef</option><option>Kitchen Helper</option><option>Packing Manager</option><option>Cashier</option></select></div>
+    <div class="field full"><label>Mobile *</label><input id="stPhone" required></div>
+   </div>
+   <div class="formactions"><button class="btn">Add Staff</button></div>
+  </form>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const FIREBASE_DB_URL = "https://mor-khana-e08a2-default-rtdb.firebaseio.com";
+const PARTNER_KEY = "mk_partner_state_v2";
+
+let state = JSON.parse(localStorage.getItem(PARTNER_KEY) || "null") || {
+  joined: false,
+  online: true,
+  sound: true,
+  customAudio: "",
+  balance: 8450,
+  withdrawn: 2000,
+  profile: {
+    id: "REST-" + Math.floor(1000 + Math.random() * 9000),
+    name: "Mor Khana Desi Rasoi",
+    owner: "Restaurant Owner",
+    mobile: "9876543210",
+    email: "restaurant@morkhana.in",
+    address: "Korba, Chhattisgarh",
+    city: "Korba",
+    online: true
+  },
+  orders: [],
+  menu: [
+    { id: "F1", name: "Chhattisgarhi Thali", cat: "Chhattisgarhi Food", half: 110, full: 180, icon: "🍱", avail: "yes" },
+    { id: "F2", name: "Paneer Butter Masala", cat: "North Indian", half: 130, full: 220, icon: "🍛", avail: "yes" },
+    { id: "F3", name: "Veg Manchurian & Noodles", cat: "Fast Food", half: 90, full: 160, icon: "🍜", avail: "yes" }
+  ],
+  withdrawals: [
+    { id: "WD101", date: "01 Dec 2026", amount: 2000, method: "Bank •••• 1234", status: "Paid" }
+  ],
+  offers: [
+    { id: "OF1", title: "First Order Treat", code: "MORKHANA50", disc: "₹50 OFF", valid: "31 Dec 2026", active: true }
+  ],
+  staff: [
+    { id: "ST1", name: "Ramesh Kumar", role: "Head Chef", mobile: "9826100011", active: true }
+  ]
+};
+
+let pageHistory = ["dashboard"];
+
+function saveLocal() {
+  localStorage.setItem(PARTNER_KEY, JSON.stringify(state));
+}
+
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2600);
+}
+
+async function fbPut(path, data) {
+  try {
+    const clean = path.replace(/^\/+|\/+$/g, "");
+    const res = await fetch(`${FIREBASE_DB_URL}/${clean}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+    return await res.json();
+  } catch (e) {
+    console.warn("Firebase PUT error:", e);
+  }
+}
+
+async function fbGet(path) {
+  try {
+    const clean = path.replace(/^\/+|\/+$/g, "");
+    const res = await fetch(`${FIREBASE_DB_URL}/${clean}.json`);
+    return await res.json();
+  } catch (e) {
+    console.warn("Firebase GET error:", e);
+    return null;
+  }
+}
+
+async function syncPartnerToFirebase() {
+  saveLocal();
+  await fbPut("morkhana/orders", state.orders);
+  await fbPut(`morkhana/partnerOrders/${state.profile.id}`, state.orders);
+  await fbPut(`morkhana/restaurants/${state.profile.id}`, {
+    ...state.profile,
+    online: state.online,
+    menu: state.menu,
+    updatedAt: new Date().toISOString()
+  });
+}
+
+async function pullOrdersFromFirebase() {
+  const remoteOrders = await fbGet("morkhana/orders");
+  if (Array.isArray(remoteOrders)) {
+    const prevPending = state.orders.filter(o => o.status === "Pending").length;
+    const newPending = remoteOrders.filter(o => o.status === "Pending").length;
+    state.orders = remoteOrders;
+    saveLocal();
+    renderAll();
+    if (newPending > prevPending && state.sound) {
+      testOrderSound();
+      toast("🔔 नया लाइव ऑर्डर आया है!");
+    }
+  } else if (remoteOrders && typeof remoteOrders === "object") {
+    state.orders = Object.values(remoteOrders);
+    saveLocal();
+    renderAll();
+  }
+}
+
+function joinStep(id, stepNum) {
+  document.querySelectorAll(".joinstep").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.getElementById("joinBar").style.width = (stepNum * 33.3) + "%";
+}
+
+function sendDemoOtp() {
+  const mob = document.getElementById("joinMobile").value.trim();
+  if (mob.length < 10) return toast("कृपया 10 अंकों का मोबाइल नंबर डालें");
+  document.getElementById("otpArea").style.display = "block";
+  toast("OTP भेजा गया (Demo: 123456)");
+}
+
+function verifyDemoOtp() {
+  const otp = document.getElementById("joinOtp").value.trim();
+  if (otp !== "123456") return toast("सही OTP (123456) डालें");
+  document.getElementById("bioMobile").value = document.getElementById("joinMobile").value.trim();
+  joinStep("stepBio", 2);
+}
+
+function goJoinDocs() {
+  const fd = new FormData(document.getElementById("joinForm"));
+  state.profile.name = fd.get("restaurant") || state.profile.name;
+  state.profile.owner = fd.get("owner") || state.profile.owner;
+  state.profile.mobile = fd.get("mobile") || state.profile.mobile;
+  state.profile.email = fd.get("email") || state.profile.email;
+  state.profile.city = fd.get("city") || "Korba";
+  state.profile.address = fd.get("address") || state.profile.address;
+  joinStep("stepDocs", 3);
+}
+
+async function finishJoining() {
+  state.joined = true;
+  await syncPartnerToFirebase();
+  joinStep("stepDone", 3);
+}
+
+function openRestaurantHome() {
+  document.getElementById("joinGate").style.display = "none";
+  document.getElementById("restaurantApp").style.display = "flex";
+  fillProfileInputs();
+  renderAll();
+}
+
+function logoutRestaurant() {
+  state.joined = false;
+  saveLocal();
+  document.getElementById("restaurantApp").style.display = "none";
+  document.getElementById("joinGate").style.display = "flex";
+  joinStep("stepOtp", 1);
+}
+
+function showPage(pageId) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  const target = document.getElementById(pageId);
+  if (target) target.classList.add("active");
+  document.querySelectorAll("#nav button").forEach(b => {
+    b.classList.toggle("active", b.dataset.page === pageId);
+  });
+  const btn = document.querySelector(`#nav button[data-page="${pageId}"]`);
+  document.getElementById("pageTitle").textContent = btn ? btn.textContent.trim() : "Dashboard";
+  if (pageHistory[pageHistory.length - 1] !== pageId) pageHistory.push(pageId);
+  document.getElementById("sidebar").classList.remove("open");
+}
+
+function goBackPage() {
+  if (pageHistory.length > 1) {
+    pageHistory.pop();
+    showPage(pageHistory[pageHistory.length - 1]);
+  }
+}
+
+function toggleSide() {
+  document.getElementById("sidebar").classList.toggle("open");
+}
+
+document.querySelectorAll("#nav button").forEach(btn => {
+  btn.addEventListener("click", () => showPage(btn.dataset.page));
+});
+
+async function toggleRestaurantOnline() {
+  state.online = !state.online;
+  document.getElementById("openToggle").checked = state.online;
+  updateOnlineUI();
+  await syncPartnerToFirebase();
+  toast(state.online ? "🟢 Restaurant अब ONLINE है" : "🔴 Restaurant अब OFFLINE है");
+}
+
+async function toggleRestaurant() {
+  state.online = document.getElementById("openToggle").checked;
+  updateOnlineUI();
+  await syncPartnerToFirebase();
+}
+
+function updateOnlineUI() {
+  const b = document.getElementById("onlineBtn");
+  b.textContent = state.online ? "🟢 ONLINE" : "🔴 OFFLINE";
+  b.style.background = state.online ? "var(--green)" : "var(--red)";
+}
+
+function setOrderSound(val) {
+  state.sound = val;
+  saveLocal();
+}
+
+function uploadCustomSound(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    state.customAudio = reader.result;
+    saveLocal();
+    toast("🎵 Custom अलर्ट साउंड सेव हो गया");
+  };
+  reader.readAsDataURL(file);
+}
+
+function testOrderSound() {
+  if (state.customAudio) {
+    new Audio(state.customAudio).play().catch(() => {});
+    return;
+  }
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [320, 440, 560].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.2, ctx.currentTime + idx * 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.14 + 0.18);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + idx * 0.14);
+      osc.stop(ctx.currentTime + idx * 0.14 + 0.19);
+    });
+  } catch (e) {}
+}
+
+function openOrderModal() { document.getElementById("orderModal").classList.add("show"); }
+
+async function createPartnerOrder() {
+  const newOrd = {
+    id: "MK" + Math.floor(1000 + Math.random() * 9000),
+    restaurantId: state.profile.id,
+    restaurantName: state.profile.name,
+    customer: document.getElementById("oCust").value.trim(),
+    phone: document.getElementById("oPhone").value.trim(),
+    items: document.getElementById("oItems").value.trim(),
+    amount: Number(document.getElementById("oAmt").value) || 0,
+    payment: document.getElementById("oPay").value,
+    address: document.getElementById("oAddr").value.trim(),
+    status: "Pending",
+    rider: "",
+    createdAt: new Date().toLocaleTimeString()
+  };
+  state.orders.unshift(newOrd);
+  closeModal("orderModal");
+  renderAll();
+  await syncPartnerToFirebase();
+  toast("✅ नया ऑर्डर Firebase पर लाइव हो गया!");
+}
+
+async function updateOrderStatus(id, nextStatus) {
+  const ord = state.orders.find(o => o.id === id);
+  if (!ord) return;
+  ord.status = nextStatus;
+  if (nextStatus === "Completed") {
+    state.balance += Math.round(ord.amount * 0.9);
+  }
+  renderAll();
+  await syncPartnerToFirebase();
+  toast(`Order #${id} → ${nextStatus}`);
+}
+
+async function assignRider(id, riderName) {
+  const ord = state.orders.find(o => o.id === id);
+  if (!ord) return;
+  ord.rider = riderName;
+  if (ord.status === "Ready") ord.status = "Out for Delivery";
+  renderAll();
+  await syncPartnerToFirebase();
+  toast(`🛵 ${riderName} को Order #${id} सौंपा गया`);
+}
+
+function renderOrders() {
+  const q = (document.getElementById("orderSearch").value || "").toLowerCase();
+  const list = state.orders.filter(o =>
+    (o.id || "").toLowerCase().includes(q) || (o.customer || "").toLowerCase().includes(q)
+  );
+  const body = document.getElementById("ordersBody");
+  if (!list.length) {
+    body.innerHTML = `<tr><td colspan="7" class="empty">कोई ऑर्डर नहीं मिला</td></tr>`;
+  } else {
+    body.innerHTML = list.map(o => `
+      <tr>
+        <td><b>#${o.id}</b><br><small class="muted">${o.createdAt || ""}</small></td>
+        <td>${o.customer}<br><small class="muted">${o.phone || ""}</small></td>
+        <td>${o.items}</td>
+        <td><b>₹${o.amount}</b></td>
+        <td>${o.payment || "COD"}</td>
+        <td><span class="badge ${o.status === "Completed" ? "bgreen" : o.status === "Rejected" ? "bred" : "borange"}">${o.status}</span></td>
+        <td>
+          ${o.status === "Pending" ? `<button class="btn btnsmall" onclick="updateOrderStatus('${o.id}','Accepted')">Accept</button> <button class="btnred btnsmall" onclick="updateOrderStatus('${o.id}','Rejected')">Reject</button>` : ""}
+          ${o.status === "Accepted" ? `<button class="btn btnsmall" onclick="updateOrderStatus('${o.id}','Preparing')">Start Prep</button>` : ""}
+          ${o.status === "Preparing" ? `<button class="btn btnsmall" onclick="updateOrderStatus('${o.id}','Ready')">Mark Ready</button>` : ""}
+          ${(o.status === "Ready" || o.status === "Out for Delivery") ? `<button class="btnlight btnsmall" onclick="updateOrderStatus('${o.id}','Completed')">Complete</button>` : ""}
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  const rec = document.getElementById("recentOrders");
+  rec.innerHTML = state.orders.slice(0, 4).map(o => `
+    <div class="ordercard row">
+      <div><strong>#${o.id} — ${o.customer}</strong><span class="muted">${o.items} • ₹${o.amount}</span></div>
+      <div>
+        <span class="badge borange">${o.status}</span>
+        ${o.status === "Pending" ? `<button class="btn btnsmall" style="margin-left:6px" onclick="updateOrderStatus('${o.id}','Accepted')">Accept</button>` : ""}
+      </div>
+    </div>
+  `).join("") || `<div class="empty">अभी कोई लाइव ऑर्डर नहीं है</div>`;
+
+  document.getElementById("kNew").innerHTML = state.orders
+    .filter(o => o.status === "Pending" || o.status === "Accepted")
+    .map(o => `<div class="ordercard"><strong>#${o.id} (${o.customer})</strong>${o.items}<div style="margin-top:8px"><button class="btn btnsmall" onclick="updateOrderStatus('${o.id}','Preparing')">Move to Preparing →</button></div></div>`).join("") || "<p class='muted'>Empty</p>";
+
+  document.getElementById("kPrep").innerHTML = state.orders
+    .filter(o => o.status === "Preparing")
+    .map(o => `<div class="ordercard"><strong>#${o.id} (${o.customer})</strong>${o.items}<div style="margin-top:8px"><button class="btn btnsmall" onclick="updateOrderStatus('${o.id}','Ready')">Mark Ready ✅</button></div></div>`).join("") || "<p class='muted'>Empty</p>";
+
+  document.getElementById("kReady").innerHTML = state.orders
+    .filter(o => o.status === "Ready" || o.status === "Out for Delivery" || o.status === "Completed")
+    .slice(0, 6)
+    .map(o => `<div class="ordercard"><strong>#${o.id} — ${o.status}</strong>${o.items}</div>`).join("") || "<p class='muted'>Empty</p>";
+
+  const readyList = state.orders.filter(o => ["Accepted", "Preparing", "Ready", "Out for Delivery"].includes(o.status));
+  document.getElementById("readyCount").textContent = readyList.length;
+  document.getElementById("riderBody").innerHTML = readyList.map(o => `
+    <tr>
+      <td><b>#${o.id}</b></td>
+      <td>${o.customer}</td>
+      <td>${state.profile.name}</td>
+      <td>${o.address || "Korba"}</td>
+      <td>${o.rider || "Not Assigned"}</td>
+      <td>
+        <select class="search" style="min-width:140px;padding:6px" onchange="if(this.value)assignRider('${o.id}',this.value)">
+          <option value="">Assign Rider</option>
+          <option>Raju Sahu</option>
+          <option>Amit Verma</option>
+          <option>Mohan Yadav</option>
+        </select>
+      </td>
+    </tr>
+  `).join("") || `<tr><td colspan="6" class="empty">Pickup के लिए कोई ऑर्डर तैयार नहीं</td></tr>`;
+}
+
+function openFoodModal(id = "") {
+  document.getElementById("foodEditId").value = id;
+  if (id) {
+    const item = state.menu.find(m => m.id === id);
+    if (item) {
+      document.getElementById("fName").value = item.name;
+      document.getElementById("fCat").value = item.cat;
+      document.getElementById("fHalf").value = item.half;
+      document.getElementById("fFull").value = item.full;
+      document.getElementById("fIcon").value = item.icon;
+      document.getElementById("fAvail").value = item.avail;
+    }
+  }
+  document.getElementById("foodModal").classList.add("show");
+}
+
+async function saveFoodItem() {
+  const editId = document.getElementById("foodEditId").value;
+  const obj = {
+    id: editId || "F" + Date.now(),
+    name: document.getElementById("fName").value.trim(),
+    cat: document.getElementById("fCat").value,
+    half: Number(document.getElementById("fHalf").value) || 0,
+    full: Number(document.getElementById("fFull").value) || 0,
+    icon: document.getElementById("fIcon").value.trim() || "🍛",
+    avail: document.getElementById("fAvail").value
+  };
+  if (editId) {
+    const idx = state.menu.findIndex(m => m.id === editId);
+    if (idx > -1) state.menu[idx] = obj;
+  } else {
+    state.menu.unshift(obj);
+  }
+  closeModal("foodModal");
+  renderMenu();
+  await syncPartnerToFirebase();
+  toast("🍛 Menu अपडेट हो गया!");
+}
+
+async function deleteFood(id) {
+  state.menu = state.menu.filter(m => m.id !== id);
+  renderMenu();
+  await syncPartnerToFirebase();
+  toast("Item हटाया गया");
+}
+
+function renderMenu() {
+  const q = (document.getElementById("foodSearch").value || "").toLowerCase();
+  const f = document.getElementById("foodFilter").value;
+  const items = state.menu.filter(m =>
+    m.name.toLowerCase().includes(q) && (f === "all" || m.avail === f)
+  );
+  document.getElementById("menuBody").innerHTML = items.map(m => `
+    <tr>
+      <td><div class="menuitem"><div class="foodpic">${m.icon}</div><b>${m.name}</b></div></td>
+      <td>${m.cat}</td>
+      <td>₹${m.half} / ₹${m.full}</td>
+      <td><span class="badge ${m.avail === "yes" ? "bgreen" : "bred"}">${m.avail === "yes" ? "Available" : "Out of Stock"}</span></td>
+      <td><button class="btnlight btnsmall" onclick="openFoodModal('${m.id}')">Edit</button> <button class="btnred btnsmall" onclick="deleteFood('${m.id}')">Delete</button></td>
+    </tr>
+  `).join("") || `<tr><td colspan="5" class="empty">कोई आइटम नहीं मिला</td></tr>`;
+}
+
+function requestWithdraw() {
+  const amt = Number(document.getElementById("withdrawAmount").value);
+  if (!amt || amt <= 0 || amt > state.balance) return toast("सही राशि दर्ज करें");
+  state.balance -= amt;
+  state.withdrawn += amt;
+  state.withdrawals.unshift({
+    id: "WD" + Math.floor(100 + Math.random() * 900),
+    date: new Date().toLocaleDateString(),
+    amount: amt,
+    method: document.getElementById("payoutMethod").value,
+    status: "Processing"
+  });
+  document.getElementById("withdrawAmount").value = "";
+  renderAll();
+  saveLocal();
+  toast("💸 Withdrawal request दर्ज हो गई");
+}
+
+function openOfferModal() { document.getElementById("offerModal").classList.add("show"); }
+function saveOffer() {
+  state.offers.unshift({
+    id: "OF" + Date.now(),
+    title: document.getElementById("ofTitle").value.trim(),
+    code: document.getElementById("ofCode").value.trim().toUpperCase(),
+    disc: document.getElementById("ofDisc").value.trim(),
+    valid: document.getElementById("ofValid").value.trim(),
+    active: true
+  });
+  closeModal("offerModal");
+  renderExtras();
+  saveLocal();
+  toast("🎁 नया Offer बन गया");
+}
+
+function openStaffModal() { document.getElementById("staffModal").classList.add("show"); }
+function saveStaff() {
+  state.staff.unshift({
+    id: "ST" + Date.now(),
+    name: document.getElementById("stName").value.trim(),
+    role: document.getElementById("stRole").value,
+    mobile: document.getElementById("stPhone").value.trim(),
+    active: true
+  });
+  closeModal("staffModal");
+  renderExtras();
+  saveLocal();
+  toast("👥 Staff जोड़ा गया");
+}
+
+function fillProfileInputs() {
+  document.getElementById("restName").value = state.profile.name || "";
+  document.getElementById("ownerName").value = state.profile.owner || "";
+  document.getElementById("restPhone").value = state.profile.mobile || "";
+  document.getElementById("restEmail").value = state.profile.email || "";
+  document.getElementById("restAddress").value = state.profile.address || "";
+}
+
+async function saveProfile() {
+  state.profile.name = document.getElementById("restName").value.trim();
+  state.profile.owner = document.getElementById("ownerName").value.trim();
+  state.profile.mobile = document.getElementById("restPhone").value.trim();
+  state.profile.email = document.getElementById("restEmail").value.trim();
+  state.profile.address = document.getElementById("restAddress").value.trim();
+  await syncPartnerToFirebase();
+  toast("🏪 Restaurant Profile Firebase पर सेव हो गई!");
+}
+
+function renderExtras() {
+  document.getElementById("withdrawBody").innerHTML = state.withdrawals.map(w => `
+    <tr><td>${w.id}</td><td>${w.date}</td><td><b>₹${w.amount}</b></td><td>${w.method}</td><td><span class="badge bgreen">${w.status}</span></td></tr>
+  `).join("");
+  document.getElementById("offersBody").innerHTML = state.offers.map(o => `
+    <tr><td><b>${o.title}</b></td><td>${o.code}</td><td>${o.disc}</td><td>${o.valid}</td><td><span class="badge bgreen">Active</span></td><td><button class="btnred btnsmall" onclick="state.offers=state.offers.filter(x=>x.id!=='${o.id}');renderExtras();saveLocal()">Remove</button></td></tr>
+  `).join("");
+  document.getElementById("staffBody").innerHTML = state.staff.map(s => `
+    <tr><td><b>${s.name}</b></td><td>${s.role}</td><td>${s.mobile}</td><td><span class="badge bgreen">Active</span></td><td><button class="btnred btnsmall" onclick="state.staff=state.staff.filter(x=>x.id!=='${s.id}');renderExtras();saveLocal()">Remove</button></td></tr>
+  `).join("");
+}
+
+function renderAll() {
+  const sales = state.orders.reduce((sum, o) => sum + (Number(o.amount) || 0), 0);
+  const pending = state.orders.filter(o => o.status === "Pending" || o.status === "Accepted" || o.status === "Preparing").length;
+  document.getElementById("statOrders").textContent = state.orders.length;
+  document.getElementById("statSales").textContent = "₹" + sales.toLocaleString("en-IN");
+  document.getElementById("statPending").textContent = pending;
+  document.getElementById("statBalance").textContent = "₹" + state.balance.toLocaleString("en-IN");
+  document.getElementById("availableBalance").textContent = "₹" + state.balance.toLocaleString("en-IN");
+  document.getElementById("totalWithdrawn").textContent = "₹" + state.withdrawn.toLocaleString("en-IN");
+  renderOrders();
+  renderMenu();
+  renderExtras();
+}
+
+function exportOrders() {
+  const rows = [["OrderID", "Customer", "Items", "Amount", "Payment", "Status"]];
+  state.orders.forEach(o => rows.push([o.id, o.customer, `"${o.items}"`, o.amount, o.payment, o.status]));
+  const csv = rows.map(r => r.join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  a.download = "morkhana-orders.csv";
+  a.click();
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove("show"); }
+function resetDemoData() { localStorage.removeItem(PARTNER_KEY); location.reload(); }
+
+document.getElementById("today").textContent = new Date().toLocaleDateString("hi-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+updateOnlineUI();
+if (state.joined) openRestaurantHome();
+pullOrdersFromFirebase();
+setInterval(pullOrdersFromFirebase, 7000);
+</script>
+</body>
+</html>
