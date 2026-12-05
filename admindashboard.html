@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOR KHANA - Admin Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+    body { background: #eef2f6; color: #0f172a; padding-bottom: 48px; }
+
+    /* Top Header */
+    .hdr {
+      background: linear-gradient(120deg, #0f172a, #1e293b, #14532d);
+      color: #fff; padding: 12px 14px; position: sticky; top: 0; z-index: 40;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    }
+    .hdr-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hdr-left { display: flex; align-items: center; gap: 8px; }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #ffffff; color: #0f172a; text-decoration: none;
+      padding: 6px 10px; border-radius: 7px; font-size: 12px; font-weight: 800;
+      cursor: pointer; border: none;
+    }
+    .hdr-title h1 { font-size: 16px; line-height: 1.2; }
+    .hdr-title p { font-size: 11px; color: #fde047; margin-top: 2px; }
+    .hdr-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .top-pill {
+      background: rgba(255,255,255,0.16); color: #fff; border: none;
+      padding: 6px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+    }
+    .top-pill.active-top {
+      background: #16a34a; color: #fff;
+    }
+    .btn-logout {
+      background: #fee2e2; color: #b91c1c; border: none;
+      padding: 6px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Login Gate */
+    .login-wrap {
+      max-width: 440px; margin: 28px auto; padding: 0 12px;
+    }
+
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 12px; }
+
+    /* Master Controls Bar */
+    .master-card {
+      background: #fff; border: 1px solid #cbd5e1; border-left: 5px solid #f59e0b;
+      border-radius: 12px; padding: 12px; margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .master-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px;
+    }
+    @media (min-width: 680px) { .master-grid { grid-template-columns: repeat(5, 1fr); } }
+    .m-box {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 8px 10px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+    }
+    .m-box strong { font-size: 12px; color: #0f172a; }
+    .m-box small { font-size: 10.5px; color: #475569; }
+
+    /* 16 Menu Navigation */
+    .menu-nav-card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 10px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .menu-tabs {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px;
+    }
+    .m-tab {
+      background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1;
+      padding: 7px 11px; border-radius: 8px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+    }
+    .m-tab.active {
+      background: #15803d; color: #fff; border-color: #15803d;
+    }
+
+    .card {
+      background: #fff; border-radius: 12px; padding: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06); border: 1px solid #e2e8f0;
+      margin-bottom: 12px;
+    }
+    .sec-h {
+      font-size: 15px; font-weight: 800; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 640px) { .kpi-grid { grid-template-columns: repeat(5, 1fr); } }
+    .kpi {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #16a34a;
+      border-radius: 9px; padding: 9px 10px;
+    }
+    .kpi small { display: block; font-size: 10.5px; color: #475569; font-weight: 700; }
+    .kpi strong { font-size: 16px; color: #0f172a; margin-top: 2px; display: block; }
+
+    .sub-dash {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 11px;
+      padding: 11px; margin-bottom: 12px;
+    }
+    .sub-dash-title {
+      font-size: 12.5px; font-weight: 800; color: #0f172a; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    }
+
+    .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .f-btn {
+      background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;
+      padding: 5px 10px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .f-btn.active { background: #0f172a; color: #fde047; border-color: #0f172a; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 720px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 780px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    .box {
+      border: 1px solid #e2e8f0; background: #f8fafc;
+      border-radius: 10px; padding: 10px; margin-bottom: 8px;
+    }
+    .meta { font-size: 12px; color: #475569; line-height: 1.5; margin-top: 4px; }
+
+    .pill {
+      display: inline-block; font-size: 10px; font-weight: 800;
+      padding: 2px 7px; border-radius: 999px; margin-left: 4px;
+    }
+    .p-green { background: #dcfce7; color: #166534; }
+    .p-red { background: #fee2e2; color: #991b1b; }
+    .p-amber { background: #fef3c7; color: #92400e; }
+    .p-blue { background: #dbeafe; color: #1e40af; }
+    .p-gray { background: #e2e8f0; color: #334155; }
+    .p-id { background: #0f172a; color: #fde047; }
+    .p-rest-id { background: #14532d; color: #fde047; }
+
+    label { display: block; font-size: 11.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
+    input, select, textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 12.5px; margin-bottom: 8px; background: #fff; color: #0f172a;
+    }
+    textarea { min-height: 60px; resize: vertical; }
+
+    .btn {
+      border: none; padding: 6px 10px; border-radius: 7px;
+      font-size: 11.5px; font-weight: 700; cursor: pointer; margin-right: 4px; margin-top: 4px;
+    }
+    .b-green { background: #16a34a; color: #fff; }
+    .b-red { background: #dc2626; color: #fff; }
+    .b-blue { background: #2563eb; color: #fff; }
+    .b-amber { background: #d97706; color: #fff; }
+    .b-dark { background: #0f172a; color: #fff; }
+    .b-gray { background: #e2e8f0; color: #0f172a; }
+
+    .search-row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .search-row input { margin-bottom: 0; flex: 1; }
+
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+    table.tbl th, table.tbl td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+    table.tbl th { background: #f1f5f9; font-weight: 800; }
+
+    .note-box {
+      background: #f0fdf4; border: 1px solid #86efac; color: #14532d;
+      padding: 8px 10px; border-radius: 8px; font-size: 11.5px; margin-bottom: 10px; line-height: 1.4;
+    }
+    .empty { text-align: center; color: #64748b; font-size: 12.5px; padding: 12px 8px; }
+
+    /* Profile Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.68);
+      z-index: 60; display: none; align-items: center; justify-content: center; padding: 12px;
+    }
+    .modal-box {
+      background: #fff; border-radius: 14px; max-width: 640px; width: 100%;
+      max-height: 90vh; overflow-y: auto; padding: 16px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    }
+    .prof-photo {
+      width: 78px; height: 78px; border-radius: 50%; object-fit: cover;
+      border: 2px solid #16a34a; background: #e2e8f0;
+    }
+    .doc-img {
+      width: 100%; max-height: 200px; object-fit: contain;
+      border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; margin-top: 6px;
+    }
+    .payout-box {
+      background: #f0fdf4; border: 1px solid #86efac; border-radius: 10px;
+      padding: 11px; margin: 10px 0;
+    }
+    .control-box {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px;
+      padding: 11px; margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="hdr">
+    <div class="hdr-top">
+      <div class="hdr-left">
+        <a href="index.html" id="mk-admin-back" class="back-btn">&lt; Back</a>
+        <div class="hdr-title">
+          <h1 id="hdr-brand-title">🛡️ MOR KHANA – ADMIN DASHBOARD</h1>
+          <p id="hdr-role-info">Live Production Control Center • Chhattisgarh</p>
+        </div>
+      </div>
+      <div class="hdr-right">
+        <button type="button" class="top-pill active-top" id="top-btn-home" data-sec="sec-1">🏠 Home</button>
+        <button type="button" class="top-pill" id="top-btn-rest" data-sec="sec-2">🏪 Restaurant</button>
+        <button type="button" class="top-pill" id="top-btn-rider" data-sec="sec-4">🛵 Rider</button>
+        <button type="button" class="top-pill" id="top-btn-cust" data-sec="sec-3">📱 Customer</button>
+        <button type="button" class="btn-logout" id="btn-admin-logout" style="display:none;">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ADMIN LOGIN GATE -->
+  <div class="login-wrap" id="admin-login-wrap">
+    <div class="card">
+      <div class="sec-h"><span>🔐 MOR KHANA Admin Login (Live)</span></div>
+      <div class="note-box">
+        <strong>Live Production Mode:</strong> सभी पुराने डेमो रिकॉर्ड शून्य (0) किए जा चुके हैं। पहला स्वीकृत राइडर <strong>MORKHANA001</strong> और पहला स्वीकृत रेस्टोरेंट <strong>MORESO001</strong> से शुरू होगा। ऊपर <strong>Restaurant</strong> या <strong>Rider</strong> दबाकर सीधे उनका Dashboard भी खोल सकते हैं।
+      </div>
+      <label>Admin / Staff Login ID</label>
+      <input id="adm-login-id" placeholder="Admin ID दर्ज करें" />
+      <label>Admin Role</label>
+      <select id="adm-login-role">
+        <option value="Super Admin">Super Admin (Full Access)</option>
+        <option value="Manager">Manager</option>
+        <option value="Order Manager">Order Manager</option>
+        <option value="Payment Manager">Payment Manager</option>
+        <option value="Customer Support">Customer Support</option>
+        <option value="Restaurant Manager">Restaurant Manager</option>
+      </select>
+      <label>Password</label>
+      <input id="adm-login-pass" type="password" placeholder="Password दर्ज करें" />
+      <button type="button" class="btn b-green" style="width:100%;padding:10px;" id="btn-do-admin-login">🔓 Admin Dashboard Kholein</button>
+    </div>
+  </div>
+
+  <!-- MAIN ADMIN WORKSPACE -->
+  <main class="wrap" id="admin-main-wrap" style="display:none;">
+
+    <!-- 5 MASTER CONTROLS -->
+    <section class="master-card">
+      <div class="sec-h" style="margin-bottom:4px;">
+        <span>⭐ 5 Master Controls</span>
+        <span class="pill p-blue" id="active-role-badge">Role: Super Admin</span>
+      </div>
+      <div class="master-grid">
+        <div class="m-box">
+          <div>
+            <strong>1. App Control</strong>
+            <small id="mc-app-txt">पूरा ऐप चालू</small>
+          </div>
+          <button type="button" class="btn b-green" id="mc-app-btn">Active</button>
+        </div>
+        <div class="m-box">
+          <div>
+            <strong>2. Restaurant Control</strong>
+            <small id="mc-rest-txt">लाइव रेस्टोरेंट नियंत्रण</small>
+          </div>
+          <button type="button" class="btn b-blue" id="mc-rest-btn">Toggle All</button>
+        </div>
+        <div class="m-box">
+          <div>
+            <strong>3. Customer Control</strong>
+            <small id="mc-cust-txt">ग्राहक खाता व ऑर्डर</small>
+          </div>
+          <button type="button" class="btn b-amber" id="mc-cust-btn">Check Users</button>
+        </div>
+        <div class="m-box">
+          <div>
+            <strong>4. Rider Control</strong>
+            <small id="mc-rider-txt">राइडर व डिलीवरी नियंत्रण</small>
+          </div>
+          <button type="button" class="btn b-dark" id="mc-rider-btn">Check Riders</button>
+        </div>
+        <div class="m-box">
+          <div>
+            <strong>5. Money Control</strong>
+            <small id="mc-money-txt">कमीशन व सेटलमेंट</small>
+          </div>
+          <button type="button" class="btn b-green" id="mc-money-btn">Commission</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16 MENU NAVIGATION -->
+    <nav class="menu-nav-card">
+      <div class="menu-tabs" id="admin-menu-tabs">
+        <button type="button" class="m-tab active" data-sec="sec-1">1. 📊 Dashboard</button>
+        <button type="button" class="m-tab" data-sec="sec-2">2. 🏪 Restaurant Management</button>
+        <button type="button" class="m-tab" data-sec="sec-3">3. 👥 Customer Management</button>
+        <button type="button" class="m-tab" data-sec="sec-4">4. 🛵 Rider Management</button>
+        <button type="button" class="m-tab" data-sec="sec-5">5. 🍽️ Food Menu Management</button>
+        <button type="button" class="m-tab" data-sec="sec-6">6. 📦 Order Management</button>
+        <button type="button" class="m-tab" data-sec="sec-7">7. 💰 Payment Management</button>
+        <button type="button" class="m-tab" data-sec="sec-8">8. 💸 Commission Management</button>
+        <button type="button" class="m-tab" data-sec="sec-9">9. 🎁 Offers Management</button>
+        <button type="button" class="m-tab" data-sec="sec-10">10. 🚚 Delivery Management</button>
+        <button type="button" class="m-tab" data-sec="sec-11">11. 📈 Reports</button>
+        <button type="button" class="m-tab" data-sec="sec-12">12. 📢 Notifications</button>
+        <button type="button" class="m-tab" data-sec="sec-13">13. 👨‍💻 Staff Management</button>
+        <button type="button" class="m-tab" data-sec="sec-14">14. 🚨 Complaints &amp; Support</button>
+        <button type="button" class="m-tab" data-sec="sec-15">15. ⚙️ App Settings</button>
+        <button type="button" class="m-tab" data-sec="sec-16">16. 🔐 Security &amp; Logs</button>
+      </div>
+    </nav>
+
+    <!-- 1. MAIN DASHBOARD -->
+    <section class="card admin-sec" id="sec-1">
+      <div class="sec-h"><span>1. 📊 Main Dashboard Overview</span></div>
+      <div class="kpi-grid">
+        <div class="kpi"><small>Total Orders</small><strong id="d-orders">0</strong></div>
+        <div class="kpi"><small>Total Revenue</small><strong id="d-rev">₹0</strong></div>
+        <div class="kpi"><small>Total Customers</small><strong id="d-cust">0</strong></div>
+        <div class="kpi"><small>Total Restaurants</small><strong id="d-rest">0</strong></div>
+        <div class="kpi"><small>Total Riders</small><strong id="d-riders">0</strong></div>
+        <div class="kpi"><small>Total Food Items</small><strong id="d-foods">0</strong></div>
+        <div class="kpi" style="border-left-color:#d97706;"><small>Pending Orders</small><strong id="d-pend">0</strong></div>
+        <div class="kpi" style="border-left-color:#dc2626;"><small>Cancelled Orders</small><strong id="d-canc">0</strong></div>
+        <div class="kpi" style="border-left-color:#2563eb;"><small>Today's Sales</small><strong id="d-today">₹0</strong></div>
+        <div class="kpi" style="border-left-color:#15803d;"><small>Monthly Sales</small><strong id="d-month">₹0</strong></div>
+      </div>
+    </section>
+
+    <!-- 2. RESTAURANT MANAGEMENT (MINI DASHBOARD + MORESO001... + PROFILE + SALES/PAYMENT/CANCEL) -->
+    <section class="card admin-sec" id="sec-2" style="display:none;">
+      <div class="sec-h"><span>2. 🏪 Restaurant Management &amp; Live Dashboard</span></div>
+
+      <div class="sub-dash">
+        <div class="sub-dash-title">
+          <span>📊 Restaurant Live Dashboard (Sales • Payment Due • Cancelled)</span>
+          <span class="pill p-rest-id" id="rdash-avg-comm">Avg Comm: 10%</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><small>Total / Active Rest.</small><strong id="rdash-count">0 / 0</strong></div>
+          <div class="kpi" style="border-left-color:#2563eb;"><small>Total Restaurant Sales</small><strong id="rdash-sales">₹0</strong></div>
+          <div class="kpi" style="border-left-color:#d97706;"><small>Payment Karna Hai (Due)</small><strong id="rdash-due">₹0</strong></div>
+          <div class="kpi" style="border-left-color:#15803d;"><small>Paid / Settled</small><strong id="rdash-paid">₹0</strong></div>
+          <div class="kpi" style="border-left-color:#dc2626;"><small>Cancelled Orders</small><strong id="rdash-cancel">0 (₹0)</strong></div>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="rest-status-filters">
+        <button type="button" class="f-btn active" data-rfilter="ALL">All</button>
+        <button type="button" class="f-btn" data-rfilter="Approved">Approved</button>
+        <button type="button" class="f-btn" data-rfilter="Pending">Pending</button>
+        <button type="button" class="f-btn" data-rfilter="Inactive">Inactive</button>
+      </div>
+
+      <label>🔍 Restaurant Search (ID MORESO001, नाम, Owner, Mobile से खोजें)</label>
+      <div class="search-row">
+        <input id="rest-search-inp" placeholder="MORESO001 या Restaurant का नाम लिखें..." />
+        <button type="button" class="btn b-blue" style="margin:0;" id="btn-rest-search">Search</button>
+        <button type="button" class="btn b-gray" style="margin:0;" id="btn-rest-clear">Clear</button>
+      </div>
+
+      <div class="grid-3">
+        <div><label>Restaurant Name</label><input id="rm-name" placeholder="रेस्टोरेंट का नाम" /></div>
+        <div><label>Owner &amp; Mobile</label><input id="rm-owner" placeholder="नाम / मोबाइल" /></div>
+        <div><label>Documents / Licence Info</label><input id="rm-doc" placeholder="FSSAI / GST / Address" /></div>
+        <div><label>Login ID / Email</label><input id="rm-login" placeholder="Restaurant Login ID" /></div>
+        <div><label>Commission (%)</label><input id="rm-comm" type="number" value="10" /></div>
+        <div>
+          <label>Status (Approve पर एक बार Auto MORESO001... ID)</label>
+          <select id="rm-status">
+            <option value="Approved">Approved (Auto MORESO ID)</option>
+            <option value="Pending">Pending Approval</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+        <div><label>Opening Sales (₹)</label><input id="rm-sales" type="number" value="0" placeholder="0" /></div>
+        <div><label>Cancelled Orders Count</label><input id="rm-cancel-cnt" type="number" value="0" placeholder="0" /></div>
+        <div><label>Cancelled Amount (₹)</label><input id="rm-cancel-amt" type="number" value="0" placeholder="0" /></div>
+        <div><label>Bank Account / UPI</label><input id="rm-bank" placeholder="Account No. / UPI" /></div>
+        <div><label>IFSC Code</label><input id="rm-ifsc" placeholder="IFSC Code" /></div>
+        <div><label>Performance / Complaint Note</label><input id="rm-note" placeholder="रेस्टोरेंट परफॉर्मेंस या शिकायत नोट" /></div>
+      </div>
+      <button type="button" class="btn b-green" id="btn-add-rest">+ Restaurant Add / Save Karein</button>
+      <div id="rest-list-box" style="margin-top:10px;"></div>
+    </section>
+
+    <!-- 3. CUSTOMER MANAGEMENT -->
+    <section class="card admin-sec" id="sec-3" style="display:none;">
+      <div class="sec-h"><span>3. 👥 Customer Management</span></div>
+      <div class="grid-3">
+        <div><label>Customer Name</label><input id="cm-name" placeholder="ग्राहक का नाम" /></div>
+        <div><label>Mobile Number</label><input id="cm-phone" placeholder="मोबाइल नंबर" /></div>
+        <div><label>Customer Address</label><input id="cm-addr" placeholder="पता / क्षेत्र" /></div>
+        <div><label>Orders / Payment / Refund Summary</label><input id="cm-hist" placeholder="Orders / Payment / Refund" /></div>
+        <div><label>Customer Complaint</label><input id="cm-comp" placeholder="कोई शिकायत हो तो लिखें" /></div>
+      </div>
+      <button type="button" class="btn b-blue" id="btn-add-cust">+ Customer Add Karein</button>
+      <div id="cust-list-box" style="margin-top:10px;"></div>
+    </section>
+
+    <!-- 4. RIDER MANAGEMENT (MINI DASHBOARD + CASH LIMIT SYSTEM + MORKHANA001...) -->
+    <section class="card admin-sec" id="sec-4" style="display:none;">
+      <div class="sec-h">
+        <span>4. 🛵 Rider Management &amp; Cash Limit Dashboard</span>
+        <button type="button" class="btn b-blue" id="btn-sync-riders-fb">🔄 Sync Riders from Firebase</button>
+      </div>
+
+      <div class="sub-dash">
+        <div class="sub-dash-title">
+          <span>📊 Rider Live Dashboard (Active • Online • Offline • Cash Limit)</span>
+          <span class="pill p-id" id="riddash-cash-total">Total Limit: ₹0 | Held: ₹0</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><small>Active Riders</small><strong id="riddash-active">0</strong></div>
+          <div class="kpi" style="border-left-color:#2563eb;"><small>Online Riders</small><strong id="riddash-online">0</strong></div>
+          <div class="kpi" style="border-left-color:#64748b;"><small>Offline Riders</small><strong id="riddash-offline">0</strong></div>
+          <div class="kpi" style="border-left-color:#15803d;"><small>Cash Limit Diya Hai</small><strong id="riddash-limit-given">0 Riders</strong></div>
+          <div class="kpi" style="border-left-color:#d97706;"><small>Cash Limit Dena Hai</small><strong id="riddash-limit-pending">0 Riders</strong></div>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="rider-status-filters">
+        <button type="button" class="f-btn active" data-rdfilter="ALL">All</button>
+        <button type="button" class="f-btn" data-rdfilter="ACTIVE">Active</button>
+        <button type="button" class="f-btn" data-rdfilter="ONLINE">Online</button>
+        <button type="button" class="f-btn" data-rdfilter="OFFLINE">Offline</button>
+        <button type="button" class="f-btn" data-rdfilter="NO_LIMIT">Cash Limit Dena Hai</button>
+      </div>
+
+      <label>🔍 Rider Search (Rider ID MORKHANA001, नाम, मोबाइल, DL, Bank/IFSC से खोजें)</label>
+      <div class="search-row">
+        <input id="rider-search-inp" placeholder="MORKHANA001 या Rider का नाम / नंबर लिखें..." />
+        <button type="button" class="btn b-blue" style="margin:0;" id="btn-rider-search">Search</button>
+        <button type="button" class="btn b-gray" style="margin:0;" id="btn-rider-clear">Clear</button>
+      </div>
+
+      <div class="grid-3">
+        <div><label>Rider Name</label><input id="rdm-name" placeholder="राइडर का नाम" /></div>
+        <div><label>Mobile Number (Firebase Key)</label><input id="rdm-phone" type="tel" placeholder="मोबाइल नंबर" /></div>
+        <div><label>Driving Licence &amp; Verification</label><input id="rdm-dl" placeholder="DL No. / Verification" /></div>
+        <div><label>Vehicle Details &amp; Live Location</label><input id="rdm-veh" placeholder="Vehicle No. / Zone" /></div>
+        <div><label>Cash Limit Amount (₹)</label><input id="rdm-cash-limit" type="number" value="0" placeholder="उदा. 2000" /></div>
+        <div><label>COD Cash Held Abhi (₹)</label><input id="rdm-cash-held" type="number" value="0" placeholder="0" /></div>
+        <div><label>Bank Account Number</label><input id="rdm-bank-acc" placeholder="Bank Account No." /></div>
+        <div><label>IFSC Code &amp; Bank Name</label><input id="rdm-ifsc" placeholder="IFSC Code &amp; Bank Name" /></div>
+        <div>
+          <label>Online / Offline Status</label>
+          <select id="rdm-online">
+            <option value="Online">Online</option>
+            <option value="Offline">Offline</option>
+          </select>
+        </div>
+        <div>
+          <label>Approval Status (Approve पर एक बार Auto MORKHANA001... ID)</label>
+          <select id="rdm-approved">
+            <option value="true">Approved (Auto MORKHANA ID)</option>
+            <option value="false">Pending Approval</option>
+          </select>
+        </div>
+        <div><label>Total Deliveries &amp; Earnings</label><input id="rdm-earn" placeholder="Deliveries / Earnings" /></div>
+      </div>
+      <button type="button" class="btn b-green" id="btn-add-rider">+ Rider Add Karein</button>
+      <div id="rider-list-box" style="margin-top:10px;"></div>
+    </section>
+
+    <!-- 5. FOOD MENU MANAGEMENT -->
+    <section class="card admin-sec" id="sec-5" style="display:none;">
+      <div class="sec-h"><span>5. 🍽️ Food Menu Management</span></div>
+      <div class="grid-3">
+        <div><label>Food Name</label><input id="fm-name" placeholder="डिश का नाम" /></div>
+        <div><label>Price (₹)</label><input id="fm-price" type="number" placeholder="0" /></div>
+        <div><label>Food Category</label><input id="fm-cat" placeholder="Category" /></div>
+        <div>
+          <label>Veg / Non-Veg</label>
+          <select id="fm-diet">
+            <option value="Veg">Veg</option>
+            <option value="Non-Veg">Non-Veg</option>
+          </select>
+        </div>
+        <div>
+          <label>Availability</label>
+          <select id="fm-avail">
+            <option value="Available">Available</option>
+            <option value="Unavailable">Unavailable</option>
+          </select>
+        </div>
+        <div>
+          <label>Photo Approval</label>
+          <select id="fm-photo">
+            <option value="Approved">Photo Approved</option>
+            <option value="Pending">Photo Pending</option>
+          </select>
+        </div>
+      </div>
+      <label>Best Selling / Food Complaint Note</label>
+      <input id="fm-note" placeholder="Best Seller tag या कोई शिकायत" />
+      <button type="button" class="btn b-green" id="btn-add-food">+ Food Item Add Karein</button>
+      <div id="food-list-box" style="margin-top:10px;"></div>
+    </section>
+
+    <!-- 6. ORDER MANAGEMENT -->
+    <section class="card admin-sec" id="sec-6" style="display:none;">
+      <div class="sec-h"><span>6. 📦 Order Management</span></div>
+      <div id="order-list-box"></div>
+    </section>
+
+    <!-- 7. PAYMENT MANAGEMENT -->
+    <section class="card admin-sec" id="sec-7" style="display:none;">
+      <div class="sec-h"><span>7. 💰 Payment Management</span></div>
+      <div class="kpi-grid">
+        <div class="kpi"><small>Total Payments</small><strong id="pm-total">₹0</strong></div>
+        <div class="kpi"><small>Online / UPI</small><strong id="pm-online">₹0</strong></div>
+        <div class="kpi"><small>Cash on Delivery</small><strong id="pm-cod">₹0</strong></div>
+        <div class="kpi"><small>Admin Commission</small><strong id="pm-comm">₹0</strong></div>
+        <div class="kpi" style="border-left-color:#d97706;"><small>Restaurant Payable Due</small><strong id="pm-pend">₹0</strong></div>
+      </div>
+
+      <div class="sec-h" style="margin-top:14px;margin-bottom:6px;">
+        <span>🏪 Restaurant Sales &amp; Payment Settlement (MORESO001...)</span>
+      </div>
+      <div id="rest-payment-box"></div>
+
+      <div class="sec-h" style="margin-top:14px;margin-bottom:6px;">
+        <span>🧾 Order Transactions</span>
+      </div>
+      <div id="txn-list-box"></div>
+    </section>
+
+    <!-- 8. COMMISSION MANAGEMENT -->
+    <section class="card admin-sec" id="sec-8" style="display:none;">
+      <div class="sec-h"><span>8. 💸 Commission Management</span></div>
+      <div class="grid-3">
+        <div><label>Sample Calculation Base (₹)</label><input id="cm-sample-amt" type="number" value="0" /></div>
+        <div><label>MOR KHANA Commission (%)</label><input id="cm-rate" type="number" value="10" /></div>
+        <div><label>Delivery Commission (%)</label><input id="cm-del-rate" type="number" value="5" /></div>
+        <div><label>GST (%)</label><input id="cm-gst" type="number" value="5" /></div>
+        <div><label>Platform Fee (₹)</label><input id="cm-plat-fee" type="number" value="0" /></div>
+        <div><label>Cancellation Charge (₹)</label><input id="cm-canc-fee" type="number" value="0" /></div>
+      </div>
+      <button type="button" class="btn b-green" id="btn-save-comm">💾 Commission &amp; Tax Rules Save Karein</button>
+
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>विवरण</th>
+            <th>राशि</th>
+          </tr>
+        </thead>
+        <tbody id="comm-calc-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- 9. OFFERS MANAGEMENT -->
+    <section class="card admin-sec" id="sec-9" style="display:none;">
+      <div class="sec-h"><span>9. 🎁 Offers &amp; Coupon Management</span></div>
+      <div class="grid-3">
+        <div><label>Coupon Code</label><input id="of-code" placeholder="Coupon Code" /></div>
+        <div>
+          <label>Offer Category</label>
+          <select id="of-cat">
+            <option value="First Order Discount">First Order Discount</option>
+            <option value="Festival Offer">Festival Offer</option>
+            <option value="Restaurant Offer">Restaurant Offer</option>
+          </select>
+        </div>
+        <div>
+          <label>Discount Type</label>
+          <select id="of-dtype">
+            <option value="Percentage">Percentage (%)</option>
+            <option value="Flat">Flat (₹)</option>
+          </select>
+        </div>
+        <div><label>Discount Value</label><input id="of-val" type="number" value="0" /></div>
+        <div><label>Min Order Amount (₹)</label><input id="of-min" type="number" value="0" /></div>
+        <div><label>Max Discount Limit (₹)</label><input id="of-max" type="number" value="0" /></div>
+        <div><label>Expiry Date</label><input id="of-exp" type="date" /></div>
+      </div>
+      <button type="button" class="btn b-green" id="btn-add-offer">+ Coupon / Offer Add Karein</button>
+      <div id="offer-list-box" style="margin-top:10px;"></div>
+    </section>
+
+    <!-- 10. DELIVERY MANAGEMENT -->
+    <section class="card admin-sec" id="sec-10" style="display:none;">
+      <div class="sec-h"><span>10. 🚚 Delivery Management</span></div>
+      <div class="grid-3">
+        <div><label>Base Delivery Charge (₹)</label><input id="dl-base" type="number" value="25" /></div>
+        <div><label>Distance-Based Charge / km (₹)</label><input id="dl-perkm" type="number" value="8" /></div>
+        <div><label>Minimum Delivery Charge (₹)</label><input id="dl-min" type="number" value="20" /></div>
+        <div><label>Free Delivery Above Order (₹)</label><input id="dl-free" type="number" value="499" /></div>
+        <div><label>Max Delivery Distance (km)</label><input id="dl-maxkm" type="number" value="12" /></div>
+        <div><label>Delivery Zones</label><input id="dl-zones" value="Korba, Jashpur, Raipur" /></div>
+      </div>
+      <button type="button" class="btn b-blue" id="btn-save-delivery">💾 Delivery Rules Save Karein</button>
+      <div id="dl-status-box" class="meta" style="margin-top:8px;"></div>
+    </section>
+
+    <!-- 11. REPORTS & ANALYTICS -->
+    <section class="card admin-sec" id="sec-11" style="display:none;">
+      <div class="sec-h"><span>11. 📈 Reports &amp; Analytics</span></div>
+      <div id="reports-summary-box"></div>
+    </section>
+
+    <!-- 12. NOTIFICATIONS -->
+    <section class="card admin-sec" id="sec-12" style="display:none;">
+      <div class="sec-h"><span>12. 📢 Notification Management</span></div>
+      <div class="grid-2">
+        <div>
+          <label>Target Audience</label>
+          <select id="nt-target">
+            <option value="All Users">All Users</option>
+            <option value="Customers">Customer Notifications</option>
+            <option value="Restaurants">Restaurant Notifications</option>
+            <option value="Riders">Rider Notifications</option>
+            <option value="Festival">Festival Notifications</option>
+            <option value="New Offers">New Offers</option>
+            <option value="Announcement">Important Announcements</option>
+          </select>
+        </div>
+        <div><label>Notification Title</label><input id="nt-title" placeholder="शीर्षक लिखें" /></div>
+      </div>
+      <label>Message</label>
+      <textarea id="nt-msg" placeholder="संदेश लिखें..."></textarea>
+      <button type="button" class="btn b-green" id="btn-send-notif">📢 Notification Bhejein</button>
+      <div id="notif-sent-box" style="margin-top:10px;"></div>
+    </section>
+
+    <!-- 13. STAFF MANAGEMENT -->
+    <section class="card admin-sec" id="sec-13" style="display:none;">
+      <div class="sec-h"><span>13. 👨‍💻 Admin Staff Management</span></div>
+      <div class="grid-3">
+        <div><label>Staff Name</label><input id="st-name" placeholder="कर्मचारी का नाम" /></div>
+        <div><label>Staff Login ID</label><input id="st-id" placeholder="staff_id" /></div>
+        <div>
+          <label>Role &amp; Permission</label>
+          <select id="st-role">
+            <option value="Super Admin">Super Admin</option>
+            <option value="Manager">Manager</option>
+            <option value="Order Manager">Order Manager</option>
+            <option value="Payment Manager">Payment Manager (Payments Only)</option>
+            <option value="Customer Support">Customer Support</option>
+            <option value="Restaurant Manager">Restaurant Manager</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" class="btn b-blue" id="btn-add-staff">+ Staff Account Add Karein</button>
+      <div id="staff-list-box" style="margin-top:10px;"></div>
+    </section>
+
+    <!-- 14. COMPLAINTS & SUPPORT -->
+    <section class="card admin-sec" id="sec-14" style="display:none;">
+      <div class="sec-h"><span>14. 🚨 Complaint &amp; Support Management</span></div>
+      <div class="grid-3">
+        <div>
+          <label>Complaint Source</label>
+          <select id="cp-src">
+            <option value="Restaurant Complaint / Payment">Restaurant Complaint / Payment</option>
+            <option value="Rider Complaint / Payment">Rider Complaint / Payment</option>
+            <option value="Customer Complaint">Customer Complaint</option>
+          </select>
+        </div>
+        <div>
+          <label>ID (MORESO001 या MORKHANA001)</label>
+          <input id="cp-rider-id" placeholder="उदा. MORESO001 या MORKHANA001" />
+        </div>
+        <div>
+          <label>Issue Type</label>
+          <select id="cp-type">
+            <option value="Restaurant Settlement / Payment Issue">Restaurant Settlement / Payment Issue</option>
+            <option value="Rider Payment / Wallet Issue">Rider Payment / Wallet Issue</option>
+            <option value="Refund Request">Refund Request</option>
+            <option value="Wrong Food Complaint">Wrong Food Complaint</option>
+            <option value="Late Delivery Complaint">Late Delivery Complaint</option>
+            <option value="Missing Item Complaint">Missing Item Complaint</option>
+          </select>
+        </div>
+      </div>
+      <label>Ticket Details</label>
+      <input id="cp-desc" placeholder="शिकायत, पेमेंट या सपोर्ट विवरण" />
+      <button type="button" class="btn b-amber" id="btn-add-complaint">+ Ticket Darj Karein</button>
+      <div id="complaint-list-box" style="margin-top:10px;"></div>
+    </section>
+
+    <!-- 15. APP SETTINGS -->
+    <section class="card admin-sec" id="sec-15" style="display:none;">
+      <div class="sec-h"><span>15. ⚙️ Admin &amp; App Settings</span></div>
+      <div class="grid-3">
+        <div><label>🏢 Business Name</label><input id="as-biz" value="MOR KHANA" /></div>
+        <div><label>👤 Admin Name &amp; Photo URL</label><input id="as-admin" placeholder="Admin Name / Photo URL" /></div>
+        <div><label>🔐 Security (OTP / 2FA Note)</label><input id="as-sec" value="OTP Enabled for Admin" /></div>
+        <div><label>📱 Login Permission</label><input id="as-login-perm" value="Role Login Enabled" /></div>
+        <div><label>💳 Payment Gateway / UPI</label><input id="as-pay" value="UPI + Gateway Active" /></div>
+        <div><label>📍 Service Area</label><input id="as-area" value="Chhattisgarh" /></div>
+        <div><label>🕒 Restaurant Timing</label><input id="as-time" value="09:00 - 22:30" /></div>
+        <div><label>🔔 Notification Channel</label><input id="as-notif" value="Push + SMS" /></div>
+        <div><label>🎨 App Appearance (Theme/Banner)</label><input id="as-theme" value="Green & Gold Theme" /></div>
+        <div><label>📞 Customer Care Number</label><input id="as-care" placeholder="+91-XXXXXXXXXX" /></div>
+        <div>
+          <label>🌐 Language</label>
+          <select id="as-lang">
+            <option value="Hindi">Hindi</option>
+            <option value="English">English</option>
+          </select>
+        </div>
+        <div>
+          <label>🛠️ Maintenance Mode</label>
+          <select id="as-maint">
+            <option value="OFF">OFF (Live)</option>
+            <option value="ON">ON (Maintenance)</option>
+          </select>
+        </div>
+      </div>
+      <label>📜 Terms &amp; Conditions</label>
+      <textarea id="as-terms">MOR KHANA प्लेटफॉर्म के सभी नियम व शर्तें लागू होंगी।</textarea>
+      <label>🔒 Privacy Policy</label>
+      <textarea id="as-priv">उपयोगकर्ता डेटा सुरक्षा व गोपनीयता नीति लागू।</textarea>
+      <button type="button" class="btn b-green" id="btn-save-settings">💾 Sabhi Settings Save Karein</button>
+      <button type="button" class="btn b-blue" id="btn-backup-now">💾 Database Backup Banayein</button>
+      <button type="button" class="btn b-red" id="btn-reset-demo">🗑️ Zero / Reset All Data</button>
+    </section>
+
+    <!-- 16. SECURITY & ACTIVITY LOGS -->
+    <section class="card admin-sec" id="sec-16" style="display:none;">
+      <div class="sec-h"><span>16. 🔐 Security &amp; Activity Logs</span></div>
+      <div id="logs-list-box"></div>
+    </section>
+
+  </main>
+
+  <!-- RIDER PROFILE MODAL -->
+  <div class="modal-backdrop" id="rider-profile-modal">
+    <div class="modal-box" id="rider-profile-content"></div>
+  </div>
+
+  <!-- RESTAURANT PROFILE MODAL -->
+  <div class="modal-backdrop" id="rest-profile-modal">
+    <div class="modal-box" id="rest-profile-content"></div>
+  </div>
+
+  <script>
+    const ADMIN_DB_KEY = "mk_admin_system_v1";
+    const DEMO_PURGE_FLAG = "mk_demo_zero_done_v1";
+    const FIREBASE_DB_URL = "https://mor-khana-e08a2-default-rtdb.firebaseio.com";
+
+    let riderSearchQuery = "";
+    let restSearchQuery = "";
+    let restStatusFilter = "ALL";
+    let riderStatusFilter = "ALL";
+
+    function sanitizeRiderKey(val) {
+      return String(val || "rider_item").trim().replace(/[^a-zA-Z0-9_-]/g, "_");
+    }
+
+    function formatMorKhanaId(num) {
+      const n = Math.max(1, Number(num || 1));
+      return "MORKHANA" + String(n).padStart(3, "0");
+    }
+
+    function formatMoreSoId(num) {
+      const n = Math.max(1, Number(num || 1));
+      return "MORESO" + String(n).padStart(3, "0");
+    }
+
+    function computeMaxExistingRiderSeq() {
+      let maxSeq = Number(db.riderSerialCounter || 0);
+      (db.riders || []).forEach(r => {
+        const m = String(r.riderCode || "").trim().match(/^MORKHANA(\d+)$/i);
+        if (m) {
+          const v = Number(m[1]);
+          if (v > maxSeq) maxSeq = v;
+        }
+      });
+      return maxSeq;
+    }
+
+    function computeMaxExistingRestSeq() {
+      let maxSeq = Number(db.restSerialCounter || 0);
+      (db.restaurants || []).forEach(r => {
+        const m = String(r.restCode || "").trim().match(/^MORESO(\d+)$/i);
+        if (m) {
+          const v = Number(m[1]);
+          if (v > maxSeq) maxSeq = v;
+        }
+      });
+      return maxSeq;
+    }
+
+    function assignPermanentMorKhanaId(rd) {
+      const existing = String(rd.riderCode || "").trim().toUpperCase();
+      if (/^MORKHANA\d+$/.test(existing)) {
+        rd.riderCode = existing;
+        const m = existing.match(/^MORKHANA(\d+)$/);
+        if (m) {
+          db.riderSerialCounter = Math.max(Number(db.riderSerialCounter || 0), Number(m[1]));
+        }
+        return rd.riderCode;
+      }
+      const nextSeq = computeMaxExistingRiderSeq() + 1;
+      db.riderSerialCounter = nextSeq;
+      rd.riderCode = formatMorKhanaId(nextSeq);
+      return rd.riderCode;
+    }
+
+    function assignPermanentMoreSoId(rs) {
+      const existing = String(rs.restCode || "").trim().toUpperCase();
+      if (/^MORESO\d+$/.test(existing)) {
+        rs.restCode = existing;
+        const m = existing.match(/^MORESO(\d+)$/);
+        if (m) {
+          db.restSerialCounter = Math.max(Number(db.restSerialCounter || 0), Number(m[1]));
+        }
+        return rs.restCode;
+      }
+      const nextSeq = computeMaxExistingRestSeq() + 1;
+      db.restSerialCounter = nextSeq;
+      rs.restCode = formatMoreSoId(nextSeq);
+      return rs.restCode;
+    }
+
+    function getRestaurantFinancials(rs) {
+      const matchedOrders = (db.orders || []).filter(o => {
+        if (o.restCode && rs.restCode && String(o.restCode).toUpperCase() === String(rs.restCode).toUpperCase()) return true;
+        return String(o.restaurant || "").trim().toLowerCase() === String(rs.name || "").trim().toLowerCase();
+      });
+
+      const orderSales = matchedOrders
+        .filter(o => o.status !== "Cancelled" && o.status !== "Refunded")
+        .reduce((sum, o) => sum + Number(o.amount || 0), 0);
+
+      const orderCancelCount = matchedOrders.filter(o => o.status === "Cancelled" || o.status === "Refunded").length;
+      const orderCancelAmt = matchedOrders
+        .filter(o => o.status === "Cancelled" || o.status === "Refunded")
+        .reduce((sum, o) => sum + Number(o.amount || 0), 0);
+
+      const totalSales = Math.max(0, Number(rs.manualSales || 0) + orderSales);
+      const commPct = Number(rs.comm ?? db.commission.rate ?? 10);
+      const commissionAmt = Math.round((totalSales * commPct) / 100);
+      const netPayable = Math.max(0, totalSales - commissionAmt);
+      const settledPaid = Math.max(0, Number(rs.settledAmount || 0));
+      const pendingPayable = Math.max(0, netPayable - settledPaid);
+      const cancelCount = Math.max(0, Number(rs.manualCancelCount || 0) + orderCancelCount);
+      const cancelAmt = Math.max(0, Number(rs.manualCancelAmt || 0) + orderCancelAmt);
+
+      return {
+        totalSales,
+        commPct,
+        commissionAmt,
+        netPayable,
+        settledPaid,
+        pendingPayable,
+        cancelCount,
+        cancelAmt
+      };
+    }
+
+    function getRiderCashMetrics(rd) {
+      const cashLimit = Math.max(0, Number(rd.cashLimit ?? 0));
+      const cashHeld = Math.max(0, Number(rd.cashHeld ?? 0));
+      const remainingLimit = Math.max(0, cashLimit - cashHeld);
+      const overLimit = cashLimit > 0 && cashHeld > cashLimit;
+      const hasCashLimit = cashLimit > 0;
+      return { cashLimit, cashHeld, remainingLimit, overLimit, hasCashLimit };
+    }
+
+    function createEmptyLiveDB() {
+      return {
+        riderSerialCounter: 0,
+        restSerialCounter: 0,
+        session: { loggedIn: false, userId: "", role: "Super Admin" },
+        master: { appLive: true, allRestaurantsActive: true },
+        commission: {
+          sampleAmount: 0,
+          rate: 10,
+          deliveryRate: 5,
+          gst: 5,
+          platformFee: 0,
+          cancellationCharge: 0
+        },
+        delivery: {
+          baseCharge: 25,
+          perKmCharge: 8,
+          minCharge: 20,
+          freeAbove: 499,
+          maxKm: 12,
+          zones: "Korba, Jashpur, Raipur"
+        },
+        settings: {
+          bizName: "MOR KHANA",
+          adminInfo: "",
+          securityNote: "OTP Enabled",
+          loginPerm: "Role Login Enabled",
+          paymentNote: "UPI + Gateway Active",
+          serviceArea: "Chhattisgarh",
+          timing: "09:00 - 22:30",
+          notifChan: "Push + SMS",
+          theme: "Green & Gold Theme",
+          carePhone: "",
+          lang: "Hindi",
+          maintenance: "OFF",
+          terms: "MOR KHANA प्लेटफॉर्म के सभी नियम व शर्तें लागू होंगी।",
+          privacy: "उपयोगकर्ता डेटा सुरक्षा व गोपनीयता नीति लागू।"
+        },
+        restaurants: [],
+        customers: [],
+        riders: [],
+        foods: [],
+        orders: [],
+        offers: [],
+        staff: [],
+        complaints: [],
+        notifications: [],
+        logs: []
+      };
+    }
+
+    let db = createEmptyLiveDB();
+
+    function isKnownDemoRecord(item, type) {
+      if (!item) return false;
+      if (type === "rider") {
+        const nm = String(item.name || "").trim().toUpperCase();
+        const ph = String(item.phone || "").trim();
+        return (nm === "MOHAN" && ph === "7000962480") || (nm === "ATUL NISHAD" && ph === "8223949521");
+      }
+      if (type === "restaurant") {
+        return String(item.name || "").trim() === "Mor CG Bhojan Kendra";
+      }
+      if (type === "customer") {
+        return String(item.name || "").trim() === "Demo Customer";
+      }
+      if (type === "food") {
+        return String(item.name || "").trim() === "छत्तीसगढ़ी थाली" && Number(item.price) === 500;
+      }
+      if (type === "order") {
+        return String(item.id || "").trim() === "ORD500";
+      }
+      if (type === "offer") {
+        return String(item.code || "").trim() === "MOR10";
+      }
+      if (type === "complaint") {
+        return String(item.desc || "").trim() === "Sample ticket";
+      }
+      return false;
+    }
+
+    function mergeDB(parsed) {
+      const base = createEmptyLiveDB();
+      db = Object.assign(base, parsed || {});
+      db.session = Object.assign(base.session, (parsed && parsed.session) || {});
+      db.master = Object.assign(base.master, (parsed && parsed.master) || {});
+      db.commission = Object.assign(base.commission, (parsed && parsed.commission) || {});
+      db.delivery = Object.assign(base.delivery, (parsed && parsed.delivery) || {});
+      db.settings = Object.assign(base.settings, (parsed && parsed.settings) || {});
+
+      db.riders = (db.riders || []).filter(r => !isKnownDemoRecord(r, "rider"));
+      db.restaurants = (db.restaurants || []).filter(r => !isKnownDemoRecord(r, "restaurant"));
+      db.customers = (db.customers || []).filter(c => !isKnownDemoRecord(c, "customer"));
+      db.foods = (db.foods || []).filter(f => !isKnownDemoRecord(f, "food"));
+      db.orders = (db.orders || []).filter(o => !isKnownDemoRecord(o, "order"));
+      db.offers = (db.offers || []).filter(of => !isKnownDemoRecord(of, "offer"));
+      db.complaints = (db.complaints || []).filter(cp => !isKnownDemoRecord(cp, "complaint"));
+      db.logs = (db.logs || []).filter(l => String(l.action || "") !== "Admin System initialized");
+
+      let maxRiderSeq = 0;
+      (db.riders || []).forEach(r => {
+        if (r.riderCode) {
+          r.riderCode = String(r.riderCode).trim().toUpperCase();
+          const m = r.riderCode.match(/^MORKHANA(\d+)$/);
+          if (m) maxRiderSeq = Math.max(maxRiderSeq, Number(m[1]));
+        } else if (r.approved) {
+          assignPermanentMorKhanaId(r);
+        }
+      });
+      db.riderSerialCounter = Math.max(maxRiderSeq, computeMaxExistingRiderSeq());
+
+      let maxRestSeq = 0;
+      (db.restaurants || []).forEach(rs => {
+        if (rs.restCode) {
+          rs.restCode = String(rs.restCode).trim().toUpperCase();
+          const m = rs.restCode.match(/^MORESO(\d+)$/);
+          if (m) maxRestSeq = Math.max(maxRestSeq, Number(m[1]));
+        } else if (rs.status === "Approved") {
+          assignPermanentMoreSoId(rs);
+        }
+      });
+      db.restSerialCounter = Math.max(maxRestSeq, computeMaxExistingRestSeq());
+    }
+
+    function purgeDemoOnceOnStart() {
+      try {
+        if (!localStorage.getItem(DEMO_PURGE_FLAG)) {
+          localStorage.removeItem(ADMIN_DB_KEY);
+          db = createEmptyLiveDB();
+          localStorage.setItem(ADMIN_DB_KEY, JSON.stringify(db));
+          localStorage.setItem(DEMO_PURGE_FLAG, "1");
+          if (FIREBASE_DB_URL) {
+            fetch(`${FIREBASE_DB_URL}/morkhana/riders/7000962480.json`, { method: "DELETE" }).catch(() => {});
+            fetch(`${FIREBASE_DB_URL}/morkhana/riders/8223949521.json`, { method: "DELETE" }).catch(() => {});
+            fetch(`${FIREBASE_DB_URL}/riders/7000962480.json`, { method: "DELETE" }).catch(() => {});
+            fetch(`${FIREBASE_DB_URL}/riders/8223949521.json`, { method: "DELETE" }).catch(() => {});
+            fetch(`${FIREBASE_DB_URL}/morkhana/riderPayouts/7000962480.json`, { method: "DELETE" }).catch(() => {});
+            fetch(`${FIREBASE_DB_URL}/morkhana/riderPayouts/8223949521.json`, { method: "DELETE" }).catch(() => {});
+            pushToFirebase();
+          }
+          return;
+        }
+        const raw = localStorage.getItem(ADMIN_DB_KEY);
+        if (raw) {
+          mergeDB(JSON.parse(raw));
+        }
+      } catch (e) {}
+    }
+
+    async function syncRiderToFirebase(rd) {
+      if (!FIREBASE_DB_URL || !rd) return;
+      const key = sanitizeRiderKey(rd.fbKey || rd.phone || rd.id || rd.name);
+      rd.fbKey = key;
+      const totalE = Number(rd.totalEarnings ?? rd.monthlyEarnings ?? 0);
+      const paidE = Number(rd.withdrawnAmount ?? 0);
+      rd.walletBalance = Math.max(0, totalE - paidE);
+      const cashM = getRiderCashMetrics(rd);
+
+      const payload = {
+        key,
+        riderCode: rd.riderCode || "",
+        name: rd.name || "MOR KHANA Rider",
+        phone: rd.phone || "",
+        address: rd.address || "",
+        bankAccount: rd.bankAccount || "",
+        ifscCode: rd.ifscCode || "",
+        bank: `${rd.bankAccount || ""} (${rd.ifscCode || ""})`.trim(),
+        upi: rd.upi || "",
+        photo: rd.photo || "",
+        docPhoto: rd.docPhoto || "",
+        docNote: rd.docNote || "",
+        dl: rd.dl || "DL Verified",
+        vehicle: rd.veh || "Two-Wheeler • Korba",
+        online: rd.online === "Online" || rd.online === true,
+        approved: Boolean(rd.approved),
+        verificationStatus: rd.approved ? "Approved" : "Pending Approval",
+        blocked: Boolean(rd.blocked),
+        orderStatus: rd.orderStatus || "Idle / Ready",
+        activeOrderId: rd.activeOrderId || "",
+        cashLimit: cashM.cashLimit,
+        cashHeld: cashM.cashHeld,
+        remainingCashLimit: cashM.remainingLimit,
+        earningsInfo: rd.earn || "",
+        dailyEarnings: Number(rd.dailyEarnings || 0),
+        weeklyEarnings: Number(rd.weeklyEarnings || 0),
+        monthlyEarnings: Number(rd.monthlyEarnings || 0),
+        totalEarnings: totalE,
+        withdrawnAmount: paidE,
+        walletBalance: rd.walletBalance,
+        pendingPayout: rd.walletBalance,
+        updatedAt: new Date().toLocaleTimeString("en-IN")
+      };
+      try {
+        await fetch(`${FIREBASE_DB_URL}/morkhana/riders/${key}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        await fetch(`${FIREBASE_DB_URL}/riders/${key}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {}
+    }
+
+    async function pullLiveRidersFromFirebase() {
+      if (!FIREBASE_DB_URL) return;
+      try {
+        const [resMk, resRoot, resPayouts] = await Promise.all([
+          fetch(`${FIREBASE_DB_URL}/morkhana/riders.json`).then(r => r.json()).catch(() => null),
+          fetch(`${FIREBASE_DB_URL}/riders.json`).then(r => r.json()).catch(() => null),
+          fetch(`${FIREBASE_DB_URL}/morkhana/riderPayouts.json`).then(r => r.json()).catch(() => null)
+        ]);
+        const localByKey = new Map();
+        (db.riders || []).forEach(r => {
+          localByKey.set(sanitizeRiderKey(r.fbKey || r.phone || r.id || r.name), r);
+        });
+
+        const merged = new Map();
+        const ingest = (obj) => {
+          if (!obj || typeof obj !== "object") return;
+          Object.entries(obj).forEach(([k, val]) => {
+            if (!val || typeof val !== "object") return;
+            const key = sanitizeRiderKey(val.key || val.phone || k);
+            const prev = merged.get(key) || localByKey.get(key) || {};
+            const candidate = Object.assign({}, prev, {
+              name: val.name || prev.name || "MOR KHANA Rider",
+              phone: val.phone || prev.phone || ""
+            });
+            if (isKnownDemoRecord(candidate, "rider")) return;
+
+            const po = (resPayouts && resPayouts[key]) || {};
+            const dailyE = Number(po.dailyEarnings ?? val.dailyEarnings ?? prev.dailyEarnings ?? 0);
+            const weeklyE = Number(po.weeklyEarnings ?? val.weeklyEarnings ?? prev.weeklyEarnings ?? 0);
+            const monthlyE = Number(po.monthlyEarnings ?? val.monthlyEarnings ?? prev.monthlyEarnings ?? 0);
+            const totalE = Number(po.totalEarnings ?? val.totalEarnings ?? monthlyE ?? prev.totalEarnings ?? 0);
+            const paidE = Number(po.withdrawnAmount ?? val.withdrawnAmount ?? prev.withdrawnAmount ?? 0);
+            const walE = Math.max(0, totalE - paidE);
+            const isApp = (typeof val.approved === "boolean") ? val.approved : Boolean(prev.approved);
+            const rCode = String(prev.riderCode || val.riderCode || po.riderCode || "").trim().toUpperCase();
+
+            merged.set(key, Object.assign({}, prev, {
+              id: prev.id || ("FB_" + key),
+              fbKey: key,
+              riderCode: rCode,
+              name: candidate.name,
+              phone: candidate.phone,
+              address: val.address || prev.address || "",
+              bankAccount: val.bankAccount || po.bankAccount || prev.bankAccount || "",
+              ifscCode: val.ifscCode || po.ifscCode || prev.ifscCode || "",
+              upi: val.upi || prev.upi || "",
+              photo: val.photo || prev.photo || "",
+              docPhoto: val.docPhoto || prev.docPhoto || "",
+              docNote: val.docNote || prev.docNote || "",
+              dl: val.dl || prev.dl || "",
+              veh: val.vehicle || val.veh || prev.veh || "",
+              online: (typeof val.online === "boolean") ? (val.online ? "Online" : "Offline") : (val.online || prev.online || "Offline"),
+              approved: isApp,
+              blocked: (typeof val.blocked === "boolean") ? val.blocked : Boolean(prev.blocked),
+              orderStatus: val.orderStatus || prev.orderStatus || "Idle / Ready",
+              activeOrderId: val.activeOrderId || prev.activeOrderId || "",
+              cashLimit: Number(prev.cashLimit ?? val.cashLimit ?? 0),
+              cashHeld: Number(prev.cashHeld ?? val.cashHeld ?? 0),
+              earn: val.earningsInfo || val.earn || prev.earn || `₹${totalE}`,
+              dailyEarnings: dailyE,
+              weeklyEarnings: weeklyE,
+              monthlyEarnings: monthlyE,
+              totalEarnings: totalE,
+              withdrawnAmount: paidE,
+              walletBalance: walE
+            }));
+          });
+        };
+        ingest(resRoot);
+        ingest(resMk);
+
+        const nonFb = db.riders.filter(r => !merged.has(sanitizeRiderKey(r.fbKey || r.phone || r.id || r.name)));
+        db.riders = [...Array.from(merged.values()), ...nonFb];
+        db.riders.forEach(r => {
+          if (r.approved && !r.riderCode) assignPermanentMorKhanaId(r);
+        });
+        db.riderSerialCounter = Math.max(Number(db.riderSerialCounter || 0), computeMaxExistingRiderSeq());
+        try { localStorage.setItem(ADMIN_DB_KEY, JSON.stringify(db)); } catch (e) {}
+        renderAll();
+      } catch (e) {}
+    }
+
+    function pushToFirebase() {
+      if (!FIREBASE_DB_URL) return;
+      const syncPayload = Object.assign({}, db, {
+        session: Object.assign({}, db.session, { loggedIn: false }),
+        updatedAt: Date.now()
+      });
+      fetch(`${FIREBASE_DB_URL}/morkhana/adminSnapshot.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(syncPayload)
+      }).catch(function () {});
+    }
+
+    function pullFromFirebase() {
+      if (!FIREBASE_DB_URL) return;
+      fetch(`${FIREBASE_DB_URL}/morkhana/adminSnapshot.json`)
+        .then(function (r) { return r.json(); })
+        .then(function (remoteData) {
+          if (remoteData && typeof remoteData === "object") {
+            const keepLoggedIn = db.session.loggedIn;
+            const keepUser = db.session.userId;
+            const keepRole = db.session.role;
+            mergeDB(remoteData);
+            db.session.loggedIn = keepLoggedIn;
+            if (keepLoggedIn) {
+              db.session.userId = keepUser;
+              db.session.role = keepRole;
+            }
+            try { localStorage.setItem(ADMIN_DB_KEY, JSON.stringify(db)); } catch (e) {}
+            renderAll();
+          }
+        })
+        .catch(function () {});
+      pullLiveRidersFromFirebase();
+    }
+
+    function saveDB() {
+      try { localStorage.setItem(ADMIN_DB_KEY, JSON.stringify(db)); } catch (e) {}
+      pushToFirebase();
+      renderAll();
+    }
+
+    function addLog(actor, action) {
+      db.logs.unshift({
+        id: "LG" + Date.now(),
+        time: new Date().toLocaleString("en-IN"),
+        actor: actor || db.session.userId || "Admin",
+        action
+      });
+    }
+
+    function canManageCatalog() {
+      const r = db.session.role;
+      return r === "Super Admin" || r === "Manager" || r === "Restaurant Manager";
+    }
+
+    function canManagePayments() {
+      const r = db.session.role;
+      return r === "Super Admin" || r === "Manager" || r === "Payment Manager";
+    }
+
+    function canManageOrders() {
+      const r = db.session.role;
+      return r === "Super Admin" || r === "Manager" || r === "Order Manager";
+    }
+
+    function canManageSupport() {
+      const r = db.session.role;
+      return r === "Super Admin" || r === "Manager" || r === "Customer Support";
+    }
+
+    function handleAdminLogin() {
+      const uid = (document.getElementById("adm-login-id").value || "").trim();
+      const role = document.getElementById("adm-login-role").value;
+      const pass = (document.getElementById("adm-login-pass").value || "").trim();
+      if (!uid) return alert("कृपया Admin / Staff Login ID दर्ज करें!");
+      if (!pass) {
+        addLog(uid, "Failed Login Attempt (empty password) as " + role);
+        saveDB();
+        return alert("कृपया Password दर्ज करें!");
+      }
+      db.session.loggedIn = true;
+      db.session.userId = uid;
+      db.session.role = role;
+      addLog(uid, "Admin Login Success (" + role + ")");
+      saveDB();
+    }
+
+    function handleAdminLogout() {
+      addLog(db.session.userId, "Admin Logout");
+      db.session.loggedIn = false;
+      saveDB();
+    }
+
+    function switchAdminSection(secId) {
+      if (!db.session.loggedIn) {
+        db.session.loggedIn = true;
+        if (!db.session.userId) db.session.userId = "Super Admin";
+        saveDB();
+      }
+      document.querySelectorAll(".admin-sec").forEach(el => {
+        el.style.display = (el.id === secId) ? "block" : "none";
+      });
+      document.querySelectorAll("#admin-menu-tabs .m-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-sec") === secId);
+      });
+      document.querySelectorAll(".hdr-right .top-pill").forEach(btn => {
+        btn.classList.toggle("active-top", btn.getAttribute("data-sec") === secId);
+      });
+      const targetEl = document.getElementById(secId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function openRestaurantProfileModal(restId) {
+      const rs = db.restaurants.find(x => x.id === restId);
+      if (!rs) return;
+      const fin = getRestaurantFinancials(rs);
+
+      document.getElementById("rest-profile-content").innerHTML = `
+        <div class="sec-h">
+          <span>🏪 Restaurant Profile ${rs.restCode ? "• " + rs.restCode + " (Permanent)" : "• Pending ID"}</span>
+          <button type="button" class="btn b-gray" style="margin:0;" id="btn-close-rsp-modal">✕ Close</button>
+        </div>
+
+        <div class="box">
+          <strong style="font-size:15px;">${rs.name}</strong>
+          ${rs.restCode ? `<span class="pill p-rest-id">${rs.restCode}</span>` : `<span class="pill p-amber">ID After Approval</span>`}
+          <span class="pill ${rs.status === "Approved" ? "p-green" : (rs.status === "Inactive" ? "p-gray" : "p-amber")}">${rs.status}</span>
+          <span class="pill p-blue">Comm: ${fin.commPct}%</span>
+          <div class="meta">
+            Restaurant ID: <strong>${rs.restCode || "Approve होने पर MORESO001... बनेगी"}</strong><br/>
+            Owner: <strong>${rs.owner || "-"}</strong> • Login ID: <strong>${rs.login || "-"}</strong><br/>
+            Licence / Doc: <strong>${rs.doc || "-"}</strong><br/>
+            Bank / UPI: <strong>${rs.bankAccount || "-"}</strong> • IFSC: <strong>${rs.ifscCode || "-"}</strong><br/>
+            Note: ${rs.note || "-"}
+          </div>
+        </div>
+
+        <div class="payout-box">
+          <div class="sec-h" style="margin-bottom:6px;"><span>💰 Sales, Payment &amp; Cancel Summary (${rs.restCode || rs.name})</span></div>
+          <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:8px;">
+            <div class="kpi"><small>Total Sales (कुल बिक्री)</small><strong>₹${fin.totalSales.toLocaleString("en-IN")}</strong></div>
+            <div class="kpi" style="border-left-color:#dc2626;"><small>Commission (${fin.commPct}%)</small><strong>₹${fin.commissionAmt.toLocaleString("en-IN")}</strong></div>
+            <div class="kpi" style="border-left-color:#15803d;"><small>Payment Karna Hai (Due)</small><strong style="color:#b45309;">₹${fin.pendingPayable.toLocaleString("en-IN")}</strong></div>
+            <div class="kpi" style="border-left-color:#dc2626;"><small>Cancelled Orders</small><strong style="color:#b91c1c;">${fin.cancelCount} (₹${fin.cancelAmt.toLocaleString("en-IN")})</strong></div>
+          </div>
+          <div class="meta" style="margin-bottom:8px;">Net Payable: <strong>₹${fin.netPayable.toLocaleString("en-IN")}</strong> • Already Settled / Paid: <strong>₹${fin.settledPaid.toLocaleString("en-IN")}</strong></div>
+          <label>Settle / Pay Amount to Restaurant (₹)</label>
+          <input id="rsp-settle-amt" type="number" value="${fin.pendingPayable}" placeholder="भुगतान राशि दर्ज करें" />
+          <button type="button" class="btn b-blue" id="btn-rsp-do-settle">💸 Restaurant Payment Settle Karein</button>
+        </div>
+
+        <div class="control-box">
+          <div class="sec-h" style="margin-bottom:6px;"><span>🎛️ Restaurant Details, Sales, Cancel &amp; Approval Update</span></div>
+          <div class="grid-2">
+            <div>
+              <label>Status (Approve करते ही एक बार MORESO001... ID)</label>
+              <select id="rsp-status-sel">
+                <option value="Approved" ${rs.status === "Approved" ? "selected" : ""}>Approved</option>
+                <option value="Pending" ${rs.status === "Pending" ? "selected" : ""}>Pending Approval</option>
+                <option value="Inactive" ${rs.status === "Inactive" ? "selected" : ""}>Inactive</option>
+              </select>
+            </div>
+            <div>
+              <label>Commission (%)</label>
+              <input id="rsp-comm-inp" type="number" value="${fin.commPct}" />
+            </div>
+            <div>
+              <label>Manual / Direct Sales Record (₹)</label>
+              <input id="rsp-sales-inp" type="number" value="${Number(rs.manualSales || 0)}" />
+            </div>
+            <div>
+              <label>Cancelled Orders Count</label>
+              <input id="rsp-cancel-cnt-inp" type="number" value="${Number(rs.manualCancelCount || 0)}" />
+            </div>
+            <div>
+              <label>Cancelled Amount (₹)</label>
+              <input id="rsp-cancel-amt-inp" type="number" value="${Number(rs.manualCancelAmt || 0)}" />
+            </div>
+            <div>
+              <label>Bank Account / UPI</label>
+              <input id="rsp-bank-inp" value="${rs.bankAccount || ""}" />
+            </div>
+            <div>
+              <label>IFSC Code</label>
+              <input id="rsp-ifsc-inp" value="${rs.ifscCode || ""}" />
+            </div>
+            <div>
+              <label>Note</label>
+              <input id="rsp-note-inp" value="${rs.note || ""}" />
+            </div>
+          </div>
+          <button type="button" class="btn b-green" id="btn-rsp-save">💾 Restaurant Profile Save Karein</button>
+        </div>
+      `;
+
+      document.getElementById("rest-profile-modal").style.display = "flex";
+      document.getElementById("btn-close-rsp-modal").onclick = () => {
+        document.getElementById("rest-profile-modal").style.display = "none";
+      };
+
+      document.getElementById("btn-rsp-do-settle").onclick = () => {
+        if (!canManagePayments()) return alert("इस Role को Payment Settlement करने की अनुमति नहीं है!");
+        const amt = Number(document.getElementById("rsp-settle-amt").value || 0);
+        const curFin = getRestaurantFinancials(rs);
+        if (!amt || amt <= 0) return alert("सही settlement राशि दर्ज करें!");
+        if (amt > curFin.pendingPayable) {
+          return alert(`Pending due (₹${curFin.pendingPayable}) से अधिक भुगतान नहीं हो सकता!`);
+        }
+        rs.settledAmount = Number(rs.settledAmount || 0) + amt;
+        addLog(db.session.userId, `Settled ₹${amt} to restaurant ${rs.name} (${rs.restCode || rs.id})`);
+        saveDB();
+        alert(`${rs.name} (${rs.restCode || ""}) को ₹${amt} का भुगतान दर्ज हो गया!`);
+        openRestaurantProfileModal(restId);
+      };
+
+      document.getElementById("btn-rsp-save").onclick = () => {
+        const nextStatus = document.getElementById("rsp-status-sel").value;
+        rs.status = nextStatus;
+        if (nextStatus === "Approved") {
+          assignPermanentMoreSoId(rs);
+        }
+        rs.comm = Number(document.getElementById("rsp-comm-inp").value ?? 10);
+        rs.manualSales = Math.max(0, Number(document.getElementById("rsp-sales-inp").value || 0));
+        rs.manualCancelCount = Math.max(0, Number(document.getElementById("rsp-cancel-cnt-inp").value || 0));
+        rs.manualCancelAmt = Math.max(0, Number(document.getElementById("rsp-cancel-amt-inp").value || 0));
+        rs.bankAccount = (document.getElementById("rsp-bank-inp").value || "").trim();
+        rs.ifscCode = (document.getElementById("rsp-ifsc-inp").value || "").trim();
+        rs.note = (document.getElementById("rsp-note-inp").value || "").trim();
+        addLog(db.session.userId, `Updated restaurant ${rs.name} (${rs.restCode || "Pending ID"})`);
+        saveDB();
+        alert(`${rs.name} की profile अपडेट हो गई! ID: ${rs.restCode || "Pending Approval"}`);
+        openRestaurantProfileModal(restId);
+      };
+    }
+
+    function openRiderProfileModal(riderId) {
+      const rd = db.riders.find(x => x.id === riderId);
+      if (!rd) return;
+
+      const dailyE = Number(rd.dailyEarnings || 0);
+      const weeklyE = Number(rd.weeklyEarnings || 0);
+      const monthlyE = Number(rd.monthlyEarnings || 0);
+      const totalE = Number(rd.totalEarnings || monthlyE || 0);
+      const paidE = Number(rd.withdrawnAmount || 0);
+      const walletE = Math.max(0, totalE - paidE);
+      const cashM = getRiderCashMetrics(rd);
+
+      const fallbackAvatar = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='80' height='80' fill='%23e2e8f0'/><text x='40' y='47' font-size='28' text-anchor='middle'>🛵</text></svg>";
+
+      document.getElementById("rider-profile-content").innerHTML = `
+        <div class="sec-h">
+          <span>👤 Rider Profile ${rd.riderCode ? "• " + rd.riderCode + " (Permanent)" : "• Pending ID"}</span>
+          <button type="button" class="btn b-gray" style="margin:0;" id="btn-close-rp-modal">✕ Close</button>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+          <img class="prof-photo" src="${rd.photo || fallbackAvatar}" alt="Rider Photo" />
+          <div>
+            <strong style="font-size:15px;">${rd.name}</strong>
+            ${rd.riderCode ? `<span class="pill p-id">${rd.riderCode}</span>` : `<span class="pill p-amber">ID After Approval</span>`}
+            <span class="pill ${rd.approved ? "p-green" : "p-amber"}">${rd.approved ? "Approved (true)" : "Pending Approval"}</span>
+            <span class="pill ${rd.online === "Online" ? "p-blue" : "p-gray"}">${rd.online || "Offline"}</span>
+            <span class="pill ${rd.blocked ? "p-red" : "p-green"}">${rd.blocked ? "Blocked" : "Active"}</span>
+            <div class="meta">
+              Permanent ID: <strong>${rd.riderCode || "Approve होने पर MORKHANA001... बनेगी"}</strong> • Mobile: <strong>${rd.phone || "-"}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="payout-box" style="background:#fffbeb;border-color:#fcd34d;">
+          <div class="sec-h" style="margin-bottom:6px;"><span>💵 Cash Limit &amp; COD Cash Control</span></div>
+          <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:8px;">
+            <div class="kpi" style="border-left-color:#2563eb;"><small>Assigned Cash Limit</small><strong>₹${cashM.cashLimit.toLocaleString("en-IN")}</strong></div>
+            <div class="kpi" style="border-left-color:${cashM.overLimit ? "#dc2626" : "#d97706"};"><small>COD Cash Held</small><strong style="color:${cashM.overLimit ? "#b91c1c" : "#0f172a"};">₹${cashM.cashHeld.toLocaleString("en-IN")}</strong></div>
+            <div class="kpi" style="border-left-color:#15803d;"><small>Remaining Limit</small><strong>₹${cashM.remainingLimit.toLocaleString("en-IN")}</strong></div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label>Cash Limit Set / Update (₹)</label>
+              <input id="rp-cash-limit-inp" type="number" value="${cashM.cashLimit}" />
+            </div>
+            <div>
+              <label>Cash Deposit / Collect Amount (₹)</label>
+              <input id="rp-cash-collect-inp" type="number" value="${cashM.cashHeld}" placeholder="जमा राशि दर्ज करें" />
+            </div>
+          </div>
+          <button type="button" class="btn b-amber" id="btn-rp-save-limit">💾 Cash Limit Save Karein</button>
+          <button type="button" class="btn b-green" id="btn-rp-collect-cash">✅ Cash Collect / Deposit Karein</button>
+        </div>
+
+        <div class="box">
+          <strong style="font-size:13px;">📋 Saved Rider Biodata &amp; Bank Details</strong>
+          <div class="meta">
+            <strong>MOR KHANA ID:</strong> <strong>${rd.riderCode || "Not Assigned Yet"}</strong><br/>
+            <strong>Full Name:</strong> ${rd.name || "-"} • <strong>Mobile:</strong> ${rd.phone || "-"}<br/>
+            <strong>Address:</strong> ${rd.address || "-"} • <strong>UPI:</strong> ${rd.upi || "-"}<br/>
+            <strong>Driving Licence:</strong> ${rd.dl || "-"} • <strong>Vehicle:</strong> ${rd.veh || "-"}<br/>
+            <strong>🏦 Bank Account No.:</strong> <strong>${rd.bankAccount || "Not Added"}</strong><br/>
+            <strong>🏛️ IFSC Code / Bank:</strong> <strong>${rd.ifscCode || "Not Added"}</strong>
+          </div>
+        </div>
+
+        <div class="box">
+          <strong style="font-size:13px;">📄 Joining Documents</strong>
+          <div class="meta">${rd.docNote || "No document note"}</div>
+          ${
+            rd.docPhoto
+              ? `<img class="doc-img" src="${rd.docPhoto}" alt="Joining Document" />`
+              : `<div class="meta" style="margin-top:6px;">[No document image uploaded]</div>`
+          }
+        </div>
+
+        <div class="payout-box">
+          <div class="sec-h" style="margin-bottom:6px;"><span>💰 Earnings &amp; Wallet Balance (${rd.riderCode || rd.name})</span></div>
+          <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:8px;">
+            <div class="kpi"><small>Daily Earnings (आज)</small><strong>₹${dailyE}</strong></div>
+            <div class="kpi"><small>Weekly Earnings (7 दिन)</small><strong>₹${weeklyE}</strong></div>
+            <div class="kpi"><small>Monthly Earnings (30 दिन)</small><strong>₹${monthlyE}</strong></div>
+            <div class="kpi" style="border-left-color:#2563eb;"><small>Rider Wallet Balance</small><strong style="color:#1e40af;">₹${walletE}</strong></div>
+          </div>
+          <div class="meta" style="margin-bottom:8px;">Total Earnings: <strong>₹${totalE}</strong> • Withdrawn: <strong>₹${paidE}</strong></div>
+          <label>Direct Withdraw Amount (₹)</label>
+          <input id="rp-wd-amt" type="number" value="${walletE}" placeholder="राशि दर्ज करें" />
+          <button type="button" class="btn b-blue" id="btn-rp-do-withdraw">💸 Direct Withdraw Karein</button>
+        </div>
+
+        <div class="control-box">
+          <div class="sec-h" style="margin-bottom:6px;"><span>🎛️ Admin Duty, Order &amp; Approval Control</span></div>
+          <div class="grid-2">
+            <div>
+              <label>Online / Offline Status</label>
+              <select id="rp-online-sel">
+                <option value="Online" ${rd.online === "Online" ? "selected" : ""}>Online</option>
+                <option value="Offline" ${rd.online !== "Online" ? "selected" : ""}>Offline</option>
+              </select>
+            </div>
+            <div>
+              <label>Approval Status (एक बार ID बनने के बाद वही रहेगी)</label>
+              <select id="rp-app-sel">
+                <option value="true" ${rd.approved ? "selected" : ""}>Approved (approved: true)</option>
+                <option value="false" ${!rd.approved ? "selected" : ""}>Pending Approval</option>
+              </select>
+            </div>
+            <div>
+              <label>Order Status (ऑर्डर में है या खाली)</label>
+              <select id="rp-order-st-sel">
+                <option value="Idle / Ready" ${rd.orderStatus === "Idle / Ready" ? "selected" : ""}>Idle / Ready</option>
+                <option value="In Order • Going to Restaurant" ${rd.orderStatus === "In Order • Going to Restaurant" ? "selected" : ""}>In Order • Going to Restaurant</option>
+                <option value="In Order • Food Picked Up" ${rd.orderStatus === "In Order • Food Picked Up" ? "selected" : ""}>In Order • Food Picked Up</option>
+                <option value="In Order • Out for Delivery" ${rd.orderStatus === "In Order • Out for Delivery" ? "selected" : ""}>In Order • Out for Delivery</option>
+                <option value="No Active Order" ${rd.orderStatus === "No Active Order" ? "selected" : ""}>No Active Order</option>
+              </select>
+            </div>
+            <div>
+              <label>Active Order ID (यदि ऑर्डर में है)</label>
+              <input id="rp-active-oid" value="${rd.activeOrderId || ""}" placeholder="Order ID" />
+            </div>
+            <div>
+              <label>Bank Account No.</label>
+              <input id="rp-bank-acc" value="${rd.bankAccount || ""}" placeholder="Account Number" />
+            </div>
+            <div>
+              <label>IFSC Code</label>
+              <input id="rp-ifsc-inp" value="${rd.ifscCode || ""}" placeholder="IFSC Code" />
+            </div>
+          </div>
+          <button type="button" class="btn b-green" id="btn-rp-save-changes">💾 Sudhar / Changes Save Karein</button>
+          <button type="button" class="btn b-amber" id="btn-rp-toggle-block">${rd.blocked ? "Unblock Rider" : "Block Rider"}</button>
+        </div>
+      `;
+
+      document.getElementById("rider-profile-modal").style.display = "flex";
+      document.getElementById("btn-close-rp-modal").onclick = () => {
+        document.getElementById("rider-profile-modal").style.display = "none";
+      };
+
+      document.getElementById("btn-rp-save-limit").onclick = async () => {
+        const newLim = Math.max(0, Number(document.getElementById("rp-cash-limit-inp").value || 0));
+        rd.cashLimit = newLim;
+        addLog(db.session.userId, `Set cash limit ₹${newLim} for ${rd.riderCode || rd.name}`);
+        saveDB();
+        await syncRiderToFirebase(rd);
+        alert(`${rd.name} (${rd.riderCode || ""}) की Cash Limit ₹${newLim} सेट हो गई!`);
+        openRiderProfileModal(riderId);
+      };
+
+      document.getElementById("btn-rp-collect-cash").onclick = async () => {
+        const collectAmt = Math.max(0, Number(document.getElementById("rp-cash-collect-inp").value || 0));
+        if (!collectAmt) return alert("जमा/कलेक्ट राशि दर्ज करें!");
+        rd.cashHeld = Math.max(0, Number(rd.cashHeld || 0) - collectAmt);
+        addLog(db.session.userId, `Collected ₹${collectAmt} COD cash from ${rd.riderCode || rd.name}`);
+        saveDB();
+        await syncRiderToFirebase(rd);
+        alert(`₹${collectAmt} cash deposit दर्ज हो गया! बाकी Held Cash: ₹${rd.cashHeld}`);
+        openRiderProfileModal(riderId);
+      };
+
+      document.getElementById("btn-rp-do-withdraw").onclick = async () => {
+        if (!canManagePayments()) return alert("इस Role को Withdrawal करने की अनुमति नहीं है!");
+        const amt = Number(document.getElementById("rp-wd-amt").value || 0);
+        const curWal = Math.max(0, Number(rd.totalEarnings || 0) - Number(rd.withdrawnAmount || 0));
+        if (!amt || amt <= 0) return alert("सही withdrawal राशि दर्ज करें!");
+        if (amt > curWal) return alert(`Wallet balance (₹${curWal}) से अधिक withdraw नहीं हो सकता!`);
+        rd.withdrawnAmount = Number(rd.withdrawnAmount || 0) + amt;
+        rd.walletBalance = Math.max(0, Number(rd.totalEarnings || 0) - rd.withdrawnAmount);
+        addLog(db.session.userId, `Direct withdrew ₹${amt} for ${rd.riderCode || rd.name}`);
+        saveDB();
+        await syncRiderToFirebase(rd);
+        alert(`${rd.name} (${rd.riderCode || "Rider"}) के wallet से ₹${amt} withdraw हो गया! बाकी Wallet: ₹${rd.walletBalance}`);
+        openRiderProfileModal(riderId);
+      };
+
+      document.getElementById("btn-rp-save-changes").onclick = async () => {
+        rd.online = document.getElementById("rp-online-sel").value;
+        const newlyApproved = document.getElementById("rp-app-sel").value === "true";
+        rd.approved = newlyApproved;
+        if (newlyApproved) {
+          assignPermanentMorKhanaId(rd);
+        }
+        rd.orderStatus = document.getElementById("rp-order-st-sel").value;
+        rd.activeOrderId = (document.getElementById("rp-active-oid").value || "").trim();
+        rd.bankAccount = (document.getElementById("rp-bank-acc").value || "").trim();
+        rd.ifscCode = (document.getElementById("rp-ifsc-inp").value || "").trim();
+        if (!rd.approved) rd.online = "Offline";
+        addLog(db.session.userId, `Updated profile/status for ${rd.name} (${rd.riderCode || "Pending ID"})`);
+        saveDB();
+        await syncRiderToFirebase(rd);
+        alert(`${rd.name} की profile अपडेट हो गई! ID: ${rd.riderCode || "Pending Approval"}`);
+        openRiderProfileModal(riderId);
+      };
+
+      document.getElementById("btn-rp-toggle-block").onclick = async () => {
+        rd.blocked = !rd.blocked;
+        if (rd.blocked) rd.online = "Offline";
+        addLog(db.session.userId, `${rd.blocked ? "Blocked" : "Unblocked"} rider ${rd.name} (${rd.riderCode || ""})`);
+        saveDB();
+        await syncRiderToFirebase(rd);
+        openRiderProfileModal(riderId);
+      };
+    }
+
+    function renderAll() {
+      const logged = Boolean(db.session.loggedIn);
+      document.getElementById("admin-login-wrap").style.display = logged ? "none" : "block";
+      document.getElementById("admin-main-wrap").style.display = logged ? "block" : "none";
+      document.getElementById("btn-admin-logout").style.display = logged ? "inline-block" : "none";
+
+      document.getElementById("hdr-role-info").innerText =
+        `User: ${db.session.userId || "Guest"} • Role: ${db.session.role} • App: ${db.master.appLive ? "LIVE" : "PAUSED"}`;
+      document.getElementById("active-role-badge").innerText = "Role: " + db.session.role;
+
+      document.getElementById("mc-app-txt").innerText = db.master.appLive ? "पूरा ऐप चालू (Live)" : "पूरा ऐप बंद (Paused)";
+      document.getElementById("mc-app-btn").innerText = db.master.appLive ? "App Live" : "App Paused";
+      document.getElementById("mc-app-btn").className = "btn " + (db.master.appLive ? "b-green" : "b-red");
+      document.getElementById("mc-rest-txt").innerText = db.master.allRestaurantsActive ? "रेस्टोरेंट Active" : "रेस्टोरेंट Inactive";
+
+      const totalOrders = db.orders.length;
+      const validOrders = db.orders.filter(o => o.status !== "Cancelled");
+      const orderRev = validOrders.reduce((s, o) => s + Number(o.amount || 0), 0);
+      const restManualRev = db.restaurants.reduce((s, r) => s + Math.max(0, Number(r.manualSales || 0)), 0);
+      const totalRev = orderRev + restManualRev;
+      const pendOrders = db.orders.filter(o => o.status === "New" || o.status === "Accepted" || o.status === "Preparing").length;
+      const cancOrders = db.orders.filter(o => o.status === "Cancelled").length;
+
+      document.getElementById("d-orders").innerText = String(totalOrders);
+      document.getElementById("d-rev").innerText = "₹" + totalRev.toLocaleString("en-IN");
+      document.getElementById("d-cust").innerText = String(db.customers.length);
+      document.getElementById("d-rest").innerText = String(db.restaurants.length);
+      document.getElementById("d-riders").innerText = String(db.riders.length);
+      document.getElementById("d-foods").innerText = String(db.foods.length);
+      document.getElementById("d-pend").innerText = String(pendOrders);
+      document.getElementById("d-canc").innerText = String(cancOrders);
+      document.getElementById("d-today").innerText = "₹" + totalRev.toLocaleString("en-IN");
+      document.getElementById("d-month").innerText = "₹" + totalRev.toLocaleString("en-IN");
+
+      // Restaurant Mini Dashboard calculations
+      let rDashSales = 0;
+      let rDashDue = 0;
+      let rDashPaid = 0;
+      let rDashCancelCnt = 0;
+      let rDashCancelAmt = 0;
+      let rDashCommSum = 0;
+      let rApprovedCount = 0;
+
+      db.restaurants.forEach(r => {
+        if (r.status === "Approved") rApprovedCount += 1;
+        const f = getRestaurantFinancials(r);
+        rDashSales += f.totalSales;
+        rDashDue += f.pendingPayable;
+        rDashPaid += f.settledPaid;
+        rDashCancelCnt += f.cancelCount;
+        rDashCancelAmt += f.cancelAmt;
+        rDashCommSum += f.commPct;
+      });
+      const rAvgComm = db.restaurants.length ? Math.round(rDashCommSum / db.restaurants.length) : Number(db.commission.rate || 10);
+      document.getElementById("rdash-count").innerText = `${db.restaurants.length} / ${rApprovedCount}`;
+      document.getElementById("rdash-sales").innerText = "₹" + rDashSales.toLocaleString("en-IN");
+      document.getElementById("rdash-due").innerText = "₹" + rDashDue.toLocaleString("en-IN");
+      document.getElementById("rdash-paid").innerText = "₹" + rDashPaid.toLocaleString("en-IN");
+      document.getElementById("rdash-cancel").innerText = `${rDashCancelCnt} (₹${rDashCancelAmt.toLocaleString("en-IN")})`;
+      document.getElementById("rdash-avg-comm").innerText = `Avg Comm: ${rAvgComm}%`;
+
+      const rsqRest = restSearchQuery.trim().toLowerCase();
+      const filteredRest = db.restaurants.filter(rs => {
+        if (restStatusFilter !== "ALL" && rs.status !== restStatusFilter) return false;
+        if (!rsqRest) return true;
+        return (
+          String(rs.restCode || "").toLowerCase().includes(rsqRest) ||
+          String(rs.name || "").toLowerCase().includes(rsqRest) ||
+          String(rs.owner || "").toLowerCase().includes(rsqRest) ||
+          String(rs.login || "").toLowerCase().includes(rsqRest)
+        );
+      });
+
+      document.getElementById("rest-list-box").innerHTML = filteredRest.length ? filteredRest.map(r => {
+        const fin = getRestaurantFinancials(r);
+        return `
+          <div class="box">
+            <strong>${r.name}</strong>
+            ${r.restCode ? `<span class="pill p-rest-id">${r.restCode}</span>` : `<span class="pill p-amber">No ID Yet</span>`}
+            <span class="pill ${r.status === "Approved" ? "p-green" : (r.status === "Inactive" ? "p-gray" : "p-amber")}">${r.status}</span>
+            <span class="pill p-blue">Comm: ${fin.commPct}%</span>
+            ${fin.cancelCount > 0 ? `<span class="pill p-red">Cancel: ${fin.cancelCount} (₹${fin.cancelAmt})</span>` : ""}
+            <div class="meta">
+              ID: <strong>${r.restCode || "Approve होने पर बनेगी"}</strong> • Owner: ${r.owner || "-"} • Doc: ${r.doc || "-"} • Login: ${r.login || "-"}<br/>
+              Total Sales: <strong>₹${fin.totalSales.toLocaleString("en-IN")}</strong> • Commission: <strong>₹${fin.commissionAmt.toLocaleString("en-IN")}</strong> • Payment Due: <strong style="color:#b45309;">₹${fin.pendingPayable.toLocaleString("en-IN")}</strong> • Paid: <strong>₹${fin.settledPaid.toLocaleString("en-IN")}</strong><br/>
+              Note: ${r.note || "-"}
+            </div>
+            <button type="button" class="btn b-dark act-rest-prof" data-id="${r.id}">🏪 Restaurant Profile</button>
+            <button type="button" class="btn b-green act-rest" data-id="${r.id}" data-act="approve">Approve</button>
+            <button type="button" class="btn b-amber act-rest" data-id="${r.id}" data-act="reject">Reject</button>
+            <button type="button" class="btn b-blue act-rest" data-id="${r.id}" data-act="toggle">Active/Inactive</button>
+            <button type="button" class="btn b-red act-rest" data-id="${r.id}" data-act="del">Delete</button>
+          </div>
+        `;
+      }).join("") : `<div class="empty">अभी कोई रेस्टोरेंट दर्ज नहीं है (0)।</div>`;
+
+      document.getElementById("cust-list-box").innerHTML = db.customers.length ? db.customers.map(c => `
+        <div class="box">
+          <strong>${c.name}</strong> • 📞 ${c.phone} <span class="pill ${c.blocked ? "p-red" : "p-green"}">${c.blocked ? "Blocked" : "Active"}</span>
+          <div class="meta">Address: ${c.addr || "-"} • History: ${c.hist || "-"} • Complaint: ${c.comp || "None"}</div>
+          <button type="button" class="btn b-amber act-cust" data-id="${c.id}" data-act="block">${c.blocked ? "Unblock" : "Block"}</button>
+          <button type="button" class="btn b-red act-cust" data-id="${c.id}" data-act="del">Delete</button>
+        </div>
+      `).join("") : `<div class="empty">अभी कोई कस्टमर दर्ज नहीं है (0)।</div>`;
+
+      // Rider Mini Dashboard calculations
+      let rdActiveCnt = 0;
+      let rdOnlineCnt = 0;
+      let rdOfflineCnt = 0;
+      let rdLimitGivenCnt = 0;
+      let rdLimitPendingCnt = 0;
+      let rdTotalLimitSum = 0;
+      let rdTotalHeldSum = 0;
+
+      db.riders.forEach(rd => {
+        const isAct = !rd.blocked;
+        const isOn = rd.online === "Online" && !rd.blocked;
+        const cm = getRiderCashMetrics(rd);
+        if (isAct) rdActiveCnt += 1;
+        if (isOn) rdOnlineCnt += 1;
+        else rdOfflineCnt += 1;
+
+        rdTotalLimitSum += cm.cashLimit;
+        rdTotalHeldSum += cm.cashHeld;
+        if (cm.hasCashLimit) {
+          rdLimitGivenCnt += 1;
+        } else {
+          rdLimitPendingCnt += 1;
+        }
+      });
+
+      document.getElementById("riddash-active").innerText = String(rdActiveCnt);
+      document.getElementById("riddash-online").innerText = String(rdOnlineCnt);
+      document.getElementById("riddash-offline").innerText = String(rdOfflineCnt);
+      document.getElementById("riddash-limit-given").innerText = `${rdLimitGivenCnt} Riders`;
+      document.getElementById("riddash-limit-pending").innerText = `${rdLimitPendingCnt} Riders`;
+      document.getElementById("riddash-cash-total").innerText = `Total Limit: ₹${rdTotalLimitSum.toLocaleString("en-IN")} | Held: ₹${rdTotalHeldSum.toLocaleString("en-IN")}`;
+
+      const rsq = riderSearchQuery.trim().toLowerCase();
+      const filteredRiders = db.riders.filter(rd => {
+        const cm = getRiderCashMetrics(rd);
+        const isOn = rd.online === "Online" && !rd.blocked;
+        if (riderStatusFilter === "ACTIVE" && rd.blocked) return false;
+        if (riderStatusFilter === "ONLINE" && !isOn) return false;
+        if (riderStatusFilter === "OFFLINE" && isOn) return false;
+        if (riderStatusFilter === "NO_LIMIT" && cm.hasCashLimit) return false;
+
+        if (!rsq) return true;
+        return (
+          String(rd.riderCode || "").toLowerCase().includes(rsq) ||
+          String(rd.name || "").toLowerCase().includes(rsq) ||
+          String(rd.phone || "").toLowerCase().includes(rsq) ||
+          String(rd.dl || "").toLowerCase().includes(rsq) ||
+          String(rd.veh || "").toLowerCase().includes(rsq) ||
+          String(rd.bankAccount || "").toLowerCase().includes(rsq) ||
+          String(rd.ifscCode || "").toLowerCase().includes(rsq)
+        );
+      });
+
+      document.getElementById("rider-list-box").innerHTML = filteredRiders.length ? filteredRiders.map(rd => {
+        const dailyE = Number(rd.dailyEarnings || 0);
+        const weeklyE = Number(rd.weeklyEarnings || 0);
+        const monthlyE = Number(rd.monthlyEarnings || 0);
+        const totalE = Number(rd.totalEarnings || monthlyE || 0);
+        const paidE = Number(rd.withdrawnAmount || 0);
+        const walletE = Math.max(0, totalE - paidE);
+        const cm = getRiderCashMetrics(rd);
+
+        return `
+          <div class="box">
+            <strong>${rd.name}</strong>
+            ${rd.riderCode ? `<span class="pill p-id">${rd.riderCode}</span>` : `<span class="pill p-amber">No ID Yet</span>`}
+            <span class="pill ${rd.approved ? "p-green" : "p-amber"}">${rd.approved ? "Approved (true)" : "Pending Approval"}</span>
+            <span class="pill ${rd.online === "Online" ? "p-blue" : "p-gray"}">${rd.online || "Offline"}</span>
+            <span class="pill ${rd.blocked ? "p-red" : "p-green"}">${rd.blocked ? "Blocked" : "Active"}</span>
+            <span class="pill ${cm.overLimit ? "p-red" : (cm.hasCashLimit ? "p-green" : "p-amber")}">
+              ${cm.hasCashLimit ? `Cash Limit: ₹${cm.cashLimit.toLocaleString("en-IN")} (Held: ₹${cm.cashHeld.toLocaleString("en-IN")})` : "Cash Limit Dena Hai"}
+            </span>
+            <div class="meta">
+              ID: <strong>${rd.riderCode || "Approve होने पर बनेगी"}</strong> •
+              ${rd.phone ? `Phone: <strong>${rd.phone}</strong> • ` : ""}
+              DL: <strong>${rd.dl || "-"}</strong> • Vehicle/Loc: <strong>${rd.veh || "-"}</strong><br/>
+              Cash Limit: <strong>₹${cm.cashLimit.toLocaleString("en-IN")}</strong> • Held Cash: <strong>₹${cm.cashHeld.toLocaleString("en-IN")}</strong> • Remaining Limit: <strong style="color:#15803d;">₹${cm.remainingLimit.toLocaleString("en-IN")}</strong><br/>
+              Daily: <strong>₹${dailyE}</strong> | Weekly: <strong>₹${weeklyE}</strong> | Monthly: <strong>₹${monthlyE}</strong> | Wallet: <strong style="color:#1e40af;">₹${walletE}</strong>
+            </div>
+            <button type="button" class="btn b-dark act-rider-prof" data-id="${rd.id}">👤 Rider Profile &amp; Cash Limit</button>
+            <button type="button" class="btn b-amber act-rider-set-limit" data-id="${rd.id}">💵 Cash Limit Set</button>
+            <button type="button" class="btn b-blue act-rider" data-id="${rd.id}" data-act="duty">Online/Offline</button>
+            <button type="button" class="btn b-amber act-rider" data-id="${rd.id}" data-act="block">${rd.blocked ? "Unblock" : "Block"}</button>
+            <button type="button" class="btn b-red act-rider" data-id="${rd.id}" data-act="del">Delete</button>
+          </div>
+        `;
+      }).join("") : `<div class="empty">अभी कोई राइडर दर्ज नहीं है (0)।</div>`;
+
+      document.getElementById("food-list-box").innerHTML = db.foods.length ? db.foods.map(f => `
+        <div class="box">
+          <strong>${f.name}</strong> — ₹${f.price} <span class="pill p-green">${f.diet}</span> <span class="pill p-blue">${f.avail}</span> <span class="pill p-amber">${f.photo}</span>
+          <div class="meta">Category: ${f.cat || "-"} • Note: ${f.note || "-"}</div>
+          <button type="button" class="btn b-green act-food" data-id="${f.id}" data-act="photo">Approve Photo</button>
+          <button type="button" class="btn b-blue act-food" data-id="${f.id}" data-act="avail">Avail Toggle</button>
+          <button type="button" class="btn b-red act-food" data-id="${f.id}" data-act="del">Delete</button>
+        </div>
+      `).join("") : `<div class="empty">अभी कोई फूड आइटम दर्ज नहीं है (0)।</div>`;
+
+      const statuses = ["New", "Accepted", "Preparing", "Ready for Pickup", "Out for Delivery", "Delivered", "Cancelled", "Refunded"];
+      document.getElementById("order-list-box").innerHTML = db.orders.length ? db.orders.map(o => `
+        <div class="box">
+          <strong>#${o.id}</strong> • ${o.customer} • ₹${o.amount} (${o.payMode}) <span class="pill p-blue">${o.status}</span>
+          <div class="meta">Restaurant: ${o.restaurant} ${o.restCode ? "(" + o.restCode + ")" : ""}</div>
+          ${statuses.slice(1).map(st => `<button type="button" class="btn b-gray act-order" data-id="${o.id}" data-st="${st}">${st}</button>`).join("")}
+        </div>
+      `).join("") : `<div class="empty">अभी कोई ऑर्डर नहीं है (0)।</div>`;
+
+      const onlineSum = validOrders.filter(o => o.payMode !== "COD").reduce((s, o) => s + Number(o.amount || 0), 0);
+      const codSum = validOrders.filter(o => o.payMode === "COD").reduce((s, o) => s + Number(o.amount || 0), 0);
+
+      let totalRestSales = 0;
+      let totalRestComm = 0;
+      let totalRestPayableDue = 0;
+
+      document.getElementById("rest-payment-box").innerHTML = db.restaurants.length ? db.restaurants.map(rs => {
+        const fin = getRestaurantFinancials(rs);
+        totalRestSales += fin.totalSales;
+        totalRestComm += fin.commissionAmt;
+        totalRestPayableDue += fin.pendingPayable;
+
+        return `
+          <div class="box">
+            <strong>${rs.name}</strong>
+            ${rs.restCode ? `<span class="pill p-rest-id">${rs.restCode}</span>` : `<span class="pill p-amber">No ID Yet</span>`}
+            <span class="pill ${fin.pendingPayable > 0 ? "p-amber" : "p-green"}">${fin.pendingPayable > 0 ? "Due: ₹" + fin.pendingPayable.toLocaleString("en-IN") : "Settled"}</span>
+            <div class="meta">
+              ID: <strong>${rs.restCode || "Pending Approval"}</strong> •
+              Total Sales: <strong>₹${fin.totalSales.toLocaleString("en-IN")}</strong> •
+              Commission (${fin.commPct}%): <strong>₹${fin.commissionAmt.toLocaleString("en-IN")}</strong> •
+              Net Payable: <strong>₹${fin.netPayable.toLocaleString("en-IN")}</strong> •
+              Paid: <strong>₹${fin.settledPaid.toLocaleString("en-IN")}</strong> •
+              <strong>Payment Karna Hai (Due): <span style="color:#b45309;">₹${fin.pendingPayable.toLocaleString("en-IN")}</span></strong>
+            </div>
+            <button type="button" class="btn b-dark act-rest-prof" data-id="${rs.id}">🏪 Profile &amp; Settle</button>
+            ${fin.pendingPayable > 0 ? `<button type="button" class="btn b-green act-rest-settle-all" data-id="${rs.id}">💸 Full Due Settle (₹${fin.pendingPayable})</button>` : ""}
+          </div>
+        `;
+      }).join("") : `<div class="empty">अभी कोई रेस्टोरेंट पेमेंट रिकॉर्ड नहीं है (₹0)।</div>`;
+
+      const commSum = totalRestComm > 0 ? totalRestComm : Math.round((totalRev * Number(db.commission.rate || 0)) / 100);
+      const displayTotalPay = Math.max(totalRev, totalRestSales);
+
+      document.getElementById("pm-total").innerText = "₹" + displayTotalPay.toLocaleString("en-IN");
+      document.getElementById("pm-online").innerText = "₹" + onlineSum.toLocaleString("en-IN");
+      document.getElementById("pm-cod").innerText = "₹" + codSum.toLocaleString("en-IN");
+      document.getElementById("pm-comm").innerText = "₹" + commSum.toLocaleString("en-IN");
+      document.getElementById("pm-pend").innerText = "₹" + totalRestPayableDue.toLocaleString("en-IN");
+
+      document.getElementById("txn-list-box").innerHTML = db.orders.length ? db.orders.map(o => `
+        <div class="box">Txn #${o.id} • ${o.restaurant || ""} ${o.restCode ? "(" + o.restCode + ")" : ""} • ${o.payMode} • <strong>₹${o.amount}</strong> • Status: ${o.status}</div>
+      `).join("") : `<div class="empty">अभी कोई ट्रांजैक्शन नहीं है (₹0)।</div>`;
+
+      const sAmt = Number(db.commission.sampleAmount || 0);
+      const cPct = Number(db.commission.rate || 10);
+      const cAmt = Math.round((sAmt * cPct) / 100);
+      const rAmt = sAmt - cAmt;
+      document.getElementById("cm-sample-amt").value = sAmt;
+      document.getElementById("cm-rate").value = cPct;
+      document.getElementById("cm-del-rate").value = db.commission.deliveryRate;
+      document.getElementById("cm-gst").value = db.commission.gst;
+      document.getElementById("cm-plat-fee").value = db.commission.platformFee;
+      document.getElementById("cm-canc-fee").value = db.commission.cancellationCharge;
+
+      document.getElementById("comm-calc-tbody").innerHTML = `
+        <tr><td>Order Amount</td><td><strong>₹${sAmt}</strong></td></tr>
+        <tr><td>MOR KHANA Commission (${cPct}%)</td><td><strong>₹${cAmt}</strong></td></tr>
+        <tr><td>Restaurant Amount</td><td><strong>₹${rAmt}</strong></td></tr>
+      `;
+
+      document.getElementById("offer-list-box").innerHTML = db.offers.length ? db.offers.map(of => `
+        <div class="box">
+          <strong>${of.code}</strong> <span class="pill p-green">${of.cat}</span>
+          <div class="meta">${of.dtype}: ${of.val} • Min: ₹${of.min} • Max: ₹${of.max} • Exp: ${of.exp || "-"}</div>
+          <button type="button" class="btn b-red act-offer" data-id="${of.id}">Delete</button>
+        </div>
+      `).join("") : `<div class="empty">अभी कोई ऑफर नहीं है (0)।</div>`;
+
+      document.getElementById("dl-base").value = db.delivery.baseCharge;
+      document.getElementById("dl-perkm").value = db.delivery.perKmCharge;
+      document.getElementById("dl-min").value = db.delivery.minCharge;
+      document.getElementById("dl-free").value = db.delivery.freeAbove;
+      document.getElementById("dl-maxkm").value = db.delivery.maxKm;
+      document.getElementById("dl-zones").value = db.delivery.zones;
+      document.getElementById("dl-status-box").innerHTML =
+        `Base: ₹${db.delivery.baseCharge} • Per km: ₹${db.delivery.perKmCharge} • Min: ₹${db.delivery.minCharge} • Free Above: ₹${db.delivery.freeAbove} • Max: ${db.delivery.maxKm} km • Zones: <strong>${db.delivery.zones}</strong>`;
+
+      document.getElementById("reports-summary-box").innerHTML = `
+        <div class="box">Revenue Report: Total ₹${totalRev} • Restaurant Sales ₹${totalRestSales} • Pending Restaurant Due ₹${totalRestPayableDue} • Orders: ${totalOrders} • Cancelled: ${cancOrders}</div>
+        <div class="box">Performance: ${db.restaurants.length} Restaurants • ${db.riders.length} Riders • ${db.customers.length} Customers</div>
+        <div class="box">Commission &amp; Payment Report: MOR KHANA Commission ₹${commSum} • Online ₹${onlineSum} • COD ₹${codSum}</div>
+      `;
+
+      document.getElementById("notif-sent-box").innerHTML = db.notifications.length ? db.notifications.map(n => `
+        <div class="box"><strong>${n.title}</strong> <span class="pill p-blue">${n.target}</span><div class="meta">${n.msg}</div></div>
+      `).join("") : `<div class="empty">अभी कोई नोटिफिकेशन नहीं भेजा गया (0)।</div>`;
+
+      document.getElementById("staff-list-box").innerHTML = db.staff.length ? db.staff.map(s => `
+        <div class="box">
+          <strong>${s.name}</strong> (${s.loginId}) <span class="pill p-blue">${s.role}</span>
+          <button type="button" class="btn b-red act-staff" data-id="${s.id}">Remove</button>
+        </div>
+      `).join("") : `<div class="empty">अभी कोई स्टाफ नहीं है (0)।</div>`;
+
+      document.getElementById("complaint-list-box").innerHTML = db.complaints.length ? db.complaints.map(cp => `
+        <div class="box">
+          <strong>#${cp.id} • ${cp.src}</strong>
+          ${cp.riderCode ? `<span class="pill p-id">${cp.riderCode}</span>` : ""}
+          — ${cp.type} <span class="pill p-amber">${cp.status}</span>
+          <div class="meta">${cp.riderCode ? `ID: <strong>${cp.riderCode}</strong> • ` : ""}${cp.desc || "-"}</div>
+          <button type="button" class="btn b-green act-comp" data-id="${cp.id}">Mark Resolved</button>
+        </div>
+      `).join("") : `<div class="empty">अभी कोई शिकायत नहीं है (0)।</div>`;
+
+      document.getElementById("as-biz").value = db.settings.bizName;
+      document.getElementById("as-admin").value = db.settings.adminInfo;
+      document.getElementById("as-sec").value = db.settings.securityNote;
+      document.getElementById("as-login-perm").value = db.settings.loginPerm;
+      document.getElementById("as-pay").value = db.settings.paymentNote;
+      document.getElementById("as-area").value = db.settings.serviceArea;
+      document.getElementById("as-time").value = db.settings.timing;
+      document.getElementById("as-notif").value = db.settings.notifChan;
+      document.getElementById("as-theme").value = db.settings.theme;
+      document.getElementById("as-care").value = db.settings.carePhone;
+      document.getElementById("as-lang").value = db.settings.lang;
+      document.getElementById("as-maint").value = db.settings.maintenance;
+      document.getElementById("as-terms").value = db.settings.terms;
+      document.getElementById("as-priv").value = db.settings.privacy;
+
+      document.getElementById("logs-list-box").innerHTML = db.logs.length ? db.logs.map(l => `
+        <div class="box"><strong>${l.actor}</strong> • ${l.time}<div class="meta">${l.action}</div></div>
+      `).join("") : `<div class="empty">अभी कोई लॉग नहीं है (0)।</div>`;
+
+      bindDynamicActions();
+    }
+
+    function bindDynamicActions() {
+      document.querySelectorAll(".act-rest-prof").forEach(btn => {
+        btn.onclick = () => openRestaurantProfileModal(btn.getAttribute("data-id"));
+      });
+
+      document.querySelectorAll(".act-rest-settle-all").forEach(btn => {
+        btn.onclick = function () {
+          if (!canManagePayments()) return alert("इस Role को Payment Settlement करने की अनुमति नहीं है!");
+          const id = this.getAttribute("data-id");
+          const rs = db.restaurants.find(x => x.id === id);
+          if (!rs) return;
+          const fin = getRestaurantFinancials(rs);
+          if (fin.pendingPayable <= 0) return;
+          rs.settledAmount = Number(rs.settledAmount || 0) + fin.pendingPayable;
+          addLog(db.session.userId, `Settled full due ₹${fin.pendingPayable} to ${rs.name} (${rs.restCode || rs.id})`);
+          saveDB();
+          alert(`${rs.name} (${rs.restCode || ""}) का ₹${fin.pendingPayable} भुगतान पूरा हो गया!`);
+        };
+      });
+
+      document.querySelectorAll(".act-rest").forEach(btn => {
+        btn.onclick = function () {
+          const id = this.getAttribute("data-id");
+          const act = this.getAttribute("data-act");
+          if (act === "del" && !canManageCatalog()) return alert("इस Role को Restaurant Delete करने की अनुमति नहीं है!");
+          const idx = db.restaurants.findIndex(x => x.id === id);
+          if (idx === -1) return;
+          const rs = db.restaurants[idx];
+          if (act === "del") {
+            db.restaurants.splice(idx, 1);
+            addLog(db.session.userId, "Deleted restaurant " + id + (rs.restCode ? " (" + rs.restCode + ")" : ""));
+          } else if (act === "approve") {
+            rs.status = "Approved";
+            assignPermanentMoreSoId(rs);
+            addLog(db.session.userId, "Approved restaurant " + rs.name + " (" + rs.restCode + ")");
+          } else if (act === "reject") {
+            rs.status = "Rejected";
+            addLog(db.session.userId, "Rejected restaurant " + rs.name + (rs.restCode ? " (" + rs.restCode + ")" : ""));
+          } else if (act === "toggle") {
+            rs.status = rs.status === "Approved" ? "Inactive" : "Approved";
+            if (rs.status === "Approved") assignPermanentMoreSoId(rs);
+            addLog(db.session.userId, "Toggled restaurant status " + rs.name + (rs.restCode ? " (" + rs.restCode + ")" : ""));
+          }
+          saveDB();
+        };
+      });
+
+      document.querySelectorAll(".act-cust").forEach(btn => {
+        btn.onclick = function () {
+          const id = this.getAttribute("data-id");
+          const act = this.getAttribute("data-act");
+          const idx = db.customers.findIndex(x => x.id === id);
+          if (idx === -1) return;
+          if (act === "del") db.customers.splice(idx, 1);
+          if (act === "block") db.customers[idx].blocked = !db.customers[idx].blocked;
+          addLog(db.session.userId, "Customer action (" + act + ") on " + id);
+          saveDB();
+        };
+      });
+
+      document.querySelectorAll(".act-rider-prof").forEach(btn => {
+        btn.onclick = () => openRiderProfileModal(btn.getAttribute("data-id"));
+      });
+
+      document.querySelectorAll(".act-rider-set-limit").forEach(btn => {
+        btn.onclick = async function () {
+          const id = this.getAttribute("data-id");
+          const rd = db.riders.find(x => x.id === id);
+          if (!rd) return;
+          const curLim = Number(rd.cashLimit || 0);
+          const inputVal = prompt(`${rd.name} (${rd.riderCode || "Rider"}) ke liye Cash Limit (₹) likhein:`, String(curLim));
+          if (inputVal === null) return;
+          const parsedLim = Math.max(0, Number(inputVal || 0));
+          rd.cashLimit = parsedLim;
+          addLog(db.session.userId, `Updated cash limit ₹${parsedLim} for ${rd.riderCode || rd.name}`);
+          saveDB();
+          await syncRiderToFirebase(rd);
+        };
+      });
+
+      document.querySelectorAll(".act-rider").forEach(btn => {
+        btn.onclick = async function () {
+          const id = this.getAttribute("data-id");
+          const act = this.getAttribute("data-act");
+          const idx = db.riders.findIndex(x => x.id === id);
+          if (idx === -1) return;
+          const rd = db.riders[idx];
+          if (act === "del") {
+            const key = sanitizeRiderKey(rd.fbKey || rd.phone || rd.id || rd.name);
+            db.riders.splice(idx, 1);
+            addLog(db.session.userId, "Deleted rider " + id + (rd.riderCode ? " (" + rd.riderCode + ")" : ""));
+            saveDB();
+            fetch(`${FIREBASE_DB_URL}/morkhana/riders/${key}.json`, { method: "DELETE" }).catch(() => {});
+            fetch(`${FIREBASE_DB_URL}/riders/${key}.json`, { method: "DELETE" }).catch(() => {});
+            return;
+          }
+          if (act === "block") {
+            rd.blocked = !rd.blocked;
+            if (rd.blocked) rd.online = "Offline";
+            addLog(db.session.userId, "Rider block toggled on " + rd.name + (rd.riderCode ? " (" + rd.riderCode + ")" : ""));
+            saveDB();
+            await syncRiderToFirebase(rd);
+            return;
+          }
+          if (act === "duty") {
+            rd.online = rd.online === "Online" ? "Offline" : "Online";
+            addLog(db.session.userId, "Rider duty toggled on " + rd.name + (rd.riderCode ? " (" + rd.riderCode + ")" : ""));
+            saveDB();
+            await syncRiderToFirebase(rd);
+          }
+        };
+      });
+
+      document.querySelectorAll(".act-food").forEach(btn => {
+        btn.onclick = function () {
+          if (!canManageCatalog()) return alert("इस Role को Food Menu बदलने की अनुमति नहीं है!");
+          const id = this.getAttribute("data-id");
+          const act = this.getAttribute("data-act");
+          const idx = db.foods.findIndex(x => x.id === id);
+          if (idx === -1) return;
+          if (act === "del") db.foods.splice(idx, 1);
+          if (act === "photo") db.foods[idx].photo = "Approved";
+          if (act === "avail") db.foods[idx].avail = db.foods[idx].avail === "Available" ? "Unavailable" : "Available";
+          addLog(db.session.userId, "Food action (" + act + ") on " + id);
+          saveDB();
+        };
+      });
+
+      document.querySelectorAll(".act-order").forEach(btn => {
+        btn.onclick = function () {
+          if (!canManageOrders()) return alert("इस Role को Order Status बदलने की अनुमति नहीं है!");
+          const id = this.getAttribute("data-id");
+          const st = this.getAttribute("data-st");
+          const o = db.orders.find(x => x.id === id);
+          if (o) {
+            o.status = st;
+            addLog(db.session.userId, "Order #" + id + " -> " + st);
+            saveDB();
+          }
+        };
+      });
+
+      document.querySelectorAll(".act-offer").forEach(btn => {
+        btn.onclick = function () {
+          db.offers = db.offers.filter(x => x.id !== this.getAttribute("data-id"));
+          addLog(db.session.userId, "Deleted offer");
+          saveDB();
+        };
+      });
+
+      document.querySelectorAll(".act-staff").forEach(btn => {
+        btn.onclick = function () {
+          if (db.session.role !== "Super Admin") return alert("सिर्फ Super Admin ही Staff हटा सकता है!");
+          db.staff = db.staff.filter(x => x.id !== this.getAttribute("data-id"));
+          addLog(db.session.userId, "Removed staff member");
+          saveDB();
+        };
+      });
+
+      document.querySelectorAll(".act-comp").forEach(btn => {
+        btn.onclick = function () {
+          if (!canManageSupport()) return alert("इस Role को Ticket बंद करने की अनुमति नहीं है!");
+          const cp = db.complaints.find(x => x.id === this.getAttribute("data-id"));
+          if (cp) {
+            cp.status = "Resolved";
+            addLog(db.session.userId, "Resolved complaint #" + cp.id + (cp.riderCode ? " (" + cp.riderCode + ")" : ""));
+            saveDB();
+          }
+        };
+      });
+    }
+
+    document.querySelectorAll("#rest-status-filters .f-btn").forEach(btn => {
+      btn.addEventListener("click", function () {
+        restStatusFilter = this.getAttribute("data-rfilter") || "ALL";
+        document.querySelectorAll("#rest-status-filters .f-btn").forEach(b => b.classList.remove("active"));
+        this.classList.add("active");
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll("#rider-status-filters .f-btn").forEach(btn => {
+      btn.addEventListener("click", function () {
+        riderStatusFilter = this.getAttribute("data-rdfilter") || "ALL";
+        document.querySelectorAll("#rider-status-filters .f-btn").forEach(b => b.classList.remove("active"));
+        this.classList.add("active");
+        renderAll();
+      });
+    });
+
+    document.getElementById("btn-rest-search").addEventListener("click", () => {
+      restSearchQuery = document.getElementById("rest-search-inp").value || "";
+      renderAll();
+    });
+    document.getElementById("rest-search-inp").addEventListener("input", function () {
+      restSearchQuery = this.value || "";
+      renderAll();
+    });
+    document.getElementById("btn-rest-clear").addEventListener("click", () => {
+      restSearchQuery = "";
+      document.getElementById("rest-search-inp").value = "";
+      renderAll();
+    });
+
+    document.getElementById("btn-rider-search").addEventListener("click", () => {
+      riderSearchQuery = document.getElementById("rider-search-inp").value || "";
+      renderAll();
+    });
+    document.getElementById("rider-search-inp").addEventListener("input", function () {
+      riderSearchQuery = this.value || "";
+      renderAll();
+    });
+    document.getElementById("btn-rider-clear").addEventListener("click", () => {
+      riderSearchQuery = "";
+      document.getElementById("rider-search-inp").value = "";
+      renderAll();
+    });
+
+    document.getElementById("btn-do-admin-login").addEventListener("click", handleAdminLogin);
+    document.getElementById("btn-admin-logout").addEventListener("click", handleAdminLogout);
+
+    document.querySelectorAll(".hdr-right .top-pill").forEach(btn => {
+      btn.addEventListener("click", function () {
+        switchAdminSection(this.getAttribute("data-sec"));
+      });
+    });
+
+    document.querySelectorAll("#admin-menu-tabs .m-tab").forEach(btn => {
+      btn.addEventListener("click", function () {
+        switchAdminSection(this.getAttribute("data-sec"));
+      });
+    });
+
+    document.getElementById("mc-app-btn").addEventListener("click", function () {
+      db.master.appLive = !db.master.appLive;
+      addLog(db.session.userId, "Master App Control -> " + (db.master.appLive ? "LIVE" : "PAUSED"));
+      saveDB();
+    });
+    document.getElementById("mc-rest-btn").addEventListener("click", function () {
+      db.master.allRestaurantsActive = !db.master.allRestaurantsActive;
+      addLog(db.session.userId, "Master Restaurant Control toggled");
+      saveDB();
+    });
+    document.getElementById("mc-cust-btn").addEventListener("click", function () {
+      switchAdminSection("sec-3");
+    });
+    document.getElementById("mc-rider-btn").addEventListener("click", function () {
+      switchAdminSection("sec-4");
+    });
+    document.getElementById("mc-money-btn").addEventListener("click", function () {
+      switchAdminSection("sec-8");
+    });
+
+    document.getElementById("btn-add-rest").addEventListener("click", function () {
+      if (!canManageCatalog()) return alert("इस Role को Restaurant जोड़ने की अनुमति नहीं है!");
+      const name = (document.getElementById("rm-name").value || "").trim();
+      if (!name) return alert("Restaurant Name लिखें!");
+      const statusVal = document.getElementById("rm-status").value;
+      const rsObj = {
+        id: "RS" + Date.now(),
+        restCode: "",
+        name,
+        owner: (document.getElementById("rm-owner").value || "").trim(),
+        doc: (document.getElementById("rm-doc").value || "").trim(),
+        login: (document.getElementById("rm-login").value || "").trim(),
+        comm: Number(document.getElementById("rm-comm").value ?? 10),
+        status: statusVal,
+        manualSales: Math.max(0, Number(document.getElementById("rm-sales").value || 0)),
+        manualCancelCount: Math.max(0, Number(document.getElementById("rm-cancel-cnt").value || 0)),
+        manualCancelAmt: Math.max(0, Number(document.getElementById("rm-cancel-amt").value || 0)),
+        settledAmount: 0,
+        bankAccount: (document.getElementById("rm-bank").value || "").trim(),
+        ifscCode: (document.getElementById("rm-ifsc").value || "").trim(),
+        note: (document.getElementById("rm-note").value || "").trim()
+      };
+      if (statusVal === "Approved") {
+        assignPermanentMoreSoId(rsObj);
+      }
+      db.restaurants.unshift(rsObj);
+      document.getElementById("rm-name").value = "";
+      document.getElementById("rm-sales").value = "0";
+      document.getElementById("rm-cancel-cnt").value = "0";
+      document.getElementById("rm-cancel-amt").value = "0";
+      addLog(db.session.userId, `Added restaurant: ${rsObj.name} • ID: ${rsObj.restCode || "Pending Approval"}`);
+      saveDB();
+    });
+
+    document.getElementById("btn-add-cust").addEventListener("click", function () {
+      const name = (document.getElementById("cm-name").value || "").trim();
+      const phone = (document.getElementById("cm-phone").value || "").trim();
+      if (!name || !phone) return alert("Customer Name और Mobile Number लिखें!");
+      db.customers.unshift({
+        id: "CU" + Date.now(),
+        name,
+        phone,
+        addr: (document.getElementById("cm-addr").value || "").trim(),
+        hist: (document.getElementById("cm-hist").value || "").trim(),
+        comp: (document.getElementById("cm-comp").value || "").trim(),
+        blocked: false
+      });
+      document.getElementById("cm-name").value = "";
+      document.getElementById("cm-phone").value = "";
+      addLog(db.session.userId, "Added customer: " + name);
+      saveDB();
+    });
+
+    document.getElementById("btn-add-rider").addEventListener("click", async function () {
+      const name = (document.getElementById("rdm-name").value || "").trim();
+      const phone = (document.getElementById("rdm-phone").value || "").trim();
+      if (!name && !phone) return alert("Rider Name या Mobile Number लिखें!");
+      const approved = document.getElementById("rdm-approved").value === "true";
+      const earnStr = (document.getElementById("rdm-earn").value || "").trim();
+      const amtMatch = earnStr.match(/(\d+)/);
+      const parsedAmt = amtMatch ? Number(amtMatch[1]) : 0;
+
+      const rdObj = {
+        id: "RD" + Date.now(),
+        fbKey: sanitizeRiderKey(phone || name),
+        riderCode: "",
+        name: name || "MOR KHANA Rider",
+        phone,
+        address: (document.getElementById("rdm-veh").value || "").trim(),
+        bankAccount: (document.getElementById("rdm-bank-acc").value || "").trim(),
+        ifscCode: (document.getElementById("rdm-ifsc").value || "").trim(),
+        upi: phone ? (phone + "@upi") : "",
+        photo: "",
+        docPhoto: "",
+        docNote: "",
+        dl: (document.getElementById("rdm-dl").value || "").trim(),
+        veh: (document.getElementById("rdm-veh").value || "").trim(),
+        cashLimit: Math.max(0, Number(document.getElementById("rdm-cash-limit").value || 0)),
+        cashHeld: Math.max(0, Number(document.getElementById("rdm-cash-held").value || 0)),
+        online: document.getElementById("rdm-online").value,
+        approved,
+        earn: earnStr,
+        blocked: false,
+        orderStatus: "Idle / Ready",
+        activeOrderId: "",
+        dailyEarnings: parsedAmt,
+        weeklyEarnings: parsedAmt,
+        monthlyEarnings: parsedAmt,
+        totalEarnings: parsedAmt,
+        withdrawnAmount: 0,
+        walletBalance: parsedAmt
+      };
+      if (approved) {
+        assignPermanentMorKhanaId(rdObj);
+      }
+      db.riders.unshift(rdObj);
+      document.getElementById("rdm-name").value = "";
+      document.getElementById("rdm-phone").value = "";
+      document.getElementById("rdm-cash-limit").value = "0";
+      document.getElementById("rdm-cash-held").value = "0";
+      addLog(db.session.userId, `Added rider: ${rdObj.name} • ID: ${rdObj.riderCode || "Pending Approval"}`);
+      saveDB();
+      await syncRiderToFirebase(rdObj);
+    });
+
+    document.getElementById("btn-sync-riders-fb").addEventListener("click", async function () {
+      await pullLiveRidersFromFirebase();
+      alert("Firebase से Riders सिंक हो गए हैं!");
+    });
+
+    document.getElementById("btn-add-food").addEventListener("click", function () {
+      if (!canManageCatalog()) return alert("इस Role को Food जोड़ने की अनुमति नहीं है!");
+      const name = (document.getElementById("fm-name").value || "").trim();
+      const price = Number(document.getElementById("fm-price").value || 0);
+      if (!name || !price) return alert("Food Name और Price लिखें!");
+      db.foods.unshift({
+        id: "FD" + Date.now(),
+        name,
+        price,
+        cat: (document.getElementById("fm-cat").value || "").trim(),
+        diet: document.getElementById("fm-diet").value,
+        avail: document.getElementById("fm-avail").value,
+        photo: document.getElementById("fm-photo").value,
+        note: (document.getElementById("fm-note").value || "").trim()
+      });
+      document.getElementById("fm-name").value = "";
+      document.getElementById("fm-price").value = "";
+      addLog(db.session.userId, "Added food: " + name + " (₹" + price + ")");
+      saveDB();
+    });
+
+    document.getElementById("btn-save-comm").addEventListener("click", function () {
+      if (!canManagePayments()) return alert("इस Role को Commission बदलने की अनुमति नहीं है!");
+      db.commission.sampleAmount = Number(document.getElementById("cm-sample-amt").value || 0);
+      db.commission.rate = Number(document.getElementById("cm-rate").value || 0);
+      db.commission.deliveryRate = Number(document.getElementById("cm-del-rate").value || 0);
+      db.commission.gst = Number(document.getElementById("cm-gst").value || 0);
+      db.commission.platformFee = Number(document.getElementById("cm-plat-fee").value || 0);
+      db.commission.cancellationCharge = Number(document.getElementById("cm-canc-fee").value || 0);
+      addLog(db.session.userId, "Updated Commission (" + db.commission.rate + "%) & Tax settings");
+      saveDB();
+      alert("Commission व Tax नियम सेव हो गए!");
+    });
+
+    document.getElementById("btn-add-offer").addEventListener("click", function () {
+      const code = (document.getElementById("of-code").value || "").trim();
+      if (!code) return alert("Coupon Code लिखें!");
+      db.offers.unshift({
+        id: "OF" + Date.now(),
+        code,
+        cat: document.getElementById("of-cat").value,
+        dtype: document.getElementById("of-dtype").value,
+        val: Number(document.getElementById("of-val").value || 0),
+        min: Number(document.getElementById("of-min").value || 0),
+        max: Number(document.getElementById("of-max").value || 0),
+        exp: document.getElementById("of-exp").value
+      });
+      document.getElementById("of-code").value = "";
+      addLog(db.session.userId, "Created offer: " + code);
+      saveDB();
+    });
+
+    document.getElementById("btn-save-delivery").addEventListener("click", function () {
+      db.delivery.baseCharge = Number(document.getElementById("dl-base").value || 0);
+      db.delivery.perKmCharge = Number(document.getElementById("dl-perkm").value || 0);
+      db.delivery.minCharge = Number(document.getElementById("dl-min").value || 0);
+      db.delivery.freeAbove = Number(document.getElementById("dl-free").value || 0);
+      db.delivery.maxKm = Number(document.getElementById("dl-maxkm").value || 0);
+      db.delivery.zones = (document.getElementById("dl-zones").value || "").trim();
+      addLog(db.session.userId, "Updated delivery settings");
+      saveDB();
+      alert("Delivery settings सेव हो गईं!");
+    });
+
+    document.getElementById("btn-send-notif").addEventListener("click", function () {
+      const title = (document.getElementById("nt-title").value || "").trim();
+      const msg = (document.getElementById("nt-msg").value || "").trim();
+      const target = document.getElementById("nt-target").value;
+      if (!title && !msg) return alert("Title या Message लिखें!");
+      db.notifications.unshift({
+        id: "NT" + Date.now(),
+        target,
+        title: title || "Notice",
+        msg
+      });
+      document.getElementById("nt-title").value = "";
+      document.getElementById("nt-msg").value = "";
+      addLog(db.session.userId, "Sent notification (" + target + "): " + (title || msg));
+      saveDB();
+    });
+
+    document.getElementById("btn-add-staff").addEventListener("click", function () {
+      if (db.session.role !== "Super Admin") return alert("सिर्फ Super Admin ही Staff जोड़ सकता है!");
+      const name = (document.getElementById("st-name").value || "").trim();
+      const loginId = (document.getElementById("st-id").value || "").trim();
+      if (!name || !loginId) return alert("Staff Name और Login ID लिखें!");
+      db.staff.push({
+        id: "ST" + Date.now(),
+        name,
+        loginId,
+        role: document.getElementById("st-role").value
+      });
+      document.getElementById("st-name").value = "";
+      document.getElementById("st-id").value = "";
+      addLog(db.session.userId, "Added staff " + name + " (" + loginId + ")");
+      saveDB();
+    });
+
+    document.getElementById("btn-add-complaint").addEventListener("click", function () {
+      if (!canManageSupport()) return alert("इस Role को Ticket बनाने की अनुमति नहीं है!");
+      const rCode = (document.getElementById("cp-rider-id").value || "").trim().toUpperCase();
+      db.complaints.unshift({
+        id: "CP" + Math.floor(100 + Math.random() * 899),
+        src: document.getElementById("cp-src").value,
+        riderCode: rCode,
+        type: document.getElementById("cp-type").value,
+        desc: (document.getElementById("cp-desc").value || "").trim(),
+        status: "Open"
+      });
+      document.getElementById("cp-rider-id").value = "";
+      document.getElementById("cp-desc").value = "";
+      addLog(db.session.userId, "Added complaint ticket" + (rCode ? " for " + rCode : ""));
+      saveDB();
+    });
+
+    document.getElementById("btn-save-settings").addEventListener("click", function () {
+      if (db.session.role !== "Super Admin" && db.session.role !== "Manager") {
+        return alert("इस Role को App Settings बदलने की अनुमति नहीं है!");
+      }
+      db.settings.bizName = (document.getElementById("as-biz").value || "MOR KHANA").trim();
+      db.settings.adminInfo = (document.getElementById("as-admin").value || "").trim();
+      db.settings.securityNote = (document.getElementById("as-sec").value || "").trim();
+      db.settings.loginPerm = (document.getElementById("as-login-perm").value || "").trim();
+      db.settings.paymentNote = (document.getElementById("as-pay").value || "").trim();
+      db.settings.serviceArea = (document.getElementById("as-area").value || "").trim();
+      db.settings.timing = (document.getElementById("as-time").value || "").trim();
+      db.settings.notifChan = (document.getElementById("as-notif").value || "").trim();
+      db.settings.theme = (document.getElementById("as-theme").value || "").trim();
+      db.settings.carePhone = (document.getElementById("as-care").value || "").trim();
+      db.settings.lang = document.getElementById("as-lang").value;
+      db.settings.maintenance = document.getElementById("as-maint").value;
+      db.settings.terms = document.getElementById("as-terms").value;
+      db.settings.privacy = document.getElementById("as-priv").value;
+      addLog(db.session.userId, "Important Settings Changed");
+      saveDB();
+      alert("सभी Admin Settings सेव हो गईं!");
+    });
+
+    document.getElementById("btn-backup-now").addEventListener("click", function () {
+      addLog(db.session.userId, "Database Backup Snapshot Created");
+      saveDB();
+      alert("Database Backup लॉग में सेव हो गया है।");
+    });
+
+    document.getElementById("btn-reset-demo").addEventListener("click", function () {
+      if (db.session.role !== "Super Admin") return alert("सिर्फ Super Admin ही Reset कर सकता है!");
+      if (!confirm("क्या आप सभी डेटा को शून्य (0) पर रीसेट करना चाहते हैं?")) return;
+      const keepSession = Object.assign({}, db.session);
+      db = createEmptyLiveDB();
+      db.session = keepSession;
+      addLog(db.session.userId, "All Data Reset to Zero (0)");
+      saveDB();
+    });
+
+    document.getElementById("mk-admin-back").addEventListener("click", function (e) {
+      if (window.history.length > 1 && document.referrer && document.referrer.indexOf(window.location.origin) === 0) {
+        e.preventDefault();
+        window.history.back();
+      }
+    });
+
+    purgeDemoOnceOnStart();
+    renderAll();
+    pullFromFirebase();
+    setInterval(pullLiveRidersFromFirebase, 7000);
+  </script>
+</body>
+</html>
